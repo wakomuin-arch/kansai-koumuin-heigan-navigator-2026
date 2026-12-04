@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>関西公務員・市役所 併願ナビゲーター（2026年度版）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Charter + Navy x Emerald Tokens */
+      --background: #f5f7f6;
+      --surface-container-low: #ffffff;
+      --surface-container: #eaeff2;
+      --surface-container-high: #dde5eb;
+
+      --on-surface: #111827;
+      --on-surface-variant: #475569;
+
+      --outline: #047857;
+      --outline-variant: #cbd5e1;
+
+      --primary: #0f2342;
+      --on-primary: #f8fafc;
+      --primary-container: #e0f2fe;
+      --on-primary-container: #0f2342;
+
+      --secondary: #047857;
+      --secondary-container: #d1fae5;
+      --on-secondary-container: #064e3b;
+
+      --tertiary: #92400e;
+      --tertiary-container: #fef3c7;
+      --on-tertiary-container: #78350f;
+
+      --positive: #059669;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --error-container: #fee2e2;
+      --on-error: #ffffff;
+
+      --data-1: #0f2342;
+      --data-2: #047857;
+      --data-3: #b45309;
+      --data-4: #475569;
+      --data-context: #cbd5e1;
+
+      --font-headline: 'Noto Sans JP', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans JP', 'Inter', sans-serif;
+      --font-label: 'Noto Sans JP', 'IBM Plex Mono', monospace;
+
+      --display-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
+      --headline-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: 0.9375rem;
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+
+      --emerald-rule: 2px solid var(--outline);
+      --navy-rule: 3px solid var(--primary);
+      --hairline: 1px solid var(--outline-variant);
+      --focus: #059669;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-lg) var(--space-md);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md);
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--emerald-rule);
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .figure-value {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .section-head {
+      border-top: var(--emerald-rule);
+      padding-top: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .disclaimer-bar {
+      background-color: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+    }
+
+    .alert-spring {
+      background-color: var(--secondary-container);
+      border-left: 4px solid var(--secondary);
+      color: var(--on-secondary-container);
+    }
+
+    .alert-tech-only {
+      background-color: var(--tertiary-container);
+      border-left: 4px solid var(--warning);
+      color: var(--on-tertiary-container);
+    }
+
+    .alert-clash {
+      background-color: var(--error-container);
+      border-left: 4px solid var(--error);
+      color: var(--error);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      transition: opacity var(--dur-micro) var(--ease-out);
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+
+    .btn-emerald {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      transition: opacity var(--dur-micro) var(--ease-out);
+      cursor: pointer;
+    }
+    .btn-emerald:hover { opacity: 0.9; }
+
+    .btn-outline {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out);
+      cursor: pointer;
+    }
+    .btn-outline:hover { background-color: var(--surface-container); }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background-color: var(--surface-container);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .filter-pill.tech-warn[aria-pressed="true"] {
+      background-color: var(--warning);
+      color: var(--on-primary);
+      border-color: var(--warning);
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--primary);
+      border-bottom-color: var(--secondary);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .badge-emerald {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .badge-navy {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-amber {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--warning);
+    }
+    .badge-red {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+    .badge-slate {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .data-table th {
+      background-color: var(--surface-container);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--emerald-rule);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .data-table tr:hover td {
+      background-color: var(--background);
+    }
+
+    .gantt-grid {
+      display: grid;
+      grid-template-columns: 190px repeat(12, minmax(36px, 1fr));
+      font-size: 0.75rem;
+    }
+    .gantt-bar-accept {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary);
+    }
+    .gantt-bar-exam {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+    }
+    .gantt-bar-tech {
+      background-color: var(--warning);
+      color: var(--on-primary);
+    }
+    .gantt-bar-clash {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .main-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .main-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-md);
+      }
+      .title-band {
+        padding: var(--space-md) var(--space-sm);
+      }
+      .gantt-grid {
+        grid-template-columns: 130px repeat(12, minmax(26px, 1fr));
+      }
+    }
+
+    @media print {
+      body {
+        background-color: var(--surface-container-low);
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-full {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+      }
+      .figure-card {
+        break-inside: avoid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 常時表示・必須免責バナー -->
+  <div class="disclaimer-bar px-4 py-2.5 text-xs sm:text-sm" role="region" aria-label="掲載データに関する免責事項">
+    <div class="max-w-[1320px] mx-auto flex flex-wrap items-center gap-2">
+      <i data-lucide="info" class="w-4 h-4 shrink-0" style="color: var(--primary);" aria-hidden="true"></i>
+      <span><strong>【2026年度（令和8年度採用）版・過年度情報】</strong> 2026年度の採用試験は終了しています。2027年度の日程・募集内容への更新は未確認です。掲載内容は参考情報として扱い、受験を検討する際は各自治体・機関の最新公式「受験案内・募集要項」を必ず確認してください。</span>
+    </div>
+  </div>
+
+  <!-- 2. Navy Title Band -->
+  <header class="title-band">
+    <div class="max-w-[1320px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="badge badge-emerald">2026年度版・過年度</span>
+          <span class="text-xs tracking-wider uppercase opacity-90" style="font-family: var(--font-label);">KANSAI PUBLIC SERVICE NAVIGATOR</span>
+        </div>
+        <h1 class="font-bold tracking-tight" style="font-size: var(--display-size); line-height: 1.15;">
+          関西公務員・市役所 併願ナビゲーター
+        </h1>
+        <p class="mt-1.5 text-sm opacity-90 max-w-2xl">
+          国家公務員・近畿2府4県庁・4政令市・全111市役所（前期/後期/秋/通年）・主要町村役場を網羅。早期枠の混同を防ぎ、同日試験バッティングを自動検知する併願シミュレーター。
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <button type="button" onclick="scrollToPlanner()" class="btn-emerald inline-flex items-center gap-2 text-sm">
+          <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
+          <span>マイ受験計画シート (<span id="header-plan-count">0</span>)</span>
+        </button>
+        <button type="button" onclick="exportPlanCSV()" class="btn-outline inline-flex items-center gap-2 text-sm">
+          <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+          <span>CSV保存</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <p id="storage-warning" hidden role="alert" class="alert-clash p-3 rounded text-sm">このブラウザに計画を保存できませんでした。必要に応じてCSVまたはPDFで保存してください。</p>
+
+    <!-- 3. 重要注意喚起：早期受験2区分の明確な切り分けバナー -->
+    <section aria-labelledby="early-warning-heading">
+      <div class="section-head mb-3">
+        <h2 id="early-warning-heading" class="font-bold flex items-center gap-2" style="font-size: var(--headline-size); color: var(--primary);">
+          <i data-lucide="alert-triangle" class="w-5 h-5" style="color: var(--warning);" aria-hidden="true"></i>
+          <span>【重要】「早期受験」2区分の混同に注意！対象学年・職種が異なります</span>
+        </h2>
+        <span class="text-xs font-medium" style="color: var(--on-surface-variant);">志望職種（行政・事務 vs 技術）と学年を必ず確認</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="alert-spring p-4 rounded">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="badge badge-emerald">文系・行政職もOK</span>
+            <span class="text-xs font-mono font-bold">大学4年春（3月〜5月）</span>
+          </div>
+          <h3 class="font-bold text-base mb-1">① 大学4年春・早期先行枠（一般行政・事務職対象）</h3>
+          <p class="text-xs sm:text-sm leading-relaxed mb-2">
+            民間就活と並行して<strong>文系・一般行政職志望者</strong>が大学4年の春〜初夏に早期内定を狙える区分。SPI3（テストセンター）や人物面接中心の試験が多いのが特徴です。
+          </p>
+          <p class="text-xs font-semibold">
+            代表例：兵庫県（早期SPI枠・4月）／ 滋賀県（先行実施枠・4月）／ 京都市（京都方式・4月）／ 生駒市（前期・4月）／ 守口市（前期・4月）／ 橿原市（早期・4月）
+          </p>
+        </div>
+
+        <div class="alert-tech-only p-4 rounded">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="badge badge-amber">※技術職限定・事務職対象外</span>
+            <span class="text-xs font-mono font-bold">大学3年秋〜冬（8月〜12月）</span>
+          </div>
+          <h3 class="font-bold text-base mb-1">② 大学3年秋〜冬受験（※技術系職種限定・要注意）</h3>
+          <p class="text-xs sm:text-sm leading-relaxed mb-2">
+            神戸市「大学卒チャレンジ枠（9〜10月試験・11月合格）」や堺市「秋季大学3年生対象選考（8〜9月受付）」は、<strong>土木・建築・電気・機械等の【技術系職種限定】</strong>です。<strong>一般行政・事務職は対象外</strong>のため混同に注意してください。
+          </p>
+          <p class="text-xs font-semibold">
+            代表例：神戸市（大学卒チャレンジ枠・3年11月内定）／ 堺市（秋季大学3年次向け枠）／ 京都府（一類・技術系前倒し）
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KPIサマリーカード -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="収録自治体サマリー">
+      <div class="figure-card">
+        <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--on-surface-variant);">収録試験・自治体数</div>
+        <div class="figure-value text-2xl mt-1" id="kpi-total-count">--</div>
+        <div class="text-xs mt-1" style="color: var(--secondary);">全111市＋国・府県・主要町村</div>
+      </div>
+      <div class="figure-card">
+        <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--on-surface-variant);">専門試験なし（SPI/SCOA）</div>
+        <div class="figure-value text-2xl mt-1" id="kpi-spi-count">--</div>
+        <div class="text-xs mt-1" style="color: var(--on-surface-variant);">民間併願・テストセンター対応</div>
+      </div>
+      <div class="figure-card">
+        <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--on-surface-variant);">4年春・早期先行（行政）</div>
+        <div class="figure-value text-2xl mt-1" id="kpi-spring-count">--</div>
+        <div class="text-xs mt-1" style="color: var(--secondary);">3〜5月実施・文系事務対象</div>
+      </div>
+      <div class="figure-card">
+        <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--on-surface-variant);">マイ併願リスト登録</div>
+        <div class="figure-value text-2xl mt-1" id="kpi-selected-count">0</div>
+        <div class="text-xs mt-1" id="kpi-clash-status" style="color: var(--secondary);">バッティングなし</div>
+      </div>
+    </section>
+
+    <!-- 5. メインワークスペース（左：検索・フィルター・一覧 / 右：マイ併願シミュレーター） -->
+    <div class="main-split">
+
+      <!-- 左カラム：検索・逆引きフィルター＆自治体テーブル -->
+      <div class="space-y-4 no-print">
+
+        <!-- フィルターパネル -->
+        <div class="figure-card space-y-4">
+          <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+            <div class="flex-1">
+              <label for="search-input" class="block text-xs font-bold mb-1" style="color: var(--primary);">
+                自治体名・試験方式・キーワード検索
+              </label>
+              <div class="relative">
+                <input
+                  id="search-input"
+                  type="text"
+                  oninput="handleSearchInput(this.value)"
+                  placeholder="例：堺市、SPI3、SCOA、録画面接、テストセンター..."
+                  class="w-full px-3 py-2.5 text-sm rounded border"
+                  style="border-color: var(--outline-variant); background-color: var(--surface-container-low); min-height: 44px;"
+                >
+              </div>
+            </div>
+            <div class="sm:w-44">
+              <label for="sort-select" class="block text-xs font-bold mb-1" style="color: var(--primary);">
+                並び替え
+              </label>
+              <select
+                id="sort-select"
+                onchange="handleSortChange(this.value)"
+                class="w-full px-3 py-2.5 text-sm rounded border"
+                style="border-color: var(--outline-variant); background-color: var(--surface-container-low); min-height: 44px;"
+              >
+                <option value="pref">府県・区分順</option>
+                <option value="early">実施時期が早い順</option>
+                <option value="name">自治体名順</option>
+              </select>
+            </div>
+            <button type="button" onclick="resetAllFilters()" class="btn-outline text-sm shrink-0">
+              条件リセット
+            </button>
+          </div>
+
+          <!-- 5大逆引き一発フィルター -->
+          <div>
+            <div class="text-xs font-bold mb-2" style="color: var(--primary);">一発逆引き絞り込み（複数併用可）</div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="pill-nospec" class="filter-pill" aria-pressed="false" onclick="toggleQuickFilter('nospec')">
+                <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+                <span>専門試験なし（SPI3/SCOA・民間併願）</span>
+              </button>
+              <button type="button" id="pill-interview" class="filter-pill" aria-pressed="false" onclick="toggleQuickFilter('interview')">
+                <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+                <span>面接・人物先行（録画/GD/1次面接）</span>
+              </button>
+              <button type="button" id="pill-spring" class="filter-pill" aria-pressed="false" onclick="toggleQuickFilter('spring')">
+                <i data-lucide="calendar-plus" class="w-4 h-4" aria-hidden="true"></i>
+                <span>4年春・早期先行枠（行政職）</span>
+              </button>
+              <button type="button" id="pill-autumn" class="filter-pill" aria-pressed="false" onclick="toggleQuickFilter('autumn')">
+                <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+                <span>秋以降も間に合う（8月〜冬）</span>
+              </button>
+              <button type="button" id="pill-tech3" class="filter-pill tech-warn" aria-pressed="false" onclick="toggleQuickFilter('tech3')">
+                <i data-lucide="alert-circle" class="w-4 h-4" aria-hidden="true"></i>
+                <span>3年秋枠（※技術職限定・要注意）</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 地域・区分タブ -->
+          <div class="overflow-x-auto border-b" style="border-color: var(--outline-variant);">
+            <div class="flex gap-1" role="tablist" aria-label="地域・区分タブ" id="category-tabs">
+              <!-- JS populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 3年秋枠フィルター選択時の注意バナー -->
+        <div id="tech3-contextual-warning" class="alert-tech-only p-3 rounded text-xs sm:text-sm hidden">
+          <strong>【技術職限定フィルター表示中】</strong> 表示されている大学3年生向け秋〜冬枠は、土木・建築・電気・機械等の技術系職種を対象とした先行枠です。文系・一般行政事務職は原則受験対象外ですのでご注意ください。
+        </div>
+
+        <!-- 自治体一覧テーブル -->
+        <div class="figure-card p-0 overflow-hidden">
+          <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b" style="border-color: var(--outline-variant); background-color: var(--surface-container-low);">
+            <div class="text-sm font-bold" style="color: var(--primary);">
+              該当試験一覧：<span id="filtered-count" class="font-mono">0</span>件
+            </div>
+            <div class="text-xs" style="color: var(--on-surface-variant);">
+              「＋併願追加」で右のシミュレーター＆年間ガントチャートに反映
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="min-width: 150px;">自治体・試験区分</th>
+                  <th style="min-width: 145px;">実施日程・時期</th>
+                  <th style="min-width: 185px;">1次試験方式・フロー</th>
+                  <th style="min-width: 170px;">特色・注意点</th>
+                  <th style="width: 110px;">併願リスト</th>
+                </tr>
+              </thead>
+              <tbody id="exam-table-body">
+                <!-- JS populated -->
+              </tbody>
+            </table>
+          </div>
+          <div id="empty-table-state" class="hidden p-8 text-center">
+            <p class="text-sm font-semibold mb-2">条件に一致する試験区分が見つかりませんでした。</p>
+            <p class="text-xs mb-4" style="color: var(--on-surface-variant);">検索ワードまたは逆引きフィルターの条件を緩めて再度お試しください。</p>
+            <button type="button" onclick="resetAllFilters()" class="btn-outline text-sm">すべての条件をリセット</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 右カラム：併願シミュレーター＆バッティング判定 -->
+      <aside class="space-y-4 no-print" aria-label="併願シミュレーター">
+        <div class="figure-card space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-base flex items-center gap-2" style="color: var(--primary);">
+              <i data-lucide="layers" class="w-4 h-4" style="color: var(--secondary);" aria-hidden="true"></i>
+              <span>併願シミュレーター</span>
+            </h2>
+            <button type="button" onclick="clearPlanList(this)" class="text-xs underline cursor-pointer" style="color: var(--on-surface-variant);">
+              全解除
+            </button>
+          </div>
+
+          <!-- バッティング判定アラートボックス -->
+          <div id="clash-alert-box" class="p-3 rounded text-xs space-y-1.5" style="background-color: var(--secondary-container); color: var(--on-secondary-container);">
+            <div class="font-bold flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+              <span>バッティング判定：問題なし</span>
+            </div>
+            <p>気になる自治体を追加すると、同日試験（統一A日程など）や同一自治体内の重複受験制限を自動検知します。</p>
+          </div>
+
+          <!-- おすすめ併願プリセット -->
+          <div class="p-2.5 rounded" style="background-color: var(--surface-container);">
+            <div class="text-xs font-bold mb-1.5" style="color: var(--primary);">モデル併願プランをワンクリック読込</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="loadPreset('private_combo')" class="text-xs px-2.5 py-1.5 rounded border bg-white hover:bg-slate-50 cursor-pointer font-medium" style="border-color: var(--outline-variant); color: var(--primary);">
+                民間併願・SPI特化
+              </button>
+              <button type="button" onclick="loadPreset('osaka_core')" class="text-xs px-2.5 py-1.5 rounded border bg-white hover:bg-slate-50 cursor-pointer font-medium" style="border-color: var(--outline-variant); color: var(--primary);">
+                大阪・兵庫王道
+              </button>
+              <button type="button" onclick="loadPreset('kyoto_shiga')" class="text-xs px-2.5 py-1.5 rounded border bg-white hover:bg-slate-50 cursor-pointer font-medium" style="border-color: var(--outline-variant); color: var(--primary);">
+                京滋早期＋秋保険
+              </button>
+            </div>
+          </div>
+
+          <!-- 選択済みリスト -->
+          <div id="selected-plan-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-1">
+            <!-- JS populated -->
+          </div>
+
+          <div class="pt-2 border-t flex gap-2" style="border-color: var(--outline-variant);">
+            <button type="button" onclick="scrollToPlanner()" class="btn-primary flex-1 text-xs">
+              ガントチャートで詳細確認
+            </button>
+            <button type="button" onclick="printPlanSheet()" class="btn-outline text-xs inline-flex items-center gap-1">
+              <i data-lucide="printer" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>印刷</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 併願戦略のワンポイント -->
+        <div class="figure-card text-xs space-y-2" style="background-color: var(--surface-container);">
+          <div class="font-bold flex items-center gap-1.5" style="color: var(--primary);">
+            <i data-lucide="compass" class="w-4 h-4" style="color: var(--secondary);" aria-hidden="true"></i>
+            <span>関西圏 併願攻略の鉄則（4ステップ）</span>
+          </div>
+          <ol class="list-decimal pl-4 space-y-1" style="color: var(--on-surface-variant);">
+            <li><strong>4年春（3〜5月）</strong>：兵庫県早期SPI・滋賀県先行・京都市京都方式・生駒市など早期枠で心理的優位を確保。</li>
+            <li><strong>6月初旬</strong>：国家一般職・国税・財務・裁判所と大阪府・大阪市・堺市等を組み合わせ。</li>
+            <li><strong>6月第3日曜（統一A日程）</strong>：各府県庁（一般枠）や多くの市役所が同日実施のため<strong>本命1つに絞る</strong>。</li>
+            <li><strong>8月〜冬（後期・C日程）</strong>：守口後期・八尾後期・和泉後期・姫路10月・海南第2回・町村統一等で秋まで粘り強く併願。</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 6. マイ受験計画シート（年間ガントチャート・印刷/PDF最適化セクション） -->
+    <section id="planner-section" class="print-only-full space-y-4" aria-labelledby="planner-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="planner-heading" class="font-bold flex items-center gap-2" style="font-size: var(--headline-size); color: var(--primary);">
+            <i data-lucide="gantt-chart" class="w-5 h-5" style="color: var(--secondary);" aria-hidden="true"></i>
+            <span>マイ受験計画シート（年間ガントチャート）</span>
+          </h2>
+          <p class="text-xs mt-0.5" style="color: var(--on-surface-variant);">
+            選択した併願先はこのブラウザに自動保存されます（別端末とは同期されません。共有端末では利用後に全解除してください）。日程（申込〜1次試験時期）を年間タイムラインで可視化。受講生面談や自己管理用にそのまま印刷・PDF保存できます。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 no-print">
+          <button type="button" onclick="printPlanSheet()" class="btn-primary text-xs inline-flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-4 h-4" aria-hidden="true"></i>
+            <span>計画シートを印刷 / PDF出力</span>
+          </button>
+          <button type="button" onclick="exportPlanCSV()" class="btn-outline text-xs inline-flex items-center gap-1.5">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4" aria-hidden="true"></i>
+            <span>CSVダウンロード</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="figure-card space-y-4">
+        <!-- 凡例 -->
+        <div class="flex flex-wrap items-center gap-4 text-xs pb-2 border-b" style="border-color: var(--outline-variant);">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm inline-block gantt-bar-accept"></span>
+            <span>出願・申込目安</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm inline-block gantt-bar-exam"></span>
+            <span>1次試験・選考期間（行政等）</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm inline-block gantt-bar-tech"></span>
+            <span>大学3年秋枠（※技術職限定）</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm inline-block gantt-bar-clash"></span>
+            <span>同日バッティング警告あり</span>
+          </span>
+        </div>
+
+        <!-- ガントチャート本体 -->
+        <div id="gantt-container" class="overflow-x-auto">
+          <!-- JS populated -->
+        </div>
+
+        <!-- 印刷用詳細メモテーブル -->
+        <div id="print-detail-summary" class="pt-3 border-t" style="border-color: var(--outline-variant);">
+          <!-- JS populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 出典・調査範囲クレジット -->
+    <footer class="pt-4 pb-8 border-t text-xs space-y-1" style="border-color: var(--outline-variant); color: var(--on-surface-variant);">
+      <p><strong>収録範囲・出典</strong>：近畿全111市役所 大卒行政職試験情報完全精査データベース（大阪府33市・兵庫県29市・京都府15市・滋賀県13市・奈良県12市・和歌山県9市）、近畿圏主要町村役場および大学3年生向け早期枠調査レポート、令和8年度（2026年度）各自治体公表採用試験案内（大阪市・堺市・神戸市・京都市・大阪府・兵庫県・京都府・滋賀県・奈良県・和歌山県・姫路市・西宮市・宝塚市・加古川市・宍粟市・寝屋川市・東大阪市・高槻市・八尾市・交野市・四條畷市・長岡京市・亀岡市・川西市・桜井市・五條市・大和高田市・葛城市・海南市・紀の川市・熊野市・大津市・草津市ほか）、および公務員試験総合ガイド日程データ。</p>
+      <p>※ 本ツールは講座受講生の併願計画作成支援を目的としたものであり、公式募集機関が提供するものではありません。最新の募集要項・正確な受付締切時刻・年齢要件等は各実施機関の公式発表を必ずご確認ください。</p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. 収録データセット（国家・2府4県・政令市・全111市・主要町村・3年秋技術枠）
+    //    ※文字列は全てバッククォートを使用（Defensive JS）
+    //    slotKey: バッティング判定用の同日グループキー
+    //      'TC_FLEX' = テストセンター期間受検・オンライン録画等で同日重複回避しやすい
+    //      'A_JUNE_3RD' = 6月第3日曜（統一A日程）※同日試験でバッティング
+    //      'NAT_IPPAN' = 国家一般職（2026年度は5月31日）
+    //      'NAT_TAX' = 国税専門官・財務専門官（2026年度は5月24日）
+    //      'NAT_COURT' = 裁判所職員一般職（2026年度は5月9日）
+    //      'OCT_18' = 10月18日(日)一斉実施枠（姫路10月・海南第2回・奈良資格等）
+    //      'MAY_16' = 5月16日(土)実施（宝塚市5月等）
+    //      'JUNE_EARLY' = 6月上旬・独自日程
+    //      'AUTUMN_UNI' = 9月町村統一・秋一斉
+    //      'TECH3_KOBE' / 'TECH3_SAKAI' = 3年秋技術職限定枠
+    // =========================================================================
+
+    const EXAM_DATA = [
+      // --- 国家公務員 ---
+      {
+        id: `nat-ippan`, name: `国家公務員 一般職（大卒程度）`, pref: `国家`, cat: `国家公務員`,
+        schedule: `5月31日（日）（2026年度第1次試験）`, applyMonths: [2, 3], examMonths: [5],
+        method: `基礎能力＋専門択一＋一般論文 → 官庁訪問・人事院面接`,
+        features: `近畿財務局・近畿経済産業局・税関等へ官庁訪問。地方上級と併願必須の王道。`,
+        slotKey: `NAT_IPPAN`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false
+      },
+      {
+        id: `nat-kokuzei`, name: `国税専門官（大卒程度）`, pref: `国家`, cat: `国家公務員`,
+        schedule: `5月24日（日）（2026年度第1次試験）`, applyMonths: [2, 3], examMonths: [5],
+        method: `基礎能力＋専門択一（会計学等）＋専門記述 → 人事院面接`,
+        features: `大阪国税局管内の採用数が多く、国家一般職・地方上級と日程重複せず併願可能。`,
+        slotKey: `NAT_TAX`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false
+      },
+      {
+        id: `nat-zaimu`, name: `財務専門官（大卒程度）`, pref: `国家`, cat: `国家公務員`,
+        schedule: `5月24日（日）（2026年度第1次試験）`, applyMonths: [2, 3], examMonths: [5],
+        method: `基礎能力＋専門択一＋専門記述 → 2次面接`,
+        features: `近畿財務局等で財政・金融検査を担当。国税専門官と同日実施のためどちらかを選択。`,
+        slotKey: `NAT_TAX`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false
+      },
+      {
+        id: `nat-court`, name: `裁判所職員 一般職（大卒程度）`, pref: `国家`, cat: `国家公務員`,
+        schedule: `5月9日（土）（2026年度第1次試験）`, applyMonths: [3, 4], examMonths: [5],
+        method: `基礎能力＋専門（憲法・民法・刑法等選択）＋小論文 → 面接`,
+        features: `大阪・神戸・京都等の裁判所勤務。国税・財務専門官とは2026年度の日程が異なります。`,
+        slotKey: `NAT_COURT`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false
+      },
+
+      // --- 近畿2府4県庁 ---
+      {
+        id: `pref-osaka`, name: `大阪府（行政 22-25歳・大卒程度）`, pref: `大阪府`, cat: `2府4県庁`,
+        schedule: `4月1次（3/1〜3/25受付・4/24合格発表）`, applyMonths: [3], examMonths: [4],
+        method: `1次：SPI3等基礎能力＋論文 → 2次・3次面接`,
+        features: `4月実施・専門試験なし。公務員対策不要型で国家・統一A日程と完全併願可能。警察行政も別日程で実施。`,
+        slotKey: `SPRING_APR_OSAKA`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false
+      },
+      {
+        id: `pref-hyogo-early`, name: `兵庫県（事務系・早期SPI枠）`, pref: `兵庫県`, cat: `2府4県庁`,
+        schedule: `4月中旬（3月中旬〜4月上旬受付・6月中旬最終合格）`, applyMonths: [3, 4], examMonths: [4],
+        method: `1次：SPI3（テストセンター）＋アピールシート → 2次人物面接`,
+        features: `大学4年春に6月中旬最終合格が出る早期枠。通常の6月県庁一般枠とも併願可能！`,
+        slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false
+      },
+      {
+        id: `pref-hyogo-gen`, name: `兵庫県（行政・一般枠／統一A日程）`, pref: `兵庫県`, cat: `2府4県庁`,
+        schedule: `6月第3日曜（統一A日程）`, applyMonths: [5], examMonths: [6],
+        method: `教養試験＋専門試験＋面接`,
+        features: `県庁王道枠。早期SPI枠との併願が可能。秋には技術系職種・経験者枠も実施。`,
+        slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false
+      },
+      {
+        id: `pref-kyoto`, name: `京都府（一類・行政一般）`, pref: `京都府`, cat: `2府4県庁`,
+        schedule: `6月第3日曜（統一A日程）／技術系等は3年次受験可`, applyMonths: [4, 5], examMonths: [6],
+        method: `教養＋専門試験 → 2次口述・論文`,
+        features: `技術系等では大学3年生からの受験資格前倒し・名簿有効延長を導入。秋採用選考も実施。`,
+        slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false
+      },
+      {
+        id: `pref-shiga-early`, name: `滋賀県（先行実施枠・春SPI試験型）`, pref: `滋賀県`, cat: `2府4県庁`,
+        schedule: `4月上旬（3〜4月受付・5月下旬〜6月上旬最終合格）`, applyMonths: [3, 4], examMonths: [4],
+        method: `1次：SPI3（テストセンター100点）＋人物面接（200点） → 2次面接・集団討論・論文`,
+        features: `民間の就活スケジュールに完全一致。行政DX等も併設し4年春に早期内定可能。`,
+        slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false
+      },
+      {
+        id: `pref-shiga-gen`, name: `滋賀県（一般枠・アピール試験型）`, pref: `滋賀県`, cat: `2府4県庁`,
+        schedule: `6月（一般枠：統一A日程／アピール型）`, applyMonths: [5], examMonths: [6],
+        method: `教養＋専門（一般）またはアピール型選考`,
+        features: `先行実施枠と異なる方式で県政を担う人材を募集。`,
+        slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false
+      },
+      {
+        id: `pref-nara`, name: `奈良県（Ⅰ種・春実施／夏実施／秋追加）`, pref: `奈良県`, cat: `2府4県庁`,
+        schedule: `春（4月SPI3等）／夏（6月統一A日程）／秋追加（10月テストセンター等）`, applyMonths: [3, 5, 9], examMonths: [4, 6, 10],
+        method: `春・秋追加：SPI3テストセンター＋面接／夏：教養＋専門＋面接`,
+        features: `春実施のSPI枠、夏の王道枠、秋追加（技術系・資格職10/18等）と複数回実施。`,
+        slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: true, techOnly3: false
+      },
+      {
+        id: `pref-wakayama-spring`, name: `和歌山県（Ⅰ種・春試験／一般行政）`, pref: `和歌山県`, cat: `2府4県庁`,
+        schedule: `4月（テストセンター方式・4/12頃まで予約可）`, applyMonths: [3], examMonths: [4],
+        method: `1次：全国テストセンター方式 → 2次：個別面接（3分自己PRプレゼン含む）`,
+        features: `全国47都道府県で受検可能なテストセンター方式。2次面接で口頭プレゼンを実施。`,
+        slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false
+      },
+      {
+        id: `pref-wakayama-summer`, name: `和歌山県（Ⅰ種・夏試験／一般行政）`, pref: `和歌山県`, cat: `2府4県庁`,
+        schedule: `6月（1次）／7月14〜17日（2次和歌山市）・8/5合格発表`, applyMonths: [5], examMonths: [6],
+        method: `1次：SCOA基礎能力(400点)＋専門(600点)＋論文(200点) → 2次面接(1800点)`,
+        features: `専門科目は法律・経済・総合A・総合Bから1科目選択。2次面接の配点比率が非常に高い。`,
+        slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false
+      },
+
+      // --- 4政令指定都市（一般行政・早期・秋） ---
+      {
+        id: `city-osaka-spring`, name: `大阪市（春季・事務行政 22-25歳枠）`, pref: `大阪府`, cat: `政令指定都市`,
+        schedule: `6月（春季大卒メイン枠）`, applyMonths: [4, 5], examMonths: [6],
+        method: `SPI3（ペーパー）＋択一（法律選択または論文） → 2次個別面接`,
+        features: `春季約130名規模の大卒メイン枠。法律選択か論文選択かを選べるため民間併願層も受験可。`,
+        slotKey: `A_JUNE_3RD`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false
+      },
+      {
+        id: `city-osaka-autumn`, name: `大阪市（秋季・事務行政 26-34歳枠／技術秋）`, pref: `大阪府`, cat: `政令指定都市`,
+        schedule: `9月（秋季枠）`, applyMonths: [8], examMonths: [9],
+        method: `SPI3他＋専門または論文 → 面接`,
+        features: `26〜34歳枠（既卒・第2新卒）や大卒程度技術【秋】を実施。`,
+        slotKey: `AUTUMN_SEP`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false
+      },
+      {
+        id: `city-sakai-spring`, name: `堺市（春季・大卒事務職）`, pref: `大阪府`, cat: `政令指定都市`,
+        schedule: `4〜5月1次（4/1〜4/15受付）・6/21二次筆記`, applyMonths: [4], examMonths: [5],
+        method: `1次：SPI3（テストセンター） → 2次：論文(90分)＋面接 → 3次面接`,
+        features: `テストセンター受検で民間併願が容易。秋季試験（9月）も別途実施。`,
+        slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: true, techOnly3: false
+      },
+      {
+        id: `city-kobe-spi`, name: `神戸市（大学卒・適性検査方式）`, pref: `兵庫県`, cat: `政令指定都市`,
+        schedule: `4〜6月（適性検査方式）／通年枠あり`, applyMonths: [3, 4], examMonths: [4, 5],
+        method: `SPI3（テストセンター）＋Web面接`,
+        features: `約100名募集。「総合事務(データ/デジタル)」新設。※基礎的能力・専門方式や通年枠との重複受験不可！`,
+        slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false, conflictGroup: `KOBE_SAME_YEAR`
+      },
+      {
+        id: `city-kobe-gen`, name: `神戸市（大学卒・基礎的能力・専門試験方式）`, pref: `兵庫県`, cat: `政令指定都市`,
+        schedule: `6月（一般方式）`, applyMonths: [5], examMonths: [6],
+        method: `基礎的能力試験＋法律等の専門試験 → 面接`,
+        features: `公務員中心の就活生向け。※適性検査方式・通年枠との重複受験は不可。`,
+        slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false, conflictGroup: `KOBE_SAME_YEAR`
+      },
+      {
+        id: `city-kyoto-early`, name: `京都市（4月・京都方式／先行実施枠）`, pref: `京都府`, cat: `政令指定都市`,
+        schedule: `4月上旬（3月申込〜4月SPI3）`, applyMonths: [3], examMonths: [4],
+        method: `SPI3（テストセンター）＋Web面接 → 対面面接`,
+        features: `約130名募集、専門試験不要。パブリックコネクト申込。一般方式(6月)・秋季枠(11月)も実施。`,
+        slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: true, techOnly3: false
+      },
+
+      // --- 大学3年生向け秋〜冬枠（※技術職限定・要注意） ---
+      {
+        id: `tech3-kobe`, name: `神戸市【大学卒チャレンジ枠（大学3年生等対象）】`, pref: `兵庫県`, cat: `政令指定都市`,
+        schedule: `8月中旬〜9月中旬受付 → 9月下旬〜10月試験 → 11月下旬最終合格`, applyMonths: [8, 9], examMonths: [9, 10],
+        method: `1次：SPI3（テストセンター） → 2次・3次：個別面接・グループワーク`,
+        features: `【技術系職種限定（土木・建築・設備等）】大学3年次11月に内定確定！※一般行政・事務職は対象外。`,
+        slotKey: `TECH3_KOBE`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: true
+      },
+      {
+        id: `tech3-sakai`, name: `堺市【秋季試験（大学3年次向け枠）】`, pref: `大阪府`, cat: `政令指定都市`,
+        schedule: `8〜9月受付 → 10〜11月試験 → 12月合格`, applyMonths: [8, 9], examMonths: [10, 11],
+        method: `テストセンター方式（基礎能力）＋面接`,
+        features: `【技術系職種中心・大学3年生対象】3年次秋に選考完了。※一般事務職志望者は春季試験(4〜6月)を確認。`,
+        slotKey: `TECH3_SAKAI`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: true
+      },
+      {
+        id: `tech3-kyoto-pref`, name: `京都府【一類採用試験（3年次受験前倒し枠）】`, pref: `京都府`, cat: `2府4県庁`,
+        schedule: `春期・秋期（技術系等・名簿有効期間2〜4年延長）`, applyMonths: [3, 9], examMonths: [4, 10],
+        method: `筆記＋面接`,
+        features: `【技術系等対象】大学3年次からの受験を容認し合格名簿を延長。※一般事務系とは区分が異なるため要確認。`,
+        slotKey: `TC_FLEX`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: true
+      },
+      {
+        id: `tech3-takashima`, name: `高島市（滋賀）【早期チャレンジ枠】`, pref: `滋賀県`, cat: `滋賀県（13市）`,
+        schedule: `秋期実施（大学3年次等対象）`, applyMonths: [8, 9], examMonths: [10],
+        method: `人物重視選考`,
+        features: `【大学3年次チャレンジ枠】地方都市でも優秀学生の早期確保を狙い導入。対象職種は公式要項を要確認。`,
+        slotKey: `AUTUMN_OCT`, isTC: false, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: true, techOnly3: true
+      },
+
+      // --- 大阪府（全33市のうち政令2市除く31市） ---
+      { id: `osaka-kishiwada`, name: `岸和田市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `A日程（6〜7月）／C日程（9月）`, applyMonths: [5, 8], examMonths: [6, 9], method: `独自フォームエントリー＋SCOA等公務員対策不要型`, features: `20名前後の大規模採用。A・C日程の年2回実施。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `osaka-toyonaka`, name: `豊中市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験（第1期）`, applyMonths: [5], examMonths: [6], method: `教養試験・適性検査＋面接`, features: `統一A日程（6月第3週）準拠。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-ikeda`, name: `池田市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `5月試験（春募集）／9月試験`, applyMonths: [4, 8], examMonths: [5, 9], method: `録画面接＋能力適性検査（テストセンター）＋面接`, features: `録画面接を先行導入。5月と9月の年2回チャンス。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: true, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `osaka-suita`, name: `吹田市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `5月（先行枠）／6月（事務22-25歳枠）`, applyMonths: [4, 5], examMonths: [5, 6], method: `総合適性検査・教養＋口述試験`, features: `コース別（福祉・情報・一般）採用あり。`, slotKey: `JUNE_EARLY`, isTC: false, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false },
+      { id: `osaka-izumiotsu`, name: `泉大津市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `春期（5〜6月）`, applyMonths: [4], examMonths: [5, 6], method: `基礎能力検査＋面接`, features: `人物重視選考。`, slotKey: `JUNE_EARLY`, isTC: false, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false },
+      { id: `osaka-takatsuki`, name: `高槻市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験（事務職）`, applyMonths: [5], examMonths: [6], method: `教養試験／適性検査（テストセンター）＋面接・集団討論`, features: `事務A・B区分設定。テストセンター事前予約制。`, slotKey: `TC_FLEX`, isTC: true, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-kaizuka`, name: `貝塚市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `5月実施（春季）`, applyMonths: [4], examMonths: [5], method: `基礎能力検査＋適性検査＋面接`, features: `早期枠を設定。`, slotKey: `MAY_EARLY`, isTC: false, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false },
+      { id: `osaka-moriguchi`, name: `守口市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `前期（4月募集）／後期（9月募集）`, applyMonths: [4, 8], examMonths: [4, 9], method: `前期：ES選考→SCOA(TC)、後期：SCOA＋面接`, features: `前期7名・後期6名程度募集。4月前期・9月後期ともSCOA型！`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `osaka-hirakata`, name: `枚方市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `5〜6月（第1期）`, applyMonths: [4, 5], examMonths: [5, 6], method: `総合適性検査＋個別面接`, features: `人物重視の多段階選考。`, slotKey: `JUNE_EARLY`, isTC: false, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false },
+      { id: `osaka-ibaraki`, name: `茨木市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `5月募集・6月試験`, applyMonths: [5], examMonths: [6], method: `基礎能力試験（テストセンター）＋面接`, features: `テストセンター方式で他自治体と日程バッティングなし。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-yao`, name: `八尾市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `5月試験（前期）／9月試験（後期）`, applyMonths: [4, 8], examMonths: [5, 9], method: `1次：録画面接 → 2次：テストセンター（教養＋適性）＋面接`, features: `動画投稿による録画面接先行型。前期・後期の年2回実施。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: true, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `osaka-izumisano`, name: `泉佐野市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験（上級）`, applyMonths: [5], examMonths: [6], method: `SCOA（テストセンター）＋面接`, features: `民間併願しやすいSCOAテストセンター方式。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-tondabayashi`, name: `富田林市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `教養試験＋適性検査＋面接`, features: `統一A日程枠。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-neyagawa`, name: `寝屋川市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `春日程（5〜6月）／秋日程（9月）`, applyMonths: [4, 8], examMonths: [5, 9], method: `録画動画面接＋適性検査（リクルーター制度あり）`, features: `指定大学の出身職員リクルーター面談枠あり。初任給271,040円・完全フレックス制。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: true, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `osaka-kawachinagano`, name: `河内長野市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `教養試験＋適性検査＋面接`, features: `統一A日程枠。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-matsubara`, name: `松原市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験（事務職）`, applyMonths: [5], examMonths: [6], method: `基礎能力検査＋口述試験`, features: `人物評価重視。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-daito`, name: `大東市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `教養試験／適性検査＋面接`, features: `統一A日程枠。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-izumi`, name: `和泉市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `4月試験（前期）／9月試験（後期）`, applyMonths: [3, 8], examMonths: [4, 9], method: `SCOA（全国テストセンター方式）＋個別面接`, features: `春・秋とも公務員対策不要型。4月前期は早期内定狙いに最適。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `osaka-mino`, name: `箕面市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `春日程（4〜5月）／秋日程（9月）`, applyMonths: [4, 8], examMonths: [4, 9], method: `SPI3（テストセンター）＋面接・集団討論`, features: `通年オフィスカジュアル面接。春夏秋ともテストセンター方式で併願しやすい。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `osaka-kashiwara`, name: `柏原市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験（上級事務）`, applyMonths: [5], examMonths: [6], method: `教養試験＋面接`, features: `統一A日程枠。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-habikino`, name: `羽曳野市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `教養試験＋適性検査＋面接`, features: `統一A日程枠。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-kadoma`, name: `門真市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `基礎能力検査（テストセンター）＋面接`, features: `テストセンター受検導入。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-settsu`, name: `摂津市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `教養試験＋面接`, features: `統一A日程枠。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-takaishi`, name: `高石市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `基礎能力検査＋適性検査＋面接`, features: `人物重視型。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-fujiidera`, name: `藤井寺市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `教養試験＋面接`, features: `統一A日程枠。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-higashiosaka`, name: `東大阪市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験（上級事務 6/14〜28）`, applyMonths: [5], examMonths: [6], method: `1次：SCOA基礎(TC) → 2次：SCOA事務(TC)＋面接(200点)＋集団討論(90点)`, features: `大規模採用（30名超）。1次・2次とも全国テストセンター＋リセット方式。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `osaka-sennan`, name: `泉南市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `8〜9月実施`, applyMonths: [7, 8], examMonths: [8, 9], method: `録画面接＋テストセンター総合適性検査＋Web面接`, features: `完全来庁不要の初期選考。秋期受験の有力候補。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `osaka-shijonawate`, name: `四條畷市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験／9月試験`, applyMonths: [5, 8], examMonths: [6, 9], method: `Web面接＋適性検査`, features: `オンライン面接を積極導入。年2回実施。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `osaka-katano`, name: `交野市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験（翌年4月採用）／7月採用等随時`, applyMonths: [5], examMonths: [6], method: `教養試験／適性検査＋面接`, features: `定例枠と随時枠を分離。初任給モデル271,040円（地域手当含む）。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `osaka-osakasayama`, name: `大阪狭山市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6月試験／9月試験`, applyMonths: [5, 8], examMonths: [6, 9], method: `基礎能力検査＋面接`, features: `年2回実施。`, slotKey: `AUTUMN_SEP`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `osaka-hannan`, name: `阪南市`, pref: `大阪府`, cat: `大阪府（33市）`, schedule: `6〜8月実施`, applyMonths: [5, 6], examMonths: [6, 7, 8], method: `SCOA（テストセンター）＋面接`, features: `民間併願型選考。夏時期の受検チャンス。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+
+      // --- 兵庫県（全29市のうち神戸市除く28市） ---
+      { id: `hyogo-himeji`, name: `姫路市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6・7月実施／10月18日(日)実施`, applyMonths: [5, 9], examMonths: [6, 10], method: `教養試験／総合適性検査＋面接（10月事務IC-2等は専門なし）`, features: `大学等推薦特別枠併設。10月実施は今年度既受験者も再挑戦可！`, slotKey: `OCT_18`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `hyogo-amagasaki`, name: `尼崎市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `7月募集（新卒事務）`, applyMonths: [7], examMonths: [7, 8], method: `SPI3（テストセンター） → 2次：オンライン個人面接`, features: `日程選択制オンライン面接。6月組の後続として併願しやすい。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-akashi`, name: `明石市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `3月募集／8月募集`, applyMonths: [3, 8], examMonths: [4, 9], method: `1次：エントリー課題（資格加点あり） → 面接選考`, features: `筆記試験廃止！人物・課題評価による独自選考。年2回チャンス。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: true, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `hyogo-nishinomiya`, name: `西宮市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6月実施（事務A）`, applyMonths: [5], examMonths: [6], method: `SCOA（テストセンター）＋多段階面接`, features: `リセット方式（2次結果のみで最終合否決定）。大卒初任給268,262円。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-sumoto`, name: `洲本市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6月試験／追加募集（秋）`, applyMonths: [5, 8], examMonths: [6, 9], method: `基礎能力検査（SPI3等）＋面接`, features: `年2回募集。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `hyogo-ashiya`, name: `芦屋市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6月実施（事務職）`, applyMonths: [5], examMonths: [6], method: `書類選考／基礎能力検査＋面接`, features: `筆記負担軽減型。`, slotKey: `JUNE_EARLY`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-itami`, name: `伊丹市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6月実施（事務職）`, applyMonths: [5], examMonths: [6], method: `基礎能力検査（SPI3等）＋面接`, features: `事務A・B区分設定。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-aioi`, name: `相生市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `年3回（7月・9月・1月）`, applyMonths: [6, 8, 12], examMonths: [7, 9, 1], method: `パブリックコネクト経由、SPI3＋面接`, features: `年3回の分散受検機会。冬（1月）までチャンスあり。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `hyogo-toyooka`, name: `豊岡市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `教養試験＋適性検査＋面接`, features: `統一A日程枠。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-kakogawa`, name: `加古川市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `5月募集（5/15〜28受付・事務35名）／10月募集`, applyMonths: [5, 9], examMonths: [6, 10], method: `SPI3（テストセンター65分）＋面接`, features: `早期・通常枠を分割。パブリックコネクト申込、事務職35名程度の大規模採用。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `hyogo-ako`, name: `赤穂市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6月試験／9月試験`, applyMonths: [5, 8], examMonths: [6, 9], method: `教養試験／適性検査＋面接`, features: `年2回実施。`, slotKey: `AUTUMN_SEP`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `hyogo-nishiwaki`, name: `西脇市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `SPI3（テストセンター）＋面接`, features: `公務員対策不要型。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-takarazuka`, name: `宝塚市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `5月16日(土)（新卒）／秋実施`, applyMonths: [4, 8], examMonths: [5, 9], method: `事務遂行能力検査（約70分）＋面接`, features: `新卒（5月）・既卒秋枠を柔軟設定。5/16市役所会場実施のため同日予定確認。`, slotKey: `MAY_16`, isTC: false, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `hyogo-miki`, name: `三木市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `7月試験`, applyMonths: [6], examMonths: [7], method: `基礎能力検査＋面接`, features: `7月独自日程。統一A日程と重複しない。`, slotKey: `JULY_UNI`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-takasago`, name: `高砂市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `教養試験／適性検査＋面接`, features: `統一A日程枠。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-kawanishi`, name: `川西市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `全国テストセンター方式＋面接`, features: `パブリックコネクト経由で10名募集。専門記述試験不要。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-ono`, name: `小野市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `基礎能力試験＋個別面接`, features: `人物重視。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-sanda`, name: `三田市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `基礎能力検査（SPI3等）＋面接`, features: `テストセンター方式。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-kasai`, name: `加西市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6・7月試験`, applyMonths: [5], examMonths: [6, 7], method: `SPI3 または 教養試験（選択制）＋面接`, features: `筆記科目を選択可能。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-tambasasayama`, name: `丹波篠山市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `教養試験＋適性検査＋面接`, features: `統一A日程枠。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-yabu`, name: `養父市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `日程B（7〜8月募集）`, applyMonths: [7], examMonths: [8], method: `テストセンター方式（教養・適性・作文）＋面接`, features: `大卒一般事務職5名募集。夏以降のテストセンター受検。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `hyogo-tamba`, name: `丹波市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `前期（5〜6月）／後期（9月）`, applyMonths: [5, 8], examMonths: [6, 9], method: `SPI3（テストセンター）＋面接`, features: `前期・後期ともにSPI3テストセンター方式。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `hyogo-minamiawaji`, name: `南あわじ市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `基礎能力検査＋面接`, features: `テストセンター受検対応。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-asago`, name: `朝来市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `夏期本募集／追加募集（11月受付・1/17試験）`, applyMonths: [6, 11], examMonths: [7, 1], method: `SCOA（基礎能力・パーソナリティ）＋面接`, features: `11月受付・1月試験の冬期追加募集も実施。`, slotKey: `JAN_ADD`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `hyogo-awaji`, name: `淡路市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `第1次募集（6/13頃）／第2次募集（9月）`, applyMonths: [5, 8], examMonths: [6, 9], method: `第1次：SPI3（能力・性格） → 2次個別面接`, features: `6月に本募集を実施。秋に第2次募集枠も設定。`, slotKey: `JUNE_MID`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `hyogo-shiso`, name: `宍粟市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `6月試験（事務A）／2次8月下旬`, applyMonths: [5], examMonths: [6], method: `職務能力＋事務適性＋作文 → 2次個人面接`, features: `リセット方式（最終合否は2次面接結果のみで決定）。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-kato`, name: `加東市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `前期（5月）／後期（8月）`, applyMonths: [4, 7], examMonths: [5, 8], method: `SPI3（テストセンター／オンライン）＋面接`, features: `前期・後期ともにSPI3方式。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `hyogo-tatsuno`, name: `たつの市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `7月試験／9月試験`, applyMonths: [6, 8], examMonths: [7, 9], method: `基礎能力検査＋面接`, features: `年2回実施。`, slotKey: `AUTUMN_SEP`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+
+      // --- 京都府（全15市のうち京都市除く14市） ---
+      { id: `kyoto-fukuchiyama`, name: `福知山市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `前期（5月）／後期（9月）／追加（12月）`, applyMonths: [4, 7, 11], examMonths: [5, 9, 12], method: `一般教養 または SPI3（テストセンター選択制）`, features: `筆記科目選択制！前期・後期・12月追加の年3回チャンス。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `kyoto-maizuru`, name: `舞鶴市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `春日程（4〜5月）／夏日程（6月）`, applyMonths: [4, 5], examMonths: [4, 6], method: `SPI3（テストセンター または 会場ペーパー選択）`, features: `全国テストセンター対応。4〜5月春日程あり。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false },
+      { id: `kyoto-ayabe`, name: `綾部市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `第1〜3回（年3回）＋通年枠`, applyMonths: [4, 7, 10], examMonths: [5, 8, 11], method: `SPI3（テストセンター）＋個別面接`, features: `年間を通じた複数回採用。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `kyoto-uji`, name: `宇治市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `教養試験／適性検査＋個別面接`, features: `統一A日程枠。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `kyoto-miyazu`, name: `宮津市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `前期（5〜6月）／後期（9月）`, applyMonths: [4, 8], examMonths: [5, 9], method: `前期：Web面接＋基礎能力検査 → 対面面接`, features: `初期Web面接を導入。年2回実施。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: true, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `kyoto-kameoka`, name: `亀岡市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `5月実施／8月実施／12月実施`, applyMonths: [4, 7, 11], examMonths: [5, 8, 12], method: `「かめおか方式」：1次面接 → 2次SPI3/教養選択＋作文`, features: `面接先行型・公務員対策不要。年3回（5/8/12月）実施で冬まで併願可。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: true, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `kyoto-joyo`, name: `城陽市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `第1期（6月下旬〜7月上旬）／秋季追加（10月）`, applyMonths: [5, 9], examMonths: [6, 10], method: `1次：個別面接 → 2次：BEST-A（テストセンター） → 3次面接`, features: `徹底した面接先行型。秋季10月追加募集あり。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `kyoto-muko`, name: `向日市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `8月募集・9月試験`, applyMonths: [8], examMonths: [9], method: `SPI3（テストセンター）＋面接`, features: `独自日程（秋型）。6月試験組の秋期併願に好適。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `kyoto-nagaokakyo`, name: `長岡京市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `基礎能力検査／適性検査＋口述試験`, features: `事務職約16名の大規模採用。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `kyoto-yawata`, name: `八幡市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `7月試験`, applyMonths: [6], examMonths: [7], method: `1次：集団討論 → 2次以降：能力検査＋個別面接`, features: `1次集団討論先行型。7月独自日程。`, slotKey: `JULY_UNI`, isTC: false, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `kyoto-kyotanabe`, name: `京田辺市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `6月試験（第1回）／7月試験（第2回）`, applyMonths: [5, 6], examMonths: [6, 7], method: `教養試験／適性検査＋個別面接`, features: `2期分割実施。`, slotKey: `JUNE_EARLY`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `kyoto-kyotango`, name: `京丹後市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `前期（6月）／後期（9月）`, applyMonths: [5, 8], examMonths: [6, 9], method: `SPI3（テストセンターまたは峰山庁舎選択）`, features: `前期・後期ともSPI3。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `kyoto-nantan`, name: `南丹市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `前期（6月）／後期（9月）／追加（冬）`, applyMonths: [5, 8, 11], examMonths: [6, 9, 12], method: `1次：口述試験（面接）＋適性検査`, features: `口述先行型選考。冬追加まで年3回。`, slotKey: `AUTUMN_SEP`, isTC: false, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `kyoto-kizugawa`, name: `木津川市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `テストセンター方式＋小論文＋面接`, features: `テストセンター方式導入。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+
+      // --- 滋賀県（全13市のうち高島市早期除く13市分） ---
+      { id: `shiga-otsu`, name: `大津市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `6月試験／追加枠等（公式ポータル要確認）`, applyMonths: [5], examMonths: [6], method: `SPI3（テストセンター）等＋面接`, features: `滋賀県庁所在地。テストセンター方式（SPI3）導入で民間併願可。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `shiga-kusatsu`, name: `草津市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `春実施枠（6月）／秋実施枠（9〜10月）`, applyMonths: [5, 8], examMonths: [6, 9], method: `テストセンター方式（SPI3 または 教養試験選択制）＋面接`, features: `春・秋の年2回実施。SPI/教養を選択可能で併願性が高い。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `shiga-moriyama`, name: `守山市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `6月試験中心（最新要項要確認）`, applyMonths: [5], examMonths: [6], method: `教養／基礎能力検査等＋面接`, features: `滋賀県南部人気ベッドタウン。最新試験方式（SPI等）は市公式要項で確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `shiga-hikone`, name: `彦根市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `前期（初夏）／後期等（最新要項要確認）`, applyMonths: [5], examMonths: [6], method: `基礎能力・教養等＋面接`, features: `湖東中核都市。前期・後期日程やテストセンター有無は公式要項を確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `shiga-nagahama`, name: `長浜市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `6月試験中心（最新要項要確認）`, applyMonths: [5], examMonths: [6], method: `基礎能力検査／教養＋面接`, features: `湖北中核都市。試験日程・方式は公式採用ページ要確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `shiga-omihachiman`, name: `近江八幡市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `6月試験中心（最新要項要確認）`, applyMonths: [5], examMonths: [6], method: `教養／基礎能力検査＋面接`, features: `湖東地域中心都市。公式募集要項でSPI対応等を確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `shiga-ritto`, name: `栗東市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `6月試験中心（最新要項要確認）`, applyMonths: [5], examMonths: [6], method: `基礎能力／教養＋面接`, features: `湖南地域。最新募集要項にて詳細確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `shiga-koka`, name: `甲賀市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `6月／秋実施等（最新要項要確認）`, applyMonths: [5], examMonths: [6], method: `基礎能力検査＋面接`, features: `甲賀地域拠点市。秋期追加募集の有無も含め要項確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `shiga-yasu`, name: `野洲市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `6月試験中心（最新要項要確認）`, applyMonths: [5], examMonths: [6], method: `教養／適性検査＋面接`, features: `湖南地域。公式案内にて確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `shiga-konan`, name: `湖南市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `6月／秋実施等（最新要項要確認）`, applyMonths: [5], examMonths: [6], method: `基礎能力検査＋面接`, features: `湖南地域。最新要項にて詳細確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `shiga-takashima`, name: `高島市（一般枠）`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `6月〜秋実施（早期チャレンジ枠別枠あり）`, applyMonths: [5], examMonths: [6], method: `基礎能力・人物重視選考`, features: `湖西地域。3年次向け早期チャレンジ枠（別掲）も実施。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `shiga-higashiomi`, name: `東近江市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `6月試験中心（最新要項要確認）`, applyMonths: [5], examMonths: [6], method: `基礎能力／教養＋面接`, features: `東近江地域中心都市。公式要項要確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `shiga-maibara`, name: `米原市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `6月試験中心（最新要項要確認）`, applyMonths: [5], examMonths: [6], method: `基礎能力／教養＋面接`, features: `新幹線停車駅を有する交通要衝。公式要項要確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+
+      // --- 奈良県（全12市） ---
+      { id: `nara-nara`, name: `奈良市`, pref: `奈良県`, cat: `奈良県（12市）`, schedule: `4〜6月実施`, applyMonths: [4, 5], examMonths: [5, 6], method: `SCOA＋事前面談＋書類選考 → オンライン／対面面接`, features: `SCOA・事前面談・オンライン面接を導入。民間併願と両立しやすい。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: true, springEarly: true, autumnOk: false, techOnly3: false },
+      { id: `nara-yamatotakada`, name: `大和高田市`, pref: `奈良県`, cat: `奈良県（12市）`, schedule: `前期（6月）／後期（9月）`, applyMonths: [5, 8], examMonths: [6, 9], method: `基礎能力検査＋面接`, features: `奈良スーパーアプリ等連携。前期・後期の年2回。`, slotKey: `AUTUMN_SEP`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `nara-yamatokoriyama`, name: `大和郡山市`, pref: `奈良県`, cat: `奈良県（12市）`, schedule: `5月試験`, applyMonths: [4], examMonths: [5], method: `基礎能力試験＋適性検査＋面接`, features: `5月早期型。統一A日程と重複しない。`, slotKey: `MAY_EARLY`, isTC: false, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false },
+      { id: `nara-tenri`, name: `天理市`, pref: `奈良県`, cat: `奈良県（12市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `教養試験／適性検査＋口述試験`, features: `統一A日程枠。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `nara-kashihara`, name: `橿原市`, pref: `奈良県`, cat: `奈良県（12市）`, schedule: `早期申込枠（4月）／通常枠（6月）`, applyMonths: [4, 5], examMonths: [4, 6], method: `テストセンター方式＋面接`, features: `4月早期枠を導入。テストセンター方式で併願容易。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false },
+      { id: `nara-sakurai`, name: `桜井市`, pref: `奈良県`, cat: `奈良県（12市）`, schedule: `5月試験／9月試験`, applyMonths: [4, 8], examMonths: [5, 9], method: `基礎能力＋事務能力（テストセンター）＋面接・ワーク`, features: `春・秋とも公務員対策不要。一般事務上級（4月採用6名程度・10月採用若干名）。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: true, techOnly3: false },
+      { id: `nara-gojo`, name: `五條市`, pref: `奈良県`, cat: `奈良県（12市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `教養試験／適性検査＋面接`, features: `パブリックコネクト申込対応（cbt-sテストセンター連携）。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `nara-gose`, name: `御所市`, pref: `奈良県`, cat: `奈良県（12市）`, schedule: `8〜9月実施（C区分・10月2次）`, applyMonths: [8], examMonths: [9], method: `全国テストセンター（事務能力＋適性） → 個人面接`, features: `8月下旬〜9月テストセンター受検。追加・後期募集あり。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `nara-ikoma`, name: `生駒市`, pref: `奈良県`, cat: `奈良県（12市）`, schedule: `4月試験（前期）`, applyMonths: [3], examMonths: [4], method: `SPI3（テストセンター）＋書類 → 2次面接・GD → 3次面接`, features: `4月1次実施の超早期型。文系行政職で春に内定を狙う筆頭候補。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false },
+      { id: `nara-kashiba`, name: `香芝市`, pref: `奈良県`, cat: `奈良県（12市）`, schedule: `6月試験`, applyMonths: [5], examMonths: [6], method: `基礎能力検査＋適性検査＋面接`, features: `統一A日程枠。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `nara-katsuragi`, name: `葛城市`, pref: `奈良県`, cat: `奈良県（12市）`, schedule: `5〜6月実施`, applyMonths: [4, 5], examMonths: [5, 6], method: `SPI方式（パブリックコネクト経由）＋面接`, features: `民間併願推進型。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false },
+      { id: `nara-uda`, name: `宇陀市`, pref: `奈良県`, cat: `奈良県（12市）`, schedule: `春期／秋期`, applyMonths: [5, 8], examMonths: [6, 9], method: `基礎能力検査＋面接`, features: `年2回実施。`, slotKey: `AUTUMN_SEP`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+
+      // --- 和歌山県（全9市） ---
+      { id: `wakayama-wakayama`, name: `和歌山市`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `6月試験中心（県庁・他市要項確認）`, applyMonths: [5], examMonths: [6], method: `教養・専門または基礎能力＋面接`, features: `和歌山県庁所在地。最新試験区分は市公式サイト要確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `wakayama-kainan`, name: `海南市`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `第1回（初夏）／第2回（8/28〜9/25受付・10/18(日)1次）`, applyMonths: [5, 9], examMonths: [6, 10], method: `公務員試験対策不要型（基礎能力＋面接）`, features: `10/18(日)第2回は民間志望者・転職者も受験しやすい対策不要型。任期付併願可。`, slotKey: `OCT_18`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `wakayama-arida`, name: `有田市`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `第1回（5月募集・6月）／第2回／第3回（11月募集・12月）`, applyMonths: [5, 11], examMonths: [6, 12], method: `1次：SPI3（市内会場） → 2次以降個別面接`, features: `年3回実施（12月第3回あり）。テストセンターではなく市内会場SPI3のため日程注意。`, slotKey: `WINTER_DEC`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `wakayama-shingu`, name: `新宮市`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `前期募集（5月受付・6月試験）`, applyMonths: [5], examMonths: [6], method: `1次：職務基礎力試験（60分・全国テストセンター可） → 2次面接`, features: `全国テストセンター受検対応。遠方からの受験も容易。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `wakayama-kinokawa`, name: `紀の川市`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `第1回（夏）／後期等（公式要項確認）`, applyMonths: [5], examMonths: [6], method: `基礎能力／教養＋面接`, features: `紀北地域主要市。第1回等の詳細は公式採用案内要確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `wakayama-hashimoto`, name: `橋本市`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `6月試験／秋募集等（最新要項確認）`, applyMonths: [5], examMonths: [6], method: `基礎能力／教養＋面接`, features: `大阪南河内隣接のベッドタウン。公式採用情報にて日程確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `wakayama-gobo`, name: `御坊市`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `夏〜秋実施（最新要項確認）`, applyMonths: [6], examMonths: [7], method: `教養／基礎能力＋面接`, features: `日高地域中心都市。公式要項要確認。`, slotKey: `JULY_UNI`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `wakayama-tanabe`, name: `田辺市`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `6月〜秋実施（最新要項確認）`, applyMonths: [5], examMonths: [6], method: `教養／基礎能力＋面接`, features: `紀南中核都市。公式要項要確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `wakayama-iwade`, name: `岩出市`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `6月〜秋実施（最新要項確認）`, applyMonths: [5], examMonths: [6], method: `教養／基礎能力＋面接`, features: `和歌山市隣接の成長自治体。公式要項要確認。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+
+      // --- 主要町村役場 ---
+      { id: `town-toyono-nose`, name: `豊能町・能勢町（共同採用）`, pref: `大阪府`, cat: `主要町村役場`, schedule: `6〜7月実施`, applyMonths: [5], examMonths: [6, 7], method: `基礎能力検査／教養試験＋適性検査`, features: `豊能郡2町合同採用試験。採用後に各町へ配属。`, slotKey: `JULY_UNI`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `town-tajiri`, name: `田尻町`, pref: `大阪府`, cat: `主要町村役場`, schedule: `秋（10〜12月）／随時`, applyMonths: [9, 10], examMonths: [10, 11], method: `ES審査・集団討論・集団面接`, features: `関空対岸の財政優良町。筆記に頼らない人物重視の独自選考。`, slotKey: `AUTUMN_OCT`, isTC: false, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `town-kumatori`, name: `熊取町`, pref: `大阪府`, cat: `主要町村役場`, schedule: `6月試験／秋日程`, applyMonths: [5, 8], examMonths: [6, 9], method: `テストセンター方式（SPI3／SCOA）＋面接`, features: `民間併願しやすいSPI方式。秋日程も併願可能。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `town-shimamoto`, name: `島本町`, pref: `大阪府`, cat: `主要町村役場`, schedule: `6月（統一A日程期）`, applyMonths: [5], examMonths: [6], method: `教養試験／基礎能力検査＋口述試験`, features: `京都・大阪のベッドタウンとして安定した人気。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `town-tadaoka`, name: `忠岡町`, pref: `大阪府`, cat: `主要町村役場`, schedule: `7〜9月実施`, applyMonths: [7], examMonths: [8], method: `基礎能力試験＋個別面接`, features: `独自日程で人物重視選考。`, slotKey: `AUTUMN_AUG`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `town-minamikawachi`, name: `太子町・河南町・千早赤阪村`, pref: `大阪府`, cat: `主要町村役場`, schedule: `各町ごとに夏〜秋実施`, applyMonths: [6, 7], examMonths: [7, 8, 9], method: `基礎能力検査＋小論文・面接`, features: `南河内地域。小論文や面接重視の選考。`, slotKey: `AUTUMN_SEP`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `town-oyamazaki-seika`, name: `大山崎町・精華町（京都）／王寺町（奈良）`, pref: `京都府`, cat: `主要町村役場`, schedule: `6月統一A日程期／9月町村統一`, applyMonths: [5, 8], examMonths: [6, 9], method: `教養・基礎能力＋面接`, features: `交通利便性の高い人気町。6月期と9月町村統一期に分かれる。`, slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `town-shirahama`, name: `白浜町・上富田町（和歌山）`, pref: `和歌山県`, cat: `主要町村役場`, schedule: `6〜7月／秋日程`, applyMonths: [5, 8], examMonths: [6, 9], method: `SPI3またはSCOA（全国テストセンター）＋面接`, features: `紀南の中心エリア。全国テストセンター方式を導入。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `town-kushimoto`, name: `串本町・那智勝浦町（和歌山）`, pref: `和歌山県`, cat: `主要町村役場`, schedule: `7〜10月実施`, applyMonths: [6, 8], examMonths: [7, 9], method: `基礎能力試験＋面接`, features: `早期枠や秋枠の複数回実施。`, slotKey: `AUTUMN_SEP`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `town-kihoku-arida`, name: `かつらぎ町・有田川町・湯浅町`, pref: `和歌山県`, cat: `主要町村役場`, schedule: `6〜9月実施`, applyMonths: [5, 8], examMonths: [6, 9], method: `基礎能力検査／統一教養＋面接`, features: `紀北・有田地域。9月第3日曜の町村統一試験対象含む。`, slotKey: `AUTUMN_UNI`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `town-wakayama-uni`, name: `印南町・みなべ町・日高川町・太地町`, pref: `和歌山県`, cat: `主要町村役場`, schedule: `7月・9月実施（和歌山県町村統一）`, applyMonths: [6, 8], examMonths: [7, 9], method: `和歌山県町村統一試験または個別選考`, features: `町村会統一採用試験（9月第3日曜等）は同日重複に注意。`, slotKey: `AUTUMN_UNI`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false }
+    ];
+
+    const CATEGORIES = [
+      `すべて`,
+      `国家公務員`,
+      `2府4県庁`,
+      `政令指定都市`,
+      `大阪府（33市）`,
+      `兵庫県（29市）`,
+      `京都府（15市）`,
+      `滋賀県（13市）`,
+      `奈良県（12市）`,
+      `和歌山県（9市）`,
+      `主要町村役場`
+    ];
+
+    const SLOT_LABELS = {
+      A_JUNE_3RD: `6月第3日曜（統一A日程）`,
+      NAT_IPPAN: `5月31日（日）（国家一般職）`,
+      NAT_TAX: `5月24日（日）（国税・財務専門官等）`,
+      NAT_COURT: `5月9日（土）（裁判所職員）`,
+      OCT_18: `10月18日(日) 一斉日程`,
+      MAY_16: `5月16日(土) 一斉実施`,
+      AUTUMN_UNI: `9月第3日曜（町村会統一試験等）`
+    };
+
+    const PRESETS = {
+      private_combo: [`pref-hyogo-early`, `pref-shiga-early`, `city-kyoto-early`, `city-sakai-spring`, `osaka-moriguchi`, `nara-ikoma`],
+      osaka_core: [`nat-ippan`, `pref-osaka`, `city-osaka-spring`, `osaka-higashiosaka`, `osaka-yao`, `osaka-kishiwada`],
+      kyoto_shiga: [`city-kyoto-early`, `pref-shiga-early`, `shiga-kusatsu`, `kyoto-kameoka`, `kyoto-fukuchiyama`, `kyoto-muko`]
+    };
+
+    // =========================================================================
+    // 2. アプリ状態管理 & 永続化（ブラウザごとの localStorage）
+    // =========================================================================
+    const appState = {
+      category: `すべて`,
+      search: ``,
+      sort: `pref`,
+      filters: {
+        nospec: false,
+        interview: false,
+        spring: false,
+        autumn: false,
+        tech3: false
+      },
+      selectedIds: []
+    };
+
+    const STORAGE_KEY = `wa-kansai-plan-2026-v1`;
+
+    function showStorageWarning() {
+      const warning = document.getElementById(`storage-warning`);
+      if (warning) warning.hidden = false;
+    }
+
+    function getSavedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        return window.notebookAppApi.getAppState();
+      }
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) {
+        console.warn(`State restore skipped:`, err);
+        showStorageWarning();
+        return null;
+      }
+    }
+
+    async function persistState() {
+      try {
+        const state = {
+          selectedIds: appState.selectedIds,
+          category: appState.category,
+          filters: appState.filters
+        };
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(state);
+        } else {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+      } catch (err) {
+        console.warn(`State save skipped:`, err);
+        showStorageWarning();
+      }
+    }
+
+    async function initApp() {
+      try {
+        const saved = await getSavedState();
+        if (saved && Array.isArray(saved.selectedIds)) {
+          appState.selectedIds = saved.selectedIds.filter(id => EXAM_DATA.some(item => item.id === id));
+        }
+        if (saved && saved.category && CATEGORIES.includes(saved.category)) {
+          appState.category = saved.category;
+        }
+        if (saved && saved.filters) {
+          Object.keys(appState.filters).forEach(k => {
+            if (typeof saved.filters[k] === `boolean`) appState.filters[k] = saved.filters[k];
+          });
+        }
+      } catch (err) {
+        console.warn(`State restore skipped:`, err);
+      }
+
+      renderCategoryTabs();
+      syncQuickFilterUI();
+      updateKPIs();
+      renderAllViews();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    // =========================================================================
+    // 3. フィルタリング・ソート・バッティング検知ロジック
+    // =========================================================================
+    function getCategoryCount(cat) {
+      if (cat === `すべて`) return EXAM_DATA.length;
+      if (cat === `大阪府（33市）`) return EXAM_DATA.filter(x => x.cat === cat || (x.cat === `政令指定都市` && x.pref === `大阪府` && !x.techOnly3)).length;
+      if (cat === `兵庫県（29市）`) return EXAM_DATA.filter(x => x.cat === cat || (x.cat === `政令指定都市` && x.pref === `兵庫県` && !x.techOnly3)).length;
+      if (cat === `京都府（15市）`) return EXAM_DATA.filter(x => x.cat === cat || (x.cat === `政令指定都市` && x.pref === `京都府` && !x.techOnly3)).length;
+      return EXAM_DATA.filter(x => x.cat === cat).length;
+    }
+
+    function getFilteredData() {
+      const q = appState.search.trim().toLowerCase();
+      let list = EXAM_DATA.filter(item => {
+        if (appState.category !== `すべて`) {
+          if (appState.category === `大阪府（33市）`) {
+            if (!(item.cat === `大阪府（33市）` || (item.cat === `政令指定都市` && item.pref === `大阪府` && !item.techOnly3))) return false;
+          } else if (appState.category === `兵庫県（29市）`) {
+            if (!(item.cat === `兵庫県（29市）` || (item.cat === `政令指定都市` && item.pref === `兵庫県` && !item.techOnly3))) return false;
+          } else if (appState.category === `京都府（15市）`) {
+            if (!(item.cat === `京都府（15市）` || (item.cat === `政令指定都市` && item.pref === `京都府` && !item.techOnly3))) return false;
+          } else if (item.cat !== appState.category) {
+            return false;
+          }
+        }
+
+        if (appState.filters.nospec && !item.noSpec) return false;
+        if (appState.filters.interview && !item.interviewFirst) return false;
+        if (appState.filters.spring && !item.springEarly) return false;
+        if (appState.filters.autumn && !item.autumnOk) return false;
+        if (appState.filters.tech3 && !item.techOnly3) return false;
+
+        if (q) {
+          const hay = `${item.name} ${item.pref} ${item.cat} ${item.schedule} ${item.method} ${item.features}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (appState.sort === `early`) {
+        list = [...list].sort((a, b) => Math.min(...a.examMonths) - Math.min(...b.examMonths));
+      } else if (appState.sort === `name`) {
+        list = [...list].sort((a, b) => a.name.localeCompare(b.name, `ja`));
+      }
+      return list;
+    }
+
+    function detectClashes(selectedItems) {
+      const clashes = [];
+      const clashIdSet = new Set();
+
+      // 1. 同日固定日程のバッティング
+      const slotMap = {};
+      selectedItems.forEach(item => {
+        if (!item.isTC && SLOT_LABELS[item.slotKey]) {
+          if (!slotMap[item.slotKey]) slotMap[item.slotKey] = [];
+          slotMap[item.slotKey].push(item);
+        }
+      });
+
+      Object.keys(slotMap).forEach(slot => {
+        if (slotMap[slot].length > 1) {
+          const items = slotMap[slot];
+          items.forEach(x => clashIdSet.add(x.id));
+          clashes.push({
+            type: `same_date`,
+            title: `同日試験バッティング：${SLOT_LABELS[slot]}`,
+            detail: `${items.map(i => i.name).join(` ／ `)} は1次試験が同日実施のため、通常はいずれか1つのみ受験可能です。`
+          });
+        }
+      });
+
+      // 2. 同一自治体内の重複受験不可（神戸市等）
+      const conflictGroups = {};
+      selectedItems.forEach(item => {
+        if (item.conflictGroup) {
+          if (!conflictGroups[item.conflictGroup]) conflictGroups[item.conflictGroup] = [];
+          conflictGroups[item.conflictGroup].push(item);
+        }
+      });
+      Object.keys(conflictGroups).forEach(g => {
+        if (conflictGroups[g].length > 1) {
+          const items = conflictGroups[g];
+          items.forEach(x => clashIdSet.add(x.id));
+          clashes.push({
+            type: `rule_conflict`,
+            title: `同一年度・重複受験不可の警告`,
+            detail: `${items.map(i => i.name).join(` と `)} は人事委員会規定により同一年度内の重複受験ができません。`
+          });
+        }
+      });
+
+      // 3. 行政職と3年秋（技術限定）混在アラート
+      const hasTech3 = selectedItems.some(i => i.techOnly3);
+      const hasNonTech = selectedItems.some(i => !i.techOnly3);
+      if (hasTech3 && hasNonTech) {
+        clashes.push({
+          type: `tech_mix`,
+          title: `【区分混在注意】3年秋枠（技術職限定）が含まれています`,
+          detail: `大学3年秋〜冬の早期チャレンジ枠は土木・建築・電気・機械等の技術職限定です。一般行政・事務職志望の場合は対象外となる点にご注意ください。`
+        });
+      }
+
+      return { clashes, clashIdSet };
+    }
+
+    // =========================================================================
+    // 4. UIレンダリング関数
+    // =========================================================================
+    function updateKPIs() {
+      const totalEl = document.getElementById(`kpi-total-count`);
+      const spiEl = document.getElementById(`kpi-spi-count`);
+      const springEl = document.getElementById(`kpi-spring-count`);
+      if (totalEl) totalEl.textContent = `${EXAM_DATA.length}区分`;
+      if (spiEl) spiEl.textContent = `${EXAM_DATA.filter(x => x.noSpec).length}区分`;
+      if (springEl) springEl.textContent = `${EXAM_DATA.filter(x => x.springEarly).length}区分`;
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById(`category-tabs`);
+      if (!container) return;
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = appState.category === cat;
+        return `<button type="button" role="tab" aria-selected="${active ? `true` : `false`}" class="tab-btn" onclick="selectCategory('${cat}')">${cat}</button>`;
+      }).join(``);
+    }
+
+    function syncQuickFilterUI() {
+      const keys = [`nospec`, `interview`, `spring`, `autumn`, `tech3`];
+      keys.forEach(k => {
+        const el = document.getElementById(`pill-${k}`);
+        if (el) el.setAttribute(`aria-pressed`, appState.filters[k] ? `true` : `false`);
+      });
+      const techWarn = document.getElementById(`tech3-contextual-warning`);
+      if (techWarn) {
+        if (appState.filters.tech3) techWarn.classList.remove(`hidden`);
+        else techWarn.classList.add(`hidden`);
+      }
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById(`exam-table-body`);
+      const emptyBox = document.getElementById(`empty-table-state`);
+      const countEl = document.getElementById(`filtered-count`);
+      if (!tbody) return;
+
+      const rows = getFilteredData();
+      if (countEl) countEl.textContent = String(rows.length);
+
+      if (rows.length === 0) {
+        tbody.innerHTML = ``;
+        if (emptyBox) emptyBox.classList.remove(`hidden`);
+        return;
+      }
+      if (emptyBox) emptyBox.classList.add(`hidden`);
+
+      tbody.innerHTML = rows.map(item => {
+        const isSelected = appState.selectedIds.includes(item.id);
+        const badges = [];
+        if (item.techOnly3) {
+          badges.push(`<span class="badge badge-amber">3年秋・技術職限定</span>`);
+        } else if (item.springEarly) {
+          badges.push(`<span class="badge badge-emerald">4年春・早期先行</span>`);
+        }
+        if (item.isTC) {
+          badges.push(`<span class="badge badge-navy">TC/Web柔軟</span>`);
+        }
+        if (item.noSpec) {
+          badges.push(`<span class="badge badge-slate">専門不要</span>`);
+        }
+        if (item.interviewFirst) {
+          badges.push(`<span class="badge badge-emerald">面接・録画先行</span>`);
+        }
+        if (item.autumnOk) {
+          badges.push(`<span class="badge badge-slate">秋以降可</span>`);
+        }
+
+        return `
+          <tr>
+            <td>
+              <div class="font-bold text-sm" style="color: var(--primary);">${item.name}</div>
+              <div class="text-xs mt-0.5" style="color: var(--on-surface-variant);">${item.pref} ／ ${item.cat}</div>
+              <div class="flex flex-wrap gap-1 mt-1.5">${badges.join(``)}</div>
+            </td>
+            <td class="text-xs sm:text-sm font-medium">${item.schedule}</td>
+            <td class="text-xs sm:text-sm">${item.method}</td>
+            <td class="text-xs leading-relaxed" style="color: var(--on-surface-variant);">${item.features}</td>
+            <td>
+              <button
+                type="button"
+                onclick="toggleSelectExam('${item.id}')"
+                class="${isSelected ? `btn-emerald` : `btn-outline`} w-full text-xs px-2 py-2"
+                aria-pressed="${isSelected ? `true` : `false`}"
+              >
+                ${isSelected ? `✓ 登録済` : `＋ 併願追加`}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function renderSimulator() {
+      const selectedItems = appState.selectedIds
+        .map(id => EXAM_DATA.find(x => x.id === id))
+        .filter(Boolean);
+
+      const headerCount = document.getElementById(`header-plan-count`);
+      const kpiSelected = document.getElementById(`kpi-selected-count`);
+      const kpiClash = document.getElementById(`kpi-clash-status`);
+      const alertBox = document.getElementById(`clash-alert-box`);
+      const listBox = document.getElementById(`selected-plan-list`);
+
+      if (headerCount) headerCount.textContent = String(selectedItems.length);
+      if (kpiSelected) kpiSelected.textContent = String(selectedItems.length);
+
+      const { clashes, clashIdSet } = detectClashes(selectedItems);
+
+      if (kpiClash) {
+        if (clashes.length > 0) {
+          kpiClash.textContent = `${clashes.length}件の重複・注意あり`;
+          kpiClash.style.color = `var(--error)`;
+        } else {
+          kpiClash.textContent = selectedItems.length > 0 ? `日程バッティングなし` : `バッティングなし`;
+          kpiClash.style.color = `var(--secondary)`;
+        }
+      }
+
+      if (alertBox) {
+        if (selectedItems.length === 0) {
+          alertBox.className = `p-3 rounded text-xs space-y-1`;
+          alertBox.style.backgroundColor = `var(--surface-container)`;
+          alertBox.style.color = `var(--on-surface)`;
+          alertBox.innerHTML = `<div class="font-bold">まだ併願先が登録されていません</div><p>左の一覧から「＋ 併願追加」またはモデルプランを押すと、同日バッティング判定が自動で走ります。</p>`;
+        } else if (clashes.length === 0) {
+          alertBox.className = `alert-spring p-3 rounded text-xs space-y-1`;
+          alertBox.style.backgroundColor = ``;
+          alertBox.style.color = ``;
+          alertBox.innerHTML = `<div class="font-bold">✓ バッティング判定：重複なし（${selectedItems.length}件すべて併願可能）</div><p>テストセンターや別日程をうまく組み合わせた理想的な併願構成です。</p>`;
+        } else {
+          alertBox.className = `alert-clash p-3 rounded text-xs space-y-2`;
+          alertBox.style.backgroundColor = ``;
+          alertBox.style.color = ``;
+          alertBox.innerHTML = clashes.map(c => `
+            <div>
+              <div class="font-bold">⚠ ${c.title}</div>
+              <p class="mt-0.5">${c.detail}</p>
+            </div>
+          `).join(``);
+        }
+      }
+
+      if (listBox) {
+        if (selectedItems.length === 0) {
+          listBox.innerHTML = `
+            <div class="p-4 text-center rounded border border-dashed text-xs" style="border-color: var(--outline-variant); color: var(--on-surface-variant);">
+              併願候補を追加するとここに一覧表示されます。
+            </div>
+          `;
+        } else {
+          listBox.innerHTML = selectedItems.map(item => {
+            const isClash = clashIdSet.has(item.id);
+            return `
+              <div class="p-2.5 rounded border flex items-start justify-between gap-2" style="border-color: ${isClash ? `var(--error)` : `var(--outline-variant)`}; background-color: ${isClash ? `var(--error-container)` : `var(--surface-container-low)`};">
+                <div class="min-w-0">
+                  <div class="font-bold text-xs truncate" style="color: var(--primary);">${item.name}</div>
+                  <div class="text-xs mt-0.5" style="color: var(--on-surface-variant);">${item.schedule}</div>
+                  ${isClash ? `<span class="badge badge-red mt-1">日程・規定重複注意</span>` : ``}
+                  ${item.techOnly3 ? `<span class="badge badge-amber mt-1">技術職限定</span>` : ``}
+                </div>
+                <button type="button" onclick="toggleSelectExam('${item.id}')" class="text-xs px-2 py-1 rounded border bg-white shrink-0 cursor-pointer" style="border-color: var(--outline-variant); color: var(--on-surface-variant);" aria-label="${item.name}を削除">
+                  削除
+                </button>
+              </div>
+            `;
+          }).join(``);
+        }
+      }
+    }
+
+    function renderGantt() {
+      const container = document.getElementById(`gantt-container`);
+      const summaryBox = document.getElementById(`print-detail-summary`);
+      if (!container) return;
+
+      const selectedItems = appState.selectedIds
+        .map(id => EXAM_DATA.find(x => x.id === id))
+        .filter(Boolean)
+        .sort((a, b) => Math.min(...a.examMonths) - Math.min(...b.examMonths));
+
+      if (selectedItems.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center border border-dashed rounded" style="border-color: var(--outline-variant); color: var(--on-surface-variant);">
+            <p class="text-sm font-semibold mb-1">年間ガントチャートに表示する試験がまだありません</p>
+            <p class="text-xs mb-3">上の自治体一覧から気になる自治体を「＋ 併願追加」するか、以下のサンプルプランを読み込んでください。</p>
+            <button type="button" onclick="loadPreset('private_combo')" class="btn-emerald text-xs">
+              モデルプラン「民間併願・SPI特化（6自治体）」を読み込む
+            </button>
+          </div>
+        `;
+        if (summaryBox) summaryBox.innerHTML = ``;
+        return;
+      }
+
+      const { clashIdSet } = detectClashes(selectedItems);
+      const months = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2];
+
+      let html = `<div class="min-w-[640px]">`;
+      html += `<div class="gantt-grid border-b font-bold" style="border-color: var(--primary); background-color: var(--surface-container);">`;
+      html += `<div class="p-2" style="color: var(--primary);">受験先・区分</div>`;
+      months.forEach(m => {
+        html += `<div class="p-2 text-center border-l" style="border-color: var(--outline-variant); color: var(--primary);">${m}月</div>`;
+      });
+      html += `</div>`;
+
+      selectedItems.forEach(item => {
+        const isClash = clashIdSet.has(item.id);
+        html += `<div class="gantt-grid border-b items-center" style="border-color: var(--outline-variant);">`;
+        html += `<div class="p-2 pr-3 font-semibold truncate" title="${item.name}">${item.name}</div>`;
+        months.forEach(m => {
+          const isExam = item.examMonths.includes(m);
+          const isApply = item.applyMonths.includes(m);
+          let cellHtml = ``;
+          if (isExam) {
+            const barClass = isClash ? `gantt-bar-clash` : (item.techOnly3 ? `gantt-bar-tech` : `gantt-bar-exam`);
+            cellHtml = `<div class="h-5 rounded-sm flex items-center justify-center font-bold ${barClass}" title="${item.schedule}">試験</div>`;
+          } else if (isApply) {
+            cellHtml = `<div class="h-5 rounded-sm flex items-center justify-center gantt-bar-accept" title="受付・準備目安">申込</div>`;
+          }
+          html += `<div class="p-1 border-l h-full flex items-center justify-center" style="border-color: var(--outline-variant);">${cellHtml}</div>`;
+        });
+        html += `</div>`;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+
+      if (summaryBox) {
+        summaryBox.innerHTML = `
+          <h3 class="text-xs font-bold mb-2" style="color: var(--primary);">選択済み併願リスト 詳細メモ（${selectedItems.length}件）</h3>
+          <div class="overflow-x-auto">
+            <table class="data-table text-xs">
+              <thead>
+                <tr>
+                  <th>自治体・試験区分</th>
+                  <th>実施日程</th>
+                  <th>1次試験・選考方式</th>
+                  <th>注意・特徴</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${selectedItems.map(i => `
+                  <tr>
+                    <td class="font-bold">${i.name}${i.techOnly3 ? ` <span class="badge badge-amber">技術職限定</span>` : ``}</td>
+                    <td>${i.schedule}</td>
+                    <td>${i.method}</td>
+                    <td>${i.features}</td>
+                  </tr>
+                `).join(``)}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function renderAllViews() {
+      renderTable();
+      renderSimulator();
+      renderGantt();
+    }
+
+    // =========================================================================
+    // 5. イベントハンドラー（すべて function 宣言でホイスト）
+    // =========================================================================
+    function selectCategory(cat) {
+      appState.category = cat;
+      renderCategoryTabs();
+      renderTable();
+      persistState();
+    }
+
+    function handleSearchInput(val) {
+      appState.search = val;
+      renderTable();
+    }
+
+    function handleSortChange(val) {
+      appState.sort = val;
+      renderTable();
+    }
+
+    function toggleQuickFilter(key) {
+      appState.filters[key] = !appState.filters[key];
+      if (key === `tech3` && appState.filters.tech3) {
+        appState.category = `すべて`;
+        renderCategoryTabs();
+      }
+      syncQuickFilterUI();
+      renderTable();
+      persistState();
+    }
+
+    function resetAllFilters() {
+      appState.category = `すべて`;
+      appState.search = ``;
+      appState.sort = `pref`;
+      Object.keys(appState.filters).forEach(k => { appState.filters[k] = false; });
+
+      const searchEl = document.getElementById(`search-input`);
+      const sortEl = document.getElementById(`sort-select`);
+      if (searchEl) searchEl.value = ``;
+      if (sortEl) sortEl.value = `pref`;
+
+      renderCategoryTabs();
+      syncQuickFilterUI();
+      renderTable();
+      persistState();
+    }
+
+    function toggleSelectExam(id) {
+      const idx = appState.selectedIds.indexOf(id);
+      if (idx >= 0) {
+        appState.selectedIds.splice(idx, 1);
+      } else {
+        appState.selectedIds.push(id);
+      }
+      renderAllViews();
+      persistState();
+    }
+
+    function clearPlanList(btn) {
+      if (appState.selectedIds.length === 0) return;
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押すと全解除`;
+        setTimeout(() => {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `全解除`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `全解除`;
+      }
+      appState.selectedIds = [];
+      renderAllViews();
+      persistState();
+    }
+
+    function loadPreset(presetKey) {
+      const ids = PRESETS[presetKey];
+      if (!ids) return;
+      appState.selectedIds = [...ids];
+      renderAllViews();
+      persistState();
+    }
+
+    function scrollToPlanner() {
+      const el = document.getElementById(`planner-section`);
+      if (el) el.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function printPlanSheet() {
+      window.print();
+    }
+
+    function exportPlanCSV() {
+      const targetItems = appState.selectedIds.length > 0
+        ? appState.selectedIds.map(id => EXAM_DATA.find(x => x.id === id)).filter(Boolean)
+        : getFilteredData();
+
+      const header = [`自治体・試験区分`, `府県`, `カテゴリ`, `実施日程`, `試験方式`, `専門不要`, `4年春早期`, `秋以降可`, `3年秋技術限定`, `特色・備考`];
+      const rows = targetItems.map(item => [
+        item.name,
+        item.pref,
+        item.cat,
+        item.schedule,
+        item.method,
+        item.noSpec ? `○` : `-`,
+        item.springEarly ? `○` : `-`,
+        item.autumnOk ? `○` : `-`,
+        item.techOnly3 ? `要注意(技術限定)` : `-`,
+        item.features
+      ].map(cell => `"${String(cell).replace(/"/g, `""`)}"`).join(`,`));
+
+      const csv = `\uFEFF` + header.join(`,`) + `\n` + rows.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `kansai_koumuin_plan_2026.csv`
+        });
+      } else {
+        const blob = new Blob([csv], { type: `text/csv;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `kansai_koumuin_plan_2026.csv`;
+        link.style.display = `none`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
