@@ -244,7 +244,7 @@
     .tab-btn {
       min-height: 44px;
       padding: var(--space-xs) var(--space-md);
-      border-bottom: 2px solid transparent;
+      border: 1px solid var(--outline-variant); border-radius: 999px; background-color: var(--surface-container-low);
       color: var(--on-surface-variant);
       font-weight: 500;
       font-size: 0.875rem;
@@ -253,8 +253,8 @@
       transition: color var(--dur-micro) var(--ease-out);
     }
     .tab-btn[aria-selected="true"] {
-      color: var(--primary);
-      border-bottom-color: var(--secondary);
+      color: #ffffff;
+      background-color: var(--secondary); border-color: var(--secondary);
       font-weight: 700;
     }
 
@@ -566,8 +566,8 @@
           </div>
 
           <!-- 地域・区分タブ -->
-          <div class="overflow-x-auto border-b" style="border-color: var(--outline-variant);">
-            <div class="flex gap-1" role="tablist" aria-label="地域・区分タブ" id="category-tabs">
+          <div class="border-b" style="border-color: var(--outline-variant);">
+            <div class="flex flex-wrap gap-1 py-2" role="tablist" aria-label="地域・区分タブ" id="category-tabs">
               <!-- JS populated -->
             </div>
           </div>
