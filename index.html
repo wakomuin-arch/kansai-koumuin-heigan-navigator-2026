@@ -430,45 +430,17 @@
   <main class="page-grid">
     <p id="storage-warning" hidden role="alert" class="alert-clash p-3 rounded text-sm">このブラウザに計画を保存できませんでした。必要に応じてCSVまたはPDFで保存してください。</p>
 
-    <!-- 3. 重要注意喚起：早期受験2区分の明確な切り分けバナー -->
-    <section aria-labelledby="early-warning-heading">
-      <div class="section-head mb-3">
-        <h2 id="early-warning-heading" class="font-bold flex items-center gap-2" style="font-size: var(--headline-size); color: var(--primary);">
-          <i data-lucide="alert-triangle" class="w-5 h-5" style="color: var(--warning);" aria-hidden="true"></i>
-          <span>【重要】「早期受験」2区分の混同に注意！対象学年・職種が異なります</span>
-        </h2>
-        <span class="text-xs font-medium" style="color: var(--on-surface-variant);">志望職種（行政・事務 vs 技術）と学年を必ず確認</span>
+    <section aria-labelledby="usage-heading" class="figure-card no-print">
+      <div class="section-head mb-3"><h2 id="usage-heading" class="font-bold" style="font-size: var(--headline-size); color: var(--primary);">このページの使い方・活用方法</h2></div>
+      <p class="text-sm mb-3">志望先の候補を探し、試験日程から逆算して、自分に合った受験・学習計画を立てましょう。</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="p-3 rounded" style="background: var(--surface-container);"><h3 class="font-bold mb-1" style="color: var(--secondary);">① 志望先を探す</h3><p class="text-sm">自治体名の検索や、地域・試験方式の絞り込みで候補を探します。</p></div>
+        <div class="p-3 rounded" style="background: var(--surface-container);"><h3 class="font-bold mb-1" style="color: var(--secondary);">② 併願先を追加</h3><p class="text-sm">気になる試験の「＋併願追加」を押し、候補を登録します。</p></div>
+        <div class="p-3 rounded" style="background: var(--surface-container);"><h3 class="font-bold mb-1" style="color: var(--secondary);">③ 日程を確認</h3><p class="text-sm">併願シミュレーターで試験の重なりを確認し、受験先を検討します。</p></div>
+        <div class="p-3 rounded" style="background: var(--surface-container);"><h3 class="font-bold mb-1" style="color: var(--secondary);">④ 計画を保存・出力</h3><p class="text-sm">マイ受験計画シートはこのブラウザに自動保存。印刷・PDF保存・CSV出力もできます。</p></div>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="alert-spring p-4 rounded">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="badge badge-emerald">文系・行政職もOK</span>
-            <span class="text-xs font-mono font-bold">大学4年春（3月〜5月）</span>
-          </div>
-          <h3 class="font-bold text-base mb-1">① 大学4年春・早期先行枠（一般行政・事務職対象）</h3>
-          <p class="text-xs sm:text-sm leading-relaxed mb-2">
-            民間就活と並行して<strong>文系・一般行政職志望者</strong>が大学4年の春〜初夏に早期内定を狙える区分。SPI3（テストセンター）や人物面接中心の試験が多いのが特徴です。
-          </p>
-          <p class="text-xs font-semibold">
-            代表例：兵庫県（早期SPI枠・4月）／ 滋賀県（先行実施枠・4月）／ 京都市（京都方式・4月）／ 生駒市（前期・4月）／ 守口市（前期・4月）／ 橿原市（早期・4月）
-          </p>
-        </div>
-
-        <div class="alert-tech-only p-4 rounded">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="badge badge-amber">※技術職限定・事務職対象外</span>
-            <span class="text-xs font-mono font-bold">大学3年秋〜冬（8月〜12月）</span>
-          </div>
-          <h3 class="font-bold text-base mb-1">② 大学3年秋〜冬受験（※技術系職種限定・要注意）</h3>
-          <p class="text-xs sm:text-sm leading-relaxed mb-2">
-            神戸市「大学卒チャレンジ枠（9〜10月試験・11月合格）」や堺市「秋季大学3年生対象選考（8〜9月受付）」は、<strong>土木・建築・電気・機械等の【技術系職種限定】</strong>です。<strong>一般行政・事務職は対象外</strong>のため混同に注意してください。
-          </p>
-          <p class="text-xs font-semibold">
-            代表例：神戸市（大学卒チャレンジ枠・3年11月内定）／ 堺市（秋季大学3年次向け枠）／ 京都府（一類・技術系前倒し）
-          </p>
-        </div>
-      </div>
+      <p class="mt-3 p-3 rounded text-sm" style="background: var(--secondary-container); color: var(--on-secondary-container);"><strong>受験対策に活用：</strong>受験先の試験日と必要な科目・試験方式を確認し、そこから逆算して、筆記・SPI／SCOA・論作文・面接などの準備をいつから始めるか、学習計画を立てましょう。</p>
+      <p class="mt-2 text-xs" style="color: var(--on-surface-variant);">※ 掲載内容は過年度の参考情報です。試験日・受験資格・試験内容は各実施機関の最新の募集要項をご確認ください。自動保存は同じブラウザ内のみです。</p>
     </section>
 
     <!-- 4. KPIサマリーカード -->
@@ -682,6 +654,47 @@
             <li><strong>8月〜冬（後期・C日程）</strong>：守口後期・八尾後期・和泉後期・姫路10月・海南第2回・町村統一等で秋まで粘り強く併願。</li>
           </ol>
         </div>
+    <!-- 3. 重要注意喚起：早期受験2区分の明確な切り分けバナー -->
+    <section aria-labelledby="early-warning-heading">
+      <div class="section-head mb-3">
+        <h2 id="early-warning-heading" class="font-bold flex items-center gap-2" style="font-size: var(--headline-size); color: var(--primary);">
+          <i data-lucide="alert-triangle" class="w-5 h-5" style="color: var(--warning);" aria-hidden="true"></i>
+          <span>【重要】「早期受験」2区分の混同に注意！対象学年・職種が異なります</span>
+        </h2>
+        <span class="text-xs font-medium" style="color: var(--on-surface-variant);">志望職種（行政・事務 vs 技術）と学年を必ず確認</span>
+      </div>
+
+      <div class="grid grid-cols-1 grid-cols-1 gap-4">
+        <div class="alert-spring p-4 rounded">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="badge badge-emerald">文系・行政職もOK</span>
+            <span class="text-xs font-mono font-bold">大学4年春（3月〜5月）</span>
+          </div>
+          <h3 class="font-bold text-base mb-1">① 大学4年春・早期先行枠（一般行政・事務職対象）</h3>
+          <p class="text-xs sm:text-sm leading-relaxed mb-2">
+            民間就活と並行して<strong>文系・一般行政職志望者</strong>が大学4年の春〜初夏に早期内定を狙える区分。SPI3（テストセンター）や人物面接中心の試験が多いのが特徴です。
+          </p>
+          <p class="text-xs font-semibold">
+            代表例：兵庫県（早期SPI枠・4月）／ 滋賀県（先行実施枠・4月）／ 京都市（京都方式・4月）／ 生駒市（前期・4月）／ 守口市（前期・4月）／ 橿原市（早期・4月）
+          </p>
+        </div>
+
+        <div class="alert-tech-only p-4 rounded">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="badge badge-amber">※技術職限定・事務職対象外</span>
+            <span class="text-xs font-mono font-bold">大学3年秋〜冬（8月〜12月）</span>
+          </div>
+          <h3 class="font-bold text-base mb-1">② 大学3年秋〜冬受験（※技術系職種限定・要注意）</h3>
+          <p class="text-xs sm:text-sm leading-relaxed mb-2">
+            神戸市「大学卒チャレンジ枠（9〜10月試験・11月合格）」や堺市「秋季大学3年生対象選考（8〜9月受付）」は、<strong>土木・建築・電気・機械等の【技術系職種限定】</strong>です。<strong>一般行政・事務職は対象外</strong>のため混同に注意してください。
+          </p>
+          <p class="text-xs font-semibold">
+            代表例：神戸市（大学卒チャレンジ枠・3年11月内定）／ 堺市（秋季大学3年次向け枠）／ 京都府（一類・技術系前倒し）
+          </p>
+        </div>
+      </div>
+    </section>
+
       </aside>
     </div>
 
