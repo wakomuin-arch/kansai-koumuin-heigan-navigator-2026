@@ -681,12 +681,12 @@
 
         <div class="alert-tech-only p-4 rounded">
           <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="badge badge-amber">※技術職限定・事務職対象外</span>
+            <span class="badge badge-amber">※区分ごとの対象職種を確認</span>
             <span class="text-xs font-mono font-bold">大学3年秋〜冬（8月〜12月）</span>
           </div>
-          <h3 class="font-bold text-base mb-1">② 大学3年秋〜冬受験（※技術系職種限定・要注意）</h3>
+          <h3 class="font-bold text-base mb-1">② 大学3年秋〜冬受験（対象職種に注意）</h3>
           <p class="text-xs sm:text-sm leading-relaxed mb-2">
-            神戸市「大学卒チャレンジ枠（9〜10月試験・11月合格）」や堺市「秋季大学3年生対象選考（8〜9月受付）」は、<strong>土木・建築・電気・機械等の【技術系職種限定】</strong>です。<strong>一般行政・事務職は対象外</strong>のため混同に注意してください。
+            神戸市「大学卒チャレンジ枠（9〜10月試験・11月合格）」や堺市「秋季大学3年生対象選考（8〜9月受付）」は、<strong>土木・建築・電気・機械等の【技術系職種限定】</strong>です。<strong>一般行政・事務職は対象外</strong>のため混同に注意してください。一方、高島市の早期採用枠は一般行政職が対象です。
           </p>
           <p class="text-xs font-semibold">
             代表例：神戸市（大学卒チャレンジ枠・3年11月内定）／ 堺市（秋季大学3年次向け枠）／ 京都府（一類・技術系前倒し）
@@ -945,10 +945,10 @@
       },
       {
         id: `tech3-takashima`, name: `高島市（滋賀）【早期チャレンジ枠】`, pref: `滋賀県`, cat: `滋賀県（13市）`,
-        schedule: `秋期実施（大学3年次等対象）`, applyMonths: [8, 9], examMonths: [10],
-        method: `人物重視選考`,
-        features: `【大学3年次チャレンジ枠】地方都市でも優秀学生の早期確保を狙い導入。対象職種は公式要項を要確認。`,
-        slotKey: `AUTUMN_OCT`, isTC: false, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: true, techOnly3: true
+        schedule: `2026年10月2日（金）～10月23日（金）（一般行政職・早期採用枠、第1次）`, applyMonths: [10], examMonths: [10],
+        method: `第1次：事務能力検査（SCOA-C・テストセンター） → 第2次：プレゼン型面接・個人面接`,
+        features: `一般行政職（上級）の早期採用枠。2028年3月に大学等を卒業・修了見込みの方が対象。採用は2028年4月。会場は近畿2府4県に限定。`,
+        slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false
       },
 
       // --- 大阪府（全33市のうち政令2市除く31市） ---
@@ -1300,7 +1300,7 @@
         clashes.push({
           type: `tech_mix`,
           title: `【区分混在注意】3年秋枠（技術職限定）が含まれています`,
-          detail: `大学3年秋〜冬の早期チャレンジ枠は土木・建築・電気・機械等の技術職限定です。一般行政・事務職志望の場合は対象外となる点にご注意ください。`
+          detail: `選択された技術職限定枠は、一般行政・事務職志望の場合は対象外です。早期採用枠の対象職種は自治体ごとに確認してください。`
         });
       }
 
