@@ -843,18 +843,20 @@
       },
       {
         id: `pref-shiga-early`, name: `滋賀県（先行実施枠・春SPI試験型）`, pref: `滋賀県`, cat: `2府4県庁`,
-        schedule: `4月上旬（3〜4月受付・5月下旬〜6月上旬最終合格）`, applyMonths: [3, 4], examMonths: [4],
+        schedule: `2026年4月2日（木）～4月15日（水）（春試験SPI・第1次）`, applyMonths: [3], examMonths: [4],
         method: `1次：SPI3（テストセンター100点）＋人物面接（200点） → 2次面接・集団討論・論文`,
-        features: `民間の就活スケジュールに完全一致。行政DX等も併設し4年春に早期内定可能。`,
+        features: `申込は3月2日～26日。行政の最終合格発表は5月29日。春試験と夏試験の併願も可能。`,
         slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false
       },
       {
-        id: `pref-shiga-gen`, name: `滋賀県（一般枠・アピール試験型）`, pref: `滋賀県`, cat: `2府4県庁`,
-        schedule: `6月（一般枠：統一A日程／アピール型）`, applyMonths: [5], examMonths: [6],
-        method: `教養＋専門（一般）またはアピール型選考`,
-        features: `先行実施枠と異なる方式で県政を担う人材を募集。`,
+        id: `pref-shiga-gen`, name: `滋賀県（夏試験・専門試験型）`, pref: `滋賀県`, cat: `2府4県庁`,
+        schedule: `2026年6月21日（日）（夏試験・第1次筆記）`, applyMonths: [5], examMonths: [6],
+        method: `教養・専門試験、人物面接等`,
+        features: `行政・行政DX・警察事務が対象。5月1日～25日受付。春試験との併願可。`,
         slotKey: `A_JUNE_3RD`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false
       },
+      { id: `pref-shiga-winter`, name: `滋賀県（冬試験・SPI試験型）`, pref: `滋賀県`, cat: `2府4県庁`, schedule: `2026年11月19日（木）～12月18日（金）（冬試験SPI3・第1次）`, applyMonths: [10,11], examMonths: [11,12], method: `第1次：SPI3 → 第2次：行政は論文・人物面接・集団討論、社会福祉・技術系は人物面接・専門性面接`, features: `大学卒業程度・新卒も受験可能。申込は10月30日～11月30日。年齢・資格要件を募集案内で確認。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+
       {
         id: `pref-nara`, name: `奈良県（Ⅰ種・春実施／夏実施／秋追加）`, pref: `奈良県`, cat: `2府4県庁`,
         schedule: `春（4月SPI3等）／夏（6月統一A日程）／秋追加（10月テストセンター等）`, applyMonths: [3, 5, 9], examMonths: [4, 6, 10],
