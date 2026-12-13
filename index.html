@@ -313,6 +313,20 @@
     .data-table tr:hover td {
       background-color: var(--background);
     }
+    .exam-sources {
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+    }
+    .exam-sources ul {
+      list-style: none;
+      margin: 0.15rem 0 0;
+      padding: 0;
+    }
+    .exam-sources a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
 
     .gantt-chart {
       min-width: 700px;
@@ -1157,6 +1171,536 @@
       { id: `town-hidakagawa`, name: `日高川町（一般行政職）`, pref: `和歌山県`, cat: `主要町村役場`, schedule: `2026年9月20日（日）（第1次）／10月25日（日）（第2次面接、予定）`, applyMonths: [7, 8], examMonths: [9, 10], method: `第1次：職務能力試験・適性検査・事務適性検査 → 第2次：面接`, features: `申込は7月21日～8月18日（郵送は必着）。1996年4月2日～2009年4月1日生まれが対象。採用予定は3名程度、2027年4月1日。第1次は印南町と同日で、日高川町の一般行政職は8人が第1次に合格。`, slotKey: `AUTUMN_UNI`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false }
     ];
 
+    const EXAM_SOURCES = {
+      "nat-ippan": [
+        [`試験案内`, `https://www.jinji.go.jp/saiyo/siken/ippannsyoku_daisotsu/daisotsuteido_ippannsyoku/ippann_daisotu.html`],
+      ],
+      "nat-kokuzei": [
+        [`試験案内`, `https://www.jinji.go.jp/saiyo/siken/sennmonnsyoku_daisotsu/kokuzei/kokuzei_daisotu.html`],
+      ],
+      "nat-zaimu": [
+        [`試験案内`, `https://www.jinji.go.jp/saiyo/siken/sennmonnsyoku_daisotsu/zaimu/zaimu_daisotu.html`],
+      ],
+      "nat-court": [
+        [`裁判所の採用試験日程`, `https://www.courts.go.jp/saiyo/sikenjoho/siken/index.html`],
+      ],
+      "pref-osaka": [
+        [`春の行政・大学卒試験案内`, `https://www.pref.osaka.lg.jp/documents/126559/1_r8gyouseidaisotushokuinsaiyousiken.pdf`],
+      ],
+      "pref-osaka-autumn": [
+        [`秋季行政の募集発表`, `https://www.pref.osaka.lg.jp/hodo/fumin/o210010/prs_50894.html`],
+      ],
+      "pref-hyogo-early": [
+        [`県の2026年度試験日程表`, `https://web.pref.hyogo.lg.jp/ji01/documents/r8shikennittei.pdf`],
+      ],
+      "pref-hyogo-gen": [
+        [`県の2026年度試験日程表`, `https://web.pref.hyogo.lg.jp/ji01/documents/r8shikennittei.pdf`],
+      ],
+      "pref-hyogo-experienced": [
+        [`県の2026年度試験日程表`, `https://web.pref.hyogo.lg.jp/ji01/documents/r8shikennittei.pdf`],
+      ],
+      "pref-shiga-early": [
+        [`春SPI試験型の受験案内`, `https://www.pref.shiga.lg.jp/lb00/23168.html`],
+      ],
+      "pref-shiga-gen": [
+        [`夏専門試験型の受験案内`, `https://www.pref.shiga.lg.jp/lb00/9288.html`],
+      ],
+      "pref-shiga-summer-spi": [
+        [`夏SPI試験型の受験案内`, `https://www.pref.shiga.lg.jp/lb00/24012.html`],
+      ],
+      "pref-shiga-winter": [
+        [`冬SPI試験型の受験案内`, `https://www.pref.shiga.lg.jp/lb00/34479.html`],
+      ],
+      "pref-nara-school-office": [
+        [`小・中学校事務職員の試験案内`, `https://www.pref.nara.lg.jp/site/narakensaiyou/shiken/r8/shochugakkojimu.html`],
+      ],
+      "pref-wakayama-spring": [
+        [`春試験の受験案内`, `https://pref-wakayama-recruit.jp/cms/wp_pref-wkym-recruit/wp-content/uploads/R8%E6%98%A5%E8%A9%A6%E9%A8%93%E6%A1%88%E5%86%85.pdf`],
+      ],
+      "pref-wakayama-summer": [
+        [`夏試験の受験案内`, `https://pref-wakayama-recruit.jp/cms/wp_pref-wkym-recruit/wp-content/uploads/R8%E2%85%A0%E7%A8%AE%E8%B3%87%E6%A0%BC%E8%A9%A6%E9%A8%93%E6%A1%88%E5%86%85%E3%80%90%E5%A4%8F%E8%A9%A6%E9%A8%93%E3%80%91.pdf`],
+      ],
+      "city-osaka-spring": [
+        [`事務行政22～25歳枠の実施状況`, `https://www.city.osaka.lg.jp/gyouseiiinkai/page/0000343968.html`],
+      ],
+      "city-sakai-spring": [
+        [`堺市の2026年度実施予定`, `https://www.city.sakai.lg.jp/shisei/jinji/shokuinsaiyo/saiyoannai/r8saiyoshikenyotei.html`],
+      ],
+      "city-kobe-gen": [
+        [`大学卒・基礎的能力／専門方式の要項`, `https://www.city.kobe.lg.jp/documents/8580/2026shikenannai_kisosen1.pdf`],
+      ],
+      "city-kobe-yearround-office": [
+        [`大学卒通年枠の試験案内`, `https://www.city.kobe.lg.jp/documents/61701/shikenannai2.pdf`],
+      ],
+      "city-kobe-yearround-e": [
+        [`大学卒通年枠の試験案内`, `https://www.city.kobe.lg.jp/documents/61701/shikenannai2.pdf`],
+        [`Eタームの募集区分と人数`, `https://www.city.kobe.lg.jp/a14057/tsunenbcd.html`],
+      ],
+      "tech3-kobe": [
+        [`大学卒チャレンジ枠の試験案内`, `https://www.city.kobe.lg.jp/documents/80881/shikenannai_dc3_2.pdf`],
+      ],
+      "city-kyoto-autumn": [
+        [`上級秋季枠の募集発表`, `https://www.city.kyoto.lg.jp/jinji/page/0000358677.html`],
+      ],
+      "tech3-sakai": [
+        [`堺市の2026年度実施予定`, `https://www.city.sakai.lg.jp/shisei/jinji/shokuinsaiyo/saiyoannai/r8saiyoshikenyotei.html`],
+      ],
+      "tech3-takashima": [
+        [`高島市の2026年度採用試験日程`, `https://www.city.takashima.lg.jp/material/files/group/4/R8_saiyou_shiken_nenkan_schedule5.pdf`],
+      ],
+      "osaka-kishiwada": [
+        [`C日程の募集案内`, `https://www.city.kishiwada.lg.jp/page/syokuinsaiyoushiken0812.html`],
+      ],
+      "osaka-toyonaka": [
+        [`秋募集の採用案内`, `https://www.city.toyonaka.osaka.jp/joho/bosyu/saiyou/syokuinsaiyo/r4/R0809.html`],
+      ],
+      "osaka-ikeda": [
+        [`7月募集の事務職等の要項`, `https://www.city.ikeda.osaka.jp/material/files/group/92/20260701bosyuuyoukoujimutou.pdf`],
+      ],
+      "osaka-suita": [
+        [`9月事務職の募集案内`, `https://www.city.suita.osaka.jp/shisei/1019085/1019087/1019215/1032139.html`],
+      ],
+      "osaka-izumiotsu": [
+        [`通常募集の要領`, `https://www.city.izumiotsu.lg.jp/material/files/group/6/R9saiyoubosyuyouryou.pdf`],
+        [`実務経験者枠の要領`, `https://www.city.izumiotsu.lg.jp/material/files/group/6/bosyuuyouryou.pdf`],
+      ],
+      "osaka-takatsuki": [
+        [`大学卒事務の試験案内`, `https://www.city.takatsuki.osaka.jp/soshiki/10/1522.html`],
+      ],
+      "osaka-kaizuka": [
+        [`追加試験の募集案内`, `https://www.city.kaizuka.lg.jp/kakuka/soumu/jinji/menu/saiyou_siken/r8_tuika.html`],
+      ],
+      "osaka-moriguchi": [
+        [`秋募集の採用案内`, `https://www.city.moriguchi.osaka.jp/kakukanoannai/somubu/jinjika/moriguchishishokuinsaiyoshiken/001/21331.html`],
+      ],
+      "osaka-hirakata": [
+        [`7月募集の市広報`, `https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000053/53935/2607html/2607html/02.html`],
+      ],
+      "osaka-ibaraki": [
+        [`秋募集の保健師・司書の要項`, `https://www.city.ibaraki.osaka.jp/material/files/group/5/R8-9bosyuyoukou_hokensi_sisyo.pdf`],
+      ],
+      "osaka-yao": [
+        [`春の事務職A等の募集案内`, `https://www.city.yao.osaka.jp/shisei/shokuinsaiyou/1010284/1010292/1023124.html`],
+        [`秋の事務職Bの募集案内`, `https://www.city.yao.osaka.jp/shisei/shokuinsaiyou/1010284/1010292/1024139.html`],
+      ],
+      "osaka-izumisano-december": [
+        [`12月追加募集の試験案内`, `https://www.city.izumisano.lg.jp/material/files/group/29/saiyou_tsuika_20261210.pdf`],
+      ],
+      "osaka-tondabayashi": [
+        [`夏募集の試験案内`, `https://www.city.tondabayashi.lg.jp/site/jinji/142155.html`],
+        [`秋募集の試験案内`, `https://www.city.tondabayashi.lg.jp/site/jinji/143913.html`],
+        [`司書の追加募集案内`, `https://www.city.tondabayashi.lg.jp/site/jinji/147016.html`],
+      ],
+      "osaka-neyagawa": [
+        [`後期の採用案内`, `https://www.city.neyagawa.osaka.jp/material/files/group/81/R8_kouki_annai.pdf`],
+      ],
+      "osaka-kawachinagano": [
+        [`冬募集の要項`, `https://www.city.kawachinagano.lg.jp/uploaded/life/132315_384713_misc.pdf`],
+        [`春募集の要項`, `https://www.city.kawachinagano.lg.jp/uploaded/life/124308_355673_misc.pdf`],
+      ],
+      "osaka-matsubara": [
+        [`一般事務上級の要項`, `https://www.city.matsubara.lg.jp/fs/3/5/3/5/7/0/_/20260803-1____________.pdf`],
+        [`一般事務・社会人経験者の要項`, `https://www.city.matsubara.lg.jp/fs/3/5/7/0/1/7/_/R8.11_________.pdf`],
+      ],
+      "osaka-daito": [
+        [`後期事務職の試験案内`, `https://www.city.daito.lg.jp/uploaded/attachment/45864.pdf`],
+      ],
+      "osaka-izumi": [
+        [`8月募集の採用試験案内`, `https://www.city.osaka-izumi.lg.jp/material/files/group/17/02_20260713saiyouannnai.pdf`],
+      ],
+      "osaka-mino": [
+        [`第4回・技術職Bの募集案内`, `https://www.city.minoh.lg.jp/syokuin/saiyoushiken/saiyou/r9-1gyouseisyokub.html`],
+      ],
+      "osaka-kashiwara": [
+        [`6月締切の試験案内`, `https://www.city.kashiwara.lg.jp/docs/2026050800054/`],
+      ],
+      "osaka-kashiwara-autumn": [
+        [`11月締切の試験案内`, `https://www.city.kashiwara.lg.jp/docs/2026102800025/`],
+      ],
+      "osaka-habikino": [
+        [`秋募集の第2次結果`, `https://www.city.habikino.lg.jp/material/files/group/12/R8_2jikokuji_aki.pdf`],
+      ],
+      "osaka-kadoma": [
+        [`第3次試験の結果公表`, `https://www.city.kadoma.osaka.jp/shisei/shokuinsaiyo/seikisyokuinnbosyuuu/41517.html`],
+      ],
+      "osaka-settsu": [
+        [`12月募集の試験要項`, `https://www.city.settsu.osaka.jp/material/files/group/8/R8A12youkou.pdf`],
+      ],
+      "osaka-takaishi": [
+        [`職種別の採用試験案内`, `https://www.city.takaishi.lg.jp/material/files/group/26/R8sikenannai.pdf`],
+      ],
+      "osaka-fujiidera": [
+        [`行政Ⅰ等の試験要項`, `https://www.city.fujiidera.lg.jp/material/files/group/22/r8saiyou_youkou_a_d.pdf`],
+      ],
+      "osaka-fujiidera-experienced": [
+        [`行政Ⅱの試験要項`, `https://www.city.fujiidera.lg.jp/material/files/group/22/r8saiyou_youkou_e.pdf`],
+      ],
+      "osaka-higashiosaka": [
+        [`上級事務の採用案内`, `https://www.city.higashiosaka.lg.jp/0000044360.html`],
+      ],
+      "osaka-sennan": [
+        [`8月募集の事務職要項`, `https://www.city.sennan.lg.jp/material/files/group/53/R8-8youkoujimu.pdf`],
+      ],
+      "osaka-shijonawate": [
+        [`5月試験の募集要項`, `https://www.city.shijonawate.lg.jp/uploaded/life/122787_447871_misc.pdf`],
+      ],
+      "osaka-katano": [
+        [`録画面接の日程と募集区分`, `https://www.city.katano.osaka.jp/docs/2026110200015/`],
+      ],
+      "osaka-osakasayama": [
+        [`9月試験の実施状況`, `https://www.city.osakasayama.osaka.jp/bosyu_news/9286.html`],
+        [`通年土木技術職の募集`, `https://www.city.osakasayama.osaka.jp/bosyu_news/9393.html`],
+      ],
+      "osaka-hannan-december": [
+        [`12月募集の一般事務H～Jの試験案内`, `https://www.city.hannan.lg.jp/material/files/group/4/R9_4saiyoushiken_ippanjimu.pdf`],
+      ],
+      "hyogo-himeji": [
+        [`6月・7月試験の採用案内`, `https://www.city.himeji.lg.jp/shisei/cmsfiles/contents/0000001/1175/R8annnai.pdf`],
+        [`10月試験の採用案内`, `https://www.city.himeji.lg.jp/shisei/cmsfiles/contents/0000034/34043/1018_1.pdf`],
+      ],
+      "hyogo-amagasaki": [
+        [`高校卒の募集案内`, `https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/043/886/R08koukousinnsotsu.pdf`],
+      ],
+      "hyogo-akashi": [
+        [`障がい者対象の募集案内`, `https://www.city.akashi.lg.jp/soumu/jinji_ka/shise/saiyo/saiyojoho/shokushuichiran/2026syougai.html`],
+      ],
+      "hyogo-nishinomiya": [
+        [`事務Bの募集案内`, `https://www.nishi.or.jp/shisei/saiyo/saiyo_s/shichoubukyoku/kako_bosyu/r09_jimub_kako.html`],
+        [`事務Dの募集案内`, `https://www.nishi.or.jp/shisei/saiyo/saiyo_s/shichoubukyoku/kako_bosyu/r09_jimud_kako.html`],
+        [`事務Cの募集案内`, `https://www.nishi.or.jp/shisei/saiyo/saiyo_s/shichoubukyoku/kako_bosyu/r09_jimuc_kako.html`],
+        [`事務Aの募集案内`, `https://www.nishi.or.jp/shisei/saiyo/saiyo_s/shichoubukyoku/kako_bosyu/r09_jimua_kako.html`],
+      ],
+      "hyogo-sumoto": [
+        [`通常募集の試験案内`, `https://www.city.sumoto.lg.jp/uploaded/attachment/21572.pdf`],
+        [`追加募集の試験案内`, `https://www.city.sumoto.lg.jp/uploaded/attachment/22538.pdf`],
+      ],
+      "hyogo-ashiya": [
+        [`事務A・Bの募集案内`, `https://www.city.ashiya.lg.jp/jinji/r8/syokuinnsaiyou/jimu1.html`],
+        [`土木・建築Bの募集案内`, `https://www.city.ashiya.lg.jp/jinji/r8/syokuinnsaiyou/doboku-kenntiku2.html`],
+      ],
+      "hyogo-itami": [
+        [`大学卒事務職の募集要項`, `https://www.city.itami.lg.jp/material/files/group/10/2026bosyuuyoukou1.pdf`],
+      ],
+      "hyogo-aioi": [
+        [`7月試験の募集案内`, `https://www.city.aioi.lg.jp/site/saiyo/r8-8shokuinboshu.html`],
+        [`9月試験の募集案内`, `https://www.city.aioi.lg.jp/site/saiyo/r8-9shokuinboshu.html`],
+        [`1月試験の募集案内`, `https://www.city.aioi.lg.jp/site/saiyo/r9-1shokuinboshu.html`],
+      ],
+      "hyogo-toyooka": [
+        [`通常募集の採用試験案内`, `https://www.city.toyooka.lg.jp/shisei/1019516/1031401/1031407/1033466.html`],
+      ],
+      "hyogo-kakogawa": [
+        [`10月募集の案内`, `https://www.city.kakogawa.lg.jp/soshikikarasagasu/somubu/jinjika/shokuinsaiyo/seishokuinnosaiyo/saiyousiken/R8sikenzyouhou/49337.html`],
+        [`障がい者対象の募集案内`, `https://www.city.kakogawa.lg.jp/soshikikarasagasu/somubu/jinjika/shokuinsaiyo/seishokuinnosaiyo/saiyousiken/R8sikenzyouhou/49335.html`],
+      ],
+      "hyogo-ako": [
+        [`10月試験の技術職募集要項`, `https://www.city.ako.lg.jp/soumu/jinji/documents/bosyuyokor9_4saiyo_r8_10zissi.pdf`],
+      ],
+      "hyogo-nishiwaki": [
+        [`一般事務の市広報5月号`, `https://www.city.nishiwaki.lg.jp/material/files/group/6/202605-6-7.pdf`],
+      ],
+      "hyogo-takarazuka": [
+        [`高校卒事務職の募集要項`, `https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/045/859/20260822_boshuu_jimu_koukou.pdf`],
+      ],
+      "hyogo-miki-experienced": [
+        [`9月の社会人経験者募集案内`, `https://www.city.miki.lg.jp/soshiki/8/96316.html`],
+      ],
+      "hyogo-takasago": [
+        [`事務・土木等の実施発表`, `https://www.city.takasago.lg.jp/material/files/group/1/20260511-1.pdf`],
+      ],
+      "hyogo-kawanishi": [
+        [`幼稚園教諭・保育士等の採用案内`, `https://www.city.kawanishi.hyogo.jp/shiseijoho/1009121/bosyujyoho/1012184/1024804.html`],
+      ],
+      "hyogo-ono": [
+        [`6月の試験案内`, `https://www.city.ono.hyogo.jp/soshikikarasagasu/somubu_somuka/gyomuannai/5/1/seikisyokuinbosyu/14898.html`],
+        [`9月の試験案内`, `https://www.city.ono.hyogo.jp/soshikikarasagasu/somubu_somuka/gyomuannai/5/1/seikisyokuinbosyu/14999.html`],
+      ],
+      "hyogo-sanda": [
+        [`ファーストチェンジ事務職の要項`, `https://www.city.sanda.lg.jp/material/files/group/8/R8_1st_change_youkou.pdf`],
+      ],
+      "hyogo-kasai": [
+        [`社会人経験枠の結果公表`, `https://www.city.kasai.hyogo.jp/soshiki/8/65617.html`],
+      ],
+      "hyogo-tambasasayama": [
+        [`事務職・10月採用の募集案内`, `https://www.city.tambasasayama.lg.jp/soshikikarasagasu/somuka/syokuin/saiyou1/27781.html`],
+      ],
+      "hyogo-yabu": [
+        [`日程Aの実施発表`, `https://www.city.yabu.hyogo.jp/material/files/group/2/20260518press1.pdf`],
+      ],
+      "hyogo-tamba": [
+        [`後期・新卒事務の募集案内`, `https://public-connect.jp/job/19543`],
+      ],
+      "hyogo-minamiawaji": [
+        [`追加募集の案内`, `https://www.city.minamiawaji.hyogo.jp/site/saiyo/saiyou-r8tsuika.html`],
+      ],
+      "hyogo-asago": [
+        [`追加募集の案内`, `https://www.city.asago.hyogo.jp/soshiki/4/27804.html`],
+      ],
+      "hyogo-awaji": [
+        [`6月募集の市広報`, `https://www.city.awaji.lg.jp/site/kouhou/55449.html`],
+      ],
+      "hyogo-shiso": [
+        [`事務職Aなどの募集発表`, `https://www.city.shiso.lg.jp/material/files/group/1/20260518_04syokuinbosyu.pdf`],
+      ],
+      "hyogo-kato": [
+        [`7月採用の一般事務職募集案内`, `https://www.city.kato.lg.jp/kakukanogoannai/machidukuriseisakubu/jinjika/jinjikakari/employment/seishoku/R8_7saiyou/17397.html`],
+      ],
+      "hyogo-tatsuno": [
+        [`9月実施分の試験案内`, `https://www.city.tatsuno.lg.jp/material/files/group/3/r8saiyouannai9gatsu.pdf`],
+      ],
+      "kyoto-fukuchiyama": [
+        [`後期の採用試験案内`, `https://www.city.fukuchiyama.lg.jp/site/syokuinsaiyou/86988.html`],
+        [`追加試験の採用案内`, `https://www.city.fukuchiyama.lg.jp/site/syokuinsaiyou/90772.html`],
+      ],
+      "kyoto-maizuru": [
+        [`正規職員の募集案内`, `https://www.city.maizuru.kyoto.jp/shisei/0000015269.html`],
+      ],
+      "kyoto-ayabe": [
+        [`第3回の募集案内`, `https://www.city.ayabe.lg.jp/0000006738.html`],
+        [`第2回の募集案内`, `https://www.city.ayabe.lg.jp/0000006527.html`],
+      ],
+      "kyoto-uji": [
+        [`5月福祉職の募集要項`, `https://www.city.uji.kyoto.jp/uploaded/attachment/51907.pdf`],
+        [`10月土木技師・経験者枠の要項`, `https://www.city.uji.kyoto.jp/uploaded/attachment/54288.pdf`],
+        [`5月土木技師の募集要項`, `https://www.city.uji.kyoto.jp/uploaded/attachment/51904.pdf`],
+      ],
+      "kyoto-kameoka": [
+        [`12月実施分の採用試験案内`, `https://www.city.kameoka.kyoto.jp/site/saiyo/87607.html`],
+      ],
+      "kyoto-joyo": [
+        [`追加募集の試験案内`, `https://www.city.joyo.kyoto.jp/0000011002.html`],
+      ],
+      "kyoto-muko": [
+        [`事務職等の採用試験案内`, `https://www.city.muko.kyoto.jp/site/saiyo/18147.html`],
+      ],
+      "kyoto-nagaokakyo": [
+        [`9月募集の試験案内`, `https://www.city.nagaokakyo.lg.jp/0000015128.html`],
+      ],
+      "kyoto-yawata": [
+        [`2026年度の試験実施状況`, `https://www.city.yawata.kyoto.jp/cmsfiles/contents/0000010/10566/R8.pdf`],
+      ],
+      "kyoto-kyotanabe": [
+        [`第3回の募集案内`, `https://www.city.kyotanabe.lg.jp/0000023892.html`],
+        [`第2回の募集案内`, `https://www.city.kyotanabe.lg.jp/0000023778.html`],
+      ],
+      "kyoto-kyotango": [
+        [`1月試験の募集要項`, `https://www.city.kyotango.lg.jp/material/files/group/6/01_R08bosyu_1tuki.pdf`],
+      ],
+      "kyoto-nantan": [
+        [`事務職追加募集の第1次試験結果`, `https://www.city.nantan.kyoto.jp/www/gove/139/001/000/index_1022375.html`],
+      ],
+      "kyoto-kizugawa": [
+        [`事務A・Cの職員採用案内`, `https://www.city.kizugawa.lg.jp/0000002837.html`],
+      ],
+      "shiga-otsu": [
+        [`8月募集の試験案内`, `https://www.city.otsu.lg.jp/material/files/group/123/akisaiyou2.pdf`],
+      ],
+      "shiga-kusatsu": [
+        [`草津市の2026年度採用試験案内`, `https://www.city.kusatsu.shiga.jp/shisei/saiyo/shokuin/shokuin2026.html`],
+      ],
+      "shiga-moriyama": [
+        [`春の上級行政職募集案内`, `https://www.city.moriyama.lg.jp/shiseijouhou/saiyou_shokuinboshu/1003859/1014191/1014334/1014346.html`],
+        [`秋の上級行政職募集案内`, `https://www.city.moriyama.lg.jp/shiseijouhou/saiyou_shokuinboshu/1003859/1014191/1015669/1015683.html`],
+        [`秋の第1次結果・第2次面接案内`, `https://www.city.moriyama.lg.jp/shiseijouhou/saiyou_shokuinboshu/1003859/1014191/1015669/1015972.html`],
+      ],
+      "shiga-hikone": [
+        [`上級一般事務・社会人経験者枠の募集案内`, `https://www.city.hikone.lg.jp/kakuka/jinji/5/3/seikibosyu/jyukenannai/30994.html`],
+      ],
+      "shiga-nagahama": [
+        [`一般事務SPI方式の募集案内`, `https://public-connect.jp/job/13790`],
+        [`通常募集の実施予定`, `https://public-connect.jp/employer/40629/news/3145`],
+        [`先行技術職の第2次結果`, `https://public-connect.jp/employer/40629/news/3318`],
+      ],
+      "shiga-nagahama-additional-civil": [
+        [`上級土木・追加の募集案内`, `https://public-connect.jp/employer/40629/job/18426`],
+        [`追加募集の第1次結果`, `https://public-connect.jp/employer/40629/news/4697`],
+      ],
+      "shiga-omihachiman": [
+        [`市広報6月号の一般行政職募集`, `https://www.city.omihachiman.lg.jp/material/files/group/106/202606allmihiraki.pdf`],
+      ],
+      "shiga-ritto": [
+        [`上級行政職の市広報`, `https://www.city.ritto.lg.jp/koho/2605/news.html`],
+        [`初級行政職の市広報`, `https://www.city.ritto.lg.jp/section/koho/2608/news.html`],
+      ],
+      "shiga-koka": [
+        [`第3次募集の採用試験案内`, `https://www.city.koka.lg.jp/13030.htm`],
+      ],
+      "shiga-yasu": [
+        [`上級一般行政職の実施状況`, `https://www.city.yasu.lg.jp/soshiki/jinji/boshu/1567037917272.html`],
+      ],
+      "shiga-konan": [
+        [`一般行政職の第3次結果`, `https://www.city.shiga-konan.lg.jp/topics/41708.html`],
+      ],
+      "shiga-takashima": [
+        [`2026年度の採用試験日程`, `https://www.city.takashima.lg.jp/material/files/group/4/R8_saiyou_shiken_nenkan_schedule5.pdf`],
+        [`第1期の試験結果`, `https://www.city.takashima.lg.jp/soshiki/somubu/jinjika/3/11269.html`],
+      ],
+      "shiga-higashiomi": [
+        [`後期募集の採用試験案内`, `https://www.city.higashiomi.shiga.jp/shiseijouhou/ijnji_shokuinboshu/1004986/1004987/1012137.html`],
+      ],
+      "shiga-maibara": [
+        [`行政職の採用試験案内`, `https://www.city.maibara.lg.jp/boshu/23674.html`],
+      ],
+      "nara-nara": [
+        [`大学卒一般事務の募集案内`, `https://public-connect.jp/job/12770`],
+      ],
+      "nara-nara-experience": [
+        [`一般事務・職務経験者の募集案内`, `https://public-connect.jp/job/19097`],
+      ],
+      "nara-yamatotakada": [
+        [`後期の試験実施要項`, `https://www.city.yamatotakada.nara.jp/material/files/group/8/R8koukisaiyousikennyoukou.pdf`],
+      ],
+      "nara-yamatokoriyama": [
+        [`春の行政職上級の試験要項`, `https://www.city.yamatokoriyama.lg.jp/material/files/group/59/8nenndoshikennannnai.pdf`],
+      ],
+      "nara-yamatokoriyama-december": [
+        [`12月の追加・早期募集案内`, `https://www.city.yamatokoriyama.lg.jp/shiseijoho/saiyo_jinji/syokuinsaiyou/1/18253.html`],
+      ],
+      "nara-yamatokoriyama-early-2028": [
+        [`12月の追加・早期募集案内`, `https://www.city.yamatokoriyama.lg.jp/shiseijoho/saiyo_jinji/syokuinsaiyou/1/18253.html`],
+      ],
+      "nara-tenri": [
+        [`通年技術職の募集案内`, `https://www.city.tenri.nara.jp/daiji/15493.html`],
+      ],
+      "nara-kashihara": [
+        [`10月の社会人対象募集案内`, `https://www.city.kashihara.nara.jp/soshiki/1002/gyomu/2/recruitjokin/21377.html`],
+      ],
+      "nara-sakurai": [
+        [`9月募集の試験案内`, `https://www.city.sakurai.lg.jp/material/files/group/36/2026recruitseptenber.pdf`],
+      ],
+      "nara-gojo": [
+        [`春募集の採用案内`, `https://www.city.gojo.lg.jp/soshiki/jinji/5/R8saiyo_1/19165.html`],
+        [`秋募集の採用案内`, `https://www.city.gojo.lg.jp/soshiki/jinji/5/R8saiyo_1/19816.html`],
+      ],
+      "nara-gose": [
+        [`後期募集の試験案内`, `https://www.city.gose.nara.jp/cmsfiles/contents/0000003/3717/annai2.pdf`],
+      ],
+      "nara-ikoma": [
+        [`社会人対象の常勤職募集案内`, `https://www.city.ikoma.lg.jp/saiyo/0000042047.html`],
+      ],
+      "nara-kashiba": [
+        [`2027年4月採用の追加募集案内`, `https://www.city.kashiba.lg.jp/soshiki/3/70052.html`],
+      ],
+      "nara-katsuragi": [
+        [`春募集の試験案内`, `https://www.city.katsuragi.nara.jp/soshiki/jinjika/7/10598.html`],
+        [`秋募集の試験案内`, `https://www.city.katsuragi.nara.jp/soshiki/jinjika/7/10878.html`],
+        [`社会人経験者・土木の募集案内`, `https://www.city.katsuragi.nara.jp/soshiki/jinjika/7/10879.html`],
+      ],
+      "nara-uda": [
+        [`新卒・職務経験者の追加募集案内`, `https://www.city.uda.lg.jp/soshiki/2/26469.html`],
+      ],
+      "wakayama-wakayama": [
+        [`第1回の試験案内`, `https://www.city.wakayama.wakayama.jp/1001150/1006900/1044781.html`],
+        [`第2回・早期チャレンジ型の案内`, `https://www.city.wakayama.wakayama.jp/1001150/1006900/1044775.html`],
+      ],
+      "wakayama-kainan": [
+        [`第1回試験の募集要項`, `https://www.city.kainan.lg.jp/material/files/group/6/r81bosyuuyoukou2.pdf`],
+        [`任期付一般事務の募集案内`, `https://www.city.kainan.lg.jp/kakubusho/soumubu/somuka/syokuin_saiyo/6056.html`],
+      ],
+      "wakayama-arida": [
+        [`第1回の試験案内`, `https://www.city.arida.lg.jp/boshu/saiyo/1005529.html`],
+        [`第2回の試験案内`, `https://www.city.arida.lg.jp/_res/projects/default_project/_page_/001/005/669/jyuken_2026_2.pdf`],
+        [`第3回の試験案内`, `https://www.city.arida.lg.jp/boshu/saiyo/1005744.html`],
+      ],
+      "wakayama-shingu": [
+        [`定期の募集要項`, `https://www.city.shingu.lg.jp/div/soumu-1/pdf/saiyo/R8_teiki_bosyuyoko.pdf`],
+      ],
+      "wakayama-shingu-zenki": [
+        [`前期の募集要項`, `https://www.city.shingu.lg.jp/div/soumu-1/pdf/saiyo/R8_zenki_bosyuyoko.pdf`],
+      ],
+      "wakayama-kinokawa": [
+        [`第1回の採用案内`, `https://www.city.kinokawa.lg.jp/012/2026saiyou1.html`],
+        [`第2回・事務職Dの試験案内`, `https://www.city.kinokawa.lg.jp/012/files/R8-2jimuD.pdf`],
+        [`第3回の採用案内`, `https://www.city.kinokawa.lg.jp/012/2026saiyou3.html`],
+      ],
+      "wakayama-hashimoto": [
+        [`事務職の採用試験案内`, `https://www.city.hashimoto.lg.jp/guide/sogoseisakubu/shokuin/saiyo/2026bosyu.html`],
+      ],
+      "wakayama-gobo": [
+        [`第3回・一般事務の試験案内`, `https://www.city.gobo.lg.jp/material/files/group/5/R08dai3sikenannai.pdf`],
+      ],
+      "wakayama-tanabe": [
+        [`秋試験の募集案内`, `https://www.city.tanabe.lg.jp/soshiki/somu/2/1_2/4/7454.html`],
+      ],
+      "wakayama-iwade": [
+        [`第2回の募集要項`, `https://www.city.iwade.lg.jp/uploaded/attachment/9711.pdf`],
+        [`第3回の募集要項`, `https://www.city.iwade.lg.jp/uploaded/attachment/10003.pdf`],
+      ],
+      "town-toyono-nose": [
+        [`共同採用・能勢町の最終試験結果`, `https://www.town.nose.osaka.jp/boshu/11698.html`],
+      ],
+      "town-tajiri-hoiku": [
+        [`町広報5月号23ページの保育教諭募集`, `https://www.town.tajiri.osaka.jp/material/files/group/1/tajiri-5.pdf#page=23`],
+      ],
+      "town-kumatori": [
+        [`一般事務職の試験案内`, `https://www.town.kumatori.lg.jp/material/files/group/8/01_jimu.pdf`],
+      ],
+      "town-shimamoto": [
+        [`下半期・事務職の試験案内`, `https://www.town.shimamoto.lg.jp/soshiki/4/13866.html`],
+      ],
+      "town-tadaoka": [
+        [`大卒程度行政事務の試験要項`, `https://www.town.tadaoka.osaka.jp/material/files/group/4/R9_4_gyousei_youkou.pdf`],
+      ],
+      "town-minamikawachi": [
+        [`3町村の共同採用案内`, `https://www.town.kanan.osaka.jp/gyoseijoho/jinji_shokuinsaiyo/1/8567.html`],
+        [`行政職等の共同採用試験案内`, `https://www.town.kanan.osaka.jp/material/files/group/6/2cho1sonsyokuinsaiyousikenanai_gyosei.pdf`],
+      ],
+      "town-oyamazaki-hoiku": [
+        [`保育士の採用試験案内`, `https://www.town.oyamazaki.kyoto.jp/annai/somuka/somukakari/shokuinsaiyo/11755.html`],
+      ],
+      "pref-kyoto-hyogaki": [
+        [`就職氷河期世代の試験案内`, `https://www.pref.kyoto.jp/recruit/news/shikenjyohohyogaki.html`],
+      ],
+      "town-oyamazaki-seika": [
+        [`王寺町の第2次結果・第3次案内`, `https://www.town.oji.nara.jp/kakuka/somu/hishozinzi/gyoumuannai/jinji_saiyo/saiyo/shokuinnboshuu/12843.html`],
+      ],
+      "town-seika": [
+        [`11月の一般事務職募集案内`, `https://public-connect.jp/job/19256`],
+      ],
+      "town-shirahama": [
+        [`第3回一般事務職の試験案内`, `https://www.town.shirahama.wakayama.jp/material/files/group/6/r8dai3kaisyokuinsaiyoushikenannnai.pdf`],
+      ],
+      "town-kamitonda": [
+        [`一般行政職・事務の募集要項`, `https://www.town.kamitonda.lg.jp/material/files/group/11/R08_02bosyu.pdf`],
+      ],
+      "town-kushimoto": [
+        [`2026年10月採用の一般事務案内`, `https://www.town.kushimoto.wakayama.jp/gyosei/saiyou/files/01-02_sikenannai_R8.10.01.pdf`],
+      ],
+      "town-kushimoto-april": [
+        [`2027年4月採用の一般事務案内`, `https://www.town.kushimoto.wakayama.jp/gyosei/saiyou/files/01-02_shikenannai_R09.04.01.pdf`],
+      ],
+      "town-nachikatsuura": [
+        [`8月募集の一般行政職要項`, `https://www.town.nachikatsuura.wakayama.jp/div/somu/pdf/saiyou/R8boshuuyoukou.pdf`],
+      ],
+      "town-kihoku-arida": [
+        [`事務職Ⅰの募集案内`, `https://www.town.katsuragi.wakayama.jp/050/130/files/annai-jimusyoku1.pdf`],
+        [`事務職Ⅱの募集案内`, `https://www.town.katsuragi.wakayama.jp/050/130/files/annai-jimusyoku2.pdf`],
+      ],
+      "town-aridagawa-a": [
+        [`一般事務職Aの募集要項`, `https://www.town.aridagawa.lg.jp/material/files/group/9/r08ippanna.pdf`],
+        [`一般事務職A・Bの結果公表`, `https://www.town.aridagawa.lg.jp/top/kakuka/kibi/9/2/saiyou/zyoukin/5778.html`],
+      ],
+      "town-aridagawa-b": [
+        [`一般事務職Bの募集要項`, `https://www.town.aridagawa.lg.jp/material/files/group/9/r08ippannb.pdf`],
+        [`一般事務職A・Bの結果公表`, `https://www.town.aridagawa.lg.jp/top/kakuka/kibi/9/2/saiyou/zyoukin/5778.html`],
+      ],
+      "town-yuasa": [
+        [`一般行政職の募集要項`, `https://www.town.yuasa.wakayama.jp/uploaded/life/11429_19848_misc.pdf`],
+      ],
+      "town-wakayama-uni": [
+        [`一般事務職の採用試験案内`, `https://www.town.wakayama-inami.lg.jp/0000000847.html`],
+      ],
+      "town-minabe": [
+        [`第1回一般事務職の申込書`, `https://www.town.minabe.lg.jp/tyousei/09/01/files/R8mousikomi1.pdf`],
+      ],
+      "town-taiji": [
+        [`一般行政職の募集要項`, `https://www.town.taiji.wakayama.jp/tyousei/information/files/R8_01.pdf`],
+      ],
+      "town-hidakagawa": [
+        [`一般行政職の第1次結果`, `https://www.town.hidakagawa.lg.jp/tyousei/jinji/files/hp-sikenkekka_r8.9.pdf`],
+      ],
+    };
+
     const CATEGORIES = [
       `すべて`,
       `国家公務員`,
@@ -1430,6 +1974,21 @@
       }
     }
 
+    function escapeHtml(value) {
+      const escapes = { "&": `&amp;`, "<": `&lt;`, ">": `&gt;`, '"': `&quot;` };
+      return value.replace(/[&<>"]/g, character => escapes[character]);
+    }
+
+    function renderSources(examId) {
+      const sources = EXAM_SOURCES[examId];
+      if (!sources?.length) return ``;
+
+      const links = sources.map(([label, url]) =>
+        `<li><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a></li>`
+      ).join(``);
+      return `<div class="exam-sources"><strong>公式資料</strong><ul>${links}</ul></div>`;
+    }
+
     function renderTable() {
       const tbody = document.getElementById(`exam-table-body`);
       const emptyBox = document.getElementById(`empty-table-state`);
@@ -1476,7 +2035,10 @@
             </td>
             <td class="text-xs sm:text-sm font-medium">${item.schedule}</td>
             <td class="text-xs sm:text-sm">${item.method}</td>
-            <td class="text-xs leading-relaxed" style="color: var(--on-surface-variant);">${item.features}</td>
+            <td class="text-xs leading-relaxed" style="color: var(--on-surface-variant);">
+              ${item.features}
+              ${renderSources(item.id)}
+            </td>
             <td>
               <button
                 type="button"
@@ -1643,7 +2205,7 @@
                     <td class="font-bold">${i.name}${i.techOnly3 ? ` <span class="badge badge-amber">技術職限定</span>` : ``}</td>
                     <td>${i.schedule}</td>
                     <td>${i.method}</td>
-                    <td>${i.features}</td>
+                    <td>${i.features}${renderSources(i.id)}</td>
                   </tr>
                 `).join(``)}
               </tbody>
