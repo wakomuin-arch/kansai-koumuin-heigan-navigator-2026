@@ -841,9 +841,10 @@
         id: `pref-osaka-autumn`, name: `大阪府（秋季・行政／社会人等）`, pref: `大阪府`, cat: `2府4県庁`,
         schedule: `2026年8月27日（木）～9月27日（日）（第1次SPI3）`, applyMonths: [7, 8], examMonths: [8, 9, 10, 11],
         method: `第1次：SPI3（テストセンター） → 第2次：筆記・グループワーク・個別面接2回。筆記は見識（論文）または情報（記述式）を申込時に選択。`,
-        features: `申込は7月31日10時～8月24日13時。採用予定は26～34歳が30名程度、35～49歳が5名程度。年齢は2027年3月31日現在。第2次は10月17日に筆記、18日にグループワーク。個別面接は26～34歳が10月31日、35～49歳が11月1日。最終合格の通知は11月27日発送。警察行政（社会人等）は26～34歳で5名程度。府は行政の両年齢区分と警察行政の最終合格者を公表した。`,
-        slotKey: `TC_FLEX`, isTC: true, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false
+        features: `申込は7月31日10時～8月24日13時。採用予定は26～34歳が30名程度、35～49歳が5名程度。年齢は2027年3月31日現在。第2次は10月17日に筆記、18日にグループワーク。個別面接は26～34歳が10月31日、35～49歳が11月1日。最終合格の通知は11月27日発送。警察行政（社会人等）は26～34歳で5名程度。府は行政の両年齢区分と警察行政の最終合格者を公表した。社会人等の試験区分内では行政・警察行政・技術から申込は1職種。`,
+        slotKey: `TC_FLEX`, isTC: true, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, conflictGroup: `OSAKA_PREF_SOCIAL_AUTUMN_2026`, techOnly3: false
       },
+      { id: `pref-osaka-autumn-technical`, name: `大阪府（秋季・技術／社会人等）`, pref: `大阪府`, cat: `2府4県庁`, schedule: `2026年8月27日～9月13日（第1次SPI3）／10月10日・11日の指定日（第1次面接、予定）`, applyMonths: [7, 8], examMonths: [8, 9, 10, 11, 12], method: `第1次：SPI3（テストセンター）・個別面接（対面またはWeb） → 第2次：専門試験・個別面接`, features: `7月31日10時～8月24日13時申込。2027年3月31日現在で土木・建築・機械・電気は30～49歳、農業工学は30～34歳。学歴・職務経験不問。第2次は農業工学が10月31日に記述式専門と面接、その他の技術職は11月21日・22日の指定1日に口述式専門と面接を予定。社会人等の試験区分内で申込は1職種。`, slotKey: `TC_FLEX`, conflictGroup: `OSAKA_PREF_SOCIAL_AUTUMN_2026`, isTC: true, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       {
         id: `pref-hyogo-early`, name: `兵庫県（事務系・早期SPI枠）`, pref: `兵庫県`, cat: `2府4県庁`,
         schedule: `2026年4月7日（火）～4月20日（月）（事務系・早期SPI枠、第1次）`, applyMonths: [3, 4], examMonths: [4, 5, 6],
@@ -876,7 +877,7 @@
         id: `pref-shiga-early`, name: `滋賀県（先行実施枠・春SPI試験型）`, pref: `滋賀県`, cat: `2府4県庁`,
         schedule: `2026年4月2日（木）～4月15日（水）（春試験SPI・第1次）`, applyMonths: [3], examMonths: [4, 5],
         method: `第1次：SPI3・人物面接 → 第2次：人物面接・集団討論・論文（論文は第1次面接日に実施）`,
-        features: `3月2日9時～26日17時申込。行政の第1次面接・論文は4月25日・26日、第2次は5月16日・17日の各指定日。行政の基本年齢は2027年4月1日時点で22～30歳、学歴不問。21歳以下は大学卒等の特例あり。5月25日締切の夏専門試験型との併願可。`,
+        features: `3月2日9時～26日17時申込。行政の第1次面接・論文は4月25日・26日、第2次は5月16日・17日の各指定日。行政の基本年齢は2027年4月1日時点で22～30歳、学歴不問。21歳以下は大学卒等の特例あり。5月25日締切の夏専門試験型との併願可。県の実施状況では申込531名、能力検査受検513名、第1次合格99名、最終合格54名。`,
         slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false
       },
       {
@@ -886,9 +887,9 @@
         features: `5月1日9時～25日17時申込。筆記は6月21日、第1次人物面接は7月4日～6日、第2次は7月18日～20日の各指定日。専門試験型は行政・行政DX・警察事務。行政・行政DXは2027年4月1日時点で基本22～30歳。共通要項の4区分から申込は1区分のみ。行政DX申込者は行政も併願扱い。春試験との併願可。病院運営は別区分のSPI試験型。`,
         slotKey: `A_JUNE_3RD`, conflictGroup: `SHIGA_JUNE_2026`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false
       },
-      { id: `pref-shiga-summer-spi`, name: `滋賀県（夏試験・SPI試験型／行政）`, pref: `滋賀県`, cat: `2府4県庁`, schedule: `2026年7月6日～27日のうち1日（第1次SPI3）`, applyMonths: [6,7], examMonths: [7,8], method: `第1次：SPI3（テストセンター） → 第2次：アピールシート・人物面接・集団討論・性格検査の判定`, features: `6月3日9時～7月3日17時申込。行政は2027年4月1日時点で31～45歳、学歴・職歴不問。第2次は8月22日・23日の指定日。同じ募集内で申込は1区分のみ。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `pref-shiga-summer-spi`, name: `滋賀県（夏試験・SPI試験型／行政）`, pref: `滋賀県`, cat: `2府4県庁`, schedule: `2026年7月6日～27日のうち1日（第1次SPI3）`, applyMonths: [6,7], examMonths: [7,8], method: `第1次：SPI3（テストセンター） → 第2次：アピールシート・人物面接・集団討論・性格検査の判定`, features: `6月3日9時～7月3日17時申込。行政は2027年4月1日時点で31～45歳、学歴・職歴不問。第2次は8月22日・23日の指定日。同じ募集内で申込は1区分のみ。県の実施状況では申込185名、第1次受験169名、第1次合格79名、最終合格27名。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
       { id: `pref-shiga-summer-hospital`, name: `滋賀県（夏試験・SPI試験型／病院運営）`, pref: `滋賀県`, cat: `2府4県庁`, schedule: `2026年6月21日（日）9時着席（第1次筆記）／7月4日～6日（第1次人物面接）／7月18日～20日（第2次）`, applyMonths: [5], examMonths: [6,7], method: `第1次：SPI能力検査（会場筆記）・人物面接 → 第2次：論文・人物面接（論文は第1次筆記日に実施）`, features: `5月1日9時～25日17時申込。基本年齢は2027年4月1日時点で22～34歳、学歴・職歴不問。21歳以下は大学卒業・2027年3月末卒業見込み等の特例あり。夏の共通要項にある行政・行政DX・警察事務・病院運営のうち1区分のみ申込可。第1次筆記は滋賀県庁。県の実施状況は36名筆記受験、最終合格2名。`, fixedExamDates: [{ date: `2026-06-21`, option: `夏試験・病院運営の筆記` }], slotKey: `A_JUNE_3RD`, conflictGroup: `SHIGA_JUNE_2026`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
-      { id: `pref-shiga-winter`, name: `滋賀県（冬試験・SPI試験型）`, pref: `滋賀県`, cat: `2府4県庁`, schedule: `2026年11月19日（木）～12月18日（金）（冬試験SPI3・第1次）`, applyMonths: [10,11], examMonths: [11, 12, 1], method: `第1次：SPI3 → 第2次：行政は論文・人物面接・集団討論、社会福祉・技術系は人物面接・専門性面接`, features: `10月30日9時～11月30日17時申込。行政の基本年齢は2027年4月1日時点で22～45歳、学歴不問。21歳以下は大学卒業・2027年3月末卒業見込み等の特例あり。社会福祉・技術系の基本年齢は22～50歳。冬募集は1区分のみ。第2次は行政が1月23日・24日、行政以外が1月16日・17日の各指定日。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `pref-shiga-winter`, name: `滋賀県（冬試験・SPI試験型）`, pref: `滋賀県`, cat: `2府4県庁`, schedule: `2026年11月19日（木）～12月18日（金）（冬試験SPI3・第1次）`, applyMonths: [10,11], examMonths: [11, 12, 1], method: `第1次：SPI3 → 第2次：行政は論文・人物面接・集団討論、社会福祉・技術系は人物面接・専門性面接`, features: `10月30日9時～11月30日17時申込。行政の基本年齢は2027年4月1日時点で22～45歳、学歴不問。21歳以下は大学卒業・2027年3月末卒業見込み等の特例あり。社会福祉・技術系の基本年齢は22～50歳。冬募集は1区分のみ。第2次は行政が1月23日・24日、行政以外が1月16日・17日の各指定日。県の実施状況では行政は10名程度、総合土木は6名程度の採用予定。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
 
       {
         id: `pref-nara`, name: `奈良県（Ⅰ種・行政分野／春・秋試験）`, pref: `奈良県`, cat: `2府4県庁`,
@@ -901,7 +902,7 @@
         id: `pref-nara-school-office`, name: `奈良県（市町村立小・中学校事務職員）`, pref: `奈良県`, cat: `2府4県庁`,
         schedule: `2026年9月27日（日）（第1次筆記）／10月22日（木）～30日（金）の指定日（第2次口述）`, applyMonths: [7, 8], examMonths: [9, 10],
         method: `第1次：教養試験（高校卒業程度）・作文 → 第2次：口述`,
-        features: `申込は7月6日～8月30日。採用時年齢はA区分22～45歳（9名程度）、B区分18～21歳（1名程度）。学歴・経験年数の要件なし。同じ要項に掲載のⅡ種・学校事務から1区分のみ申込可。県・市町村土木職員採用共同試験、Ⅰ種技術系の秋試験とは併願不可。`,
+        features: `申込は7月6日～8月30日。採用時年齢はA区分22～45歳（9名程度）、B区分18～21歳（1名程度）。学歴・経験年数の要件なし。同じ要項に掲載のⅡ種・学校事務から1区分のみ申込可。県・市町村土木職員採用共同試験、Ⅰ種技術系の秋試験とは併願不可。11月13日にA区分の最終合格者9名を発表。`,
         slotKey: `UNCONFIRMED_NARA_SCHOOL_OFFICE`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false
       },
       {
@@ -927,6 +928,7 @@
         features: `4月2日9時～4月21日正午申込。2001年4月2日～2005年4月1日生まれは学歴・職歴不問。2005年4月2日以降生まれは大学（短大を除く）卒業・2027年3月までに卒業見込み等が要件。第2次は7月24日～8月3日の指定日を予定。採用予定200名程度。実施状況は申込2,092人、第1次受験1,040人・合格462人、第2次受験389人・合格297人。`,
         slotKey: `A_JUNE_3RD`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false
       },
+      { id: `city-osaka-technical-spring`, name: `大阪市（大学卒程度技術・春／短大・高専卒程度技術）`, pref: `大阪府`, cat: `政令指定都市`, schedule: `2026年3月20日～29日（SPI3）／4月19日（日）（専門試験）（第1次）`, applyMonths: ["2026-02", 3], examMonths: [3, 4, 5], method: `第1次：SPI3（テストセンター）・専門試験（造園は論文、他は択一） → 第2次：個別面接`, features: `2月27日9時～3月15日23時59分申込。大卒の都市建設・建築・化学・造園は1997年4月2日～2005年4月1日生まれ、大卒の機械・電気電子情報は2000年4月2日～2005年4月1日生まれなら学歴・職歴不問。いずれも2005年4月2日以降生まれは4年制大学卒業・2027年3月までの卒業見込み等が必要。短大・高専卒程度の都市建設・建築は2005年4月2日～2007年4月1日生まれで、4年制大学卒・卒業見込み等を除く。この要綱内で申込は1区分。第2次は5月16日・17日の指定1日を予定。原則2027年4月1日採用。`, fixedExamDates: [{ date: `2026-04-19`, option: `春の技術職・専門試験` }], slotKey: `OSAKA_SPRING_TECH_2026`, isTC: true, noSpec: false, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false },
       {
         id: `city-osaka-autumn`, name: `大阪市（大学卒程度技術・秋）`, pref: `大阪府`, cat: `政令指定都市`,
         schedule: `2026年10月4日（日）（大学卒程度技術・秋、第1次）`, applyMonths: [8], examMonths: [10, 11],
@@ -941,7 +943,9 @@
         features: `4月1日9時～4月15日17時申込。2001年4月2日～2005年4月1日生まれは学歴不問。2005年4月2日以降生まれは大学（短大を除く）卒・採用予定日の前日までに卒業見込み等が条件。第2次の論文は6月21日、個別面接は7月3日・6日～10日・14日～17日の指定日、第3次は8月8日・9日の指定日を予定。市の実施状況では812名申込、最終合格53名。採用予定日は2027年4月1日。`,
         slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false
       },
-      { id: `city-sakai-autumn-experienced`, name: `堺市（秋季・社会人事務）`, pref: `大阪府`, cat: `政令指定都市`, schedule: `2026年8月22日～9月6日（第1次SPI3）／9月27日（第2次論文予定）`, applyMonths: [7,8], examMonths: [8,9,10,11], method: `第1次：SPI3（テストセンター・オンライン可） → 第2次：論文・個別面接 → 第3次：個別面接`, features: `7月27日9時～8月10日17時申込。社会人事務は1965年4月2日～2001年4月1日生まれが対象。要項上の第2次個別面接は10月17日・18日・24日・25日・31日・11月1日の指定日、第3次は11月21日・22日の指定日。最終結果は12月1日公表。617名申込、最終合格21名。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `city-sakai-autumn-experienced`, name: `堺市（秋季・社会人事務）`, pref: `大阪府`, cat: `政令指定都市`, schedule: `2026年8月22日～9月6日（第1次SPI3）／9月27日（第2次論文予定）`, applyMonths: [7,8], examMonths: [8,9,10,11], method: `第1次：SPI3（テストセンター・オンライン可） → 第2次：論文・個別面接 → 第3次：個別面接`, features: `7月27日9時～8月10日17時申込。社会人事務は1965年4月2日～2001年4月1日生まれが対象。要項上の第2次個別面接は10月17日・18日・24日・25日・31日・11月1日の指定日、第3次は11月21日・22日の指定日。最終結果は12月1日公表。617名申込、最終合格21名。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, conflictGroup: `SAKAI_AUTUMN_2026`, techOnly3: false },
+      { id: `city-sakai-autumn-school-office`, name: `堺市（秋季・学校事務一般／社会人）`, pref: `大阪府`, cat: `政令指定都市`, schedule: `2026年8月22日～9月6日（第1次SPI3）／9月27日（第2次論文、予定）`, applyMonths: [7, 8], examMonths: [8, 9, 10, 11], method: `第1次：SPI3（テストセンター） → 第2次：論文・個別面接`, features: `7月27日9時～8月10日17時申込。テストセンターは会場またはオンライン。面接は10月17日・18日・24日・25日・31日・11月1日の指定日を予定。秋季の堺市職員採用試験は重複申込不可。2027年4月1日採用予定。学校事務の一般は2001年4月2日～2009年4月1日生まれ、社会人は1965年4月2日～2001年4月1日生まれ。変則勤務が可能な人が対象。第2次論文は60分・800字以内。`, slotKey: `TC_FLEX`, conflictGroup: `SAKAI_AUTUMN_2026`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `city-sakai-autumn-technical`, name: `堺市（秋季・大卒技術／社会人技術・社会福祉）`, pref: `大阪府`, cat: `政令指定都市`, schedule: `2026年8月22日～9月6日（第1次SPI3）／9月27日（第2次専門記述、予定）`, applyMonths: [7, 8], examMonths: [8, 9, 10, 11], method: `第1次：SPI3（テストセンター） → 第2次：専門記述・個別面接`, features: `7月27日9時～8月10日17時申込。テストセンターは会場またはオンライン。面接は10月17日・18日・24日・25日・31日・11月1日の指定日を予定。秋季の堺市職員採用試験は重複申込不可。2027年4月1日採用予定。大卒技術の土木・建築・機械・電気は1997年4月2日～2005年4月1日生まれなら学歴不問。2005年4月2日以降生まれは大学卒・採用日前日までの卒業見込み等が要件。社会人技術は1965年4月2日～1997年4月1日生まれ、社会福祉は1965年4月2日～1992年4月1日生まれで社会福祉主事任用資格が必要。対象の技術職は春季と秋季を同一区分で受験可。`, slotKey: `TC_FLEX`, conflictGroup: `SAKAI_AUTUMN_2026`, isTC: true, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       {
         id: `city-kobe-spi`, name: `神戸市（大学卒・適性検査方式）`, pref: `兵庫県`, cat: `政令指定都市`,
         schedule: `2026年3月27日（金）～4月5日（日）（大学卒・第1次SPI3）`, applyMonths: [3], examMonths: [3, 4, 5],
@@ -960,7 +964,7 @@
         id: `city-kobe-yearround-office`, name: `神戸市（大学卒通年枠・総合事務／B～Dターム）`, pref: `兵庫県`, cat: `政令指定都市`,
         schedule: `SPI3は指定期間の約10日間から選択（2026年度B～Dターム）`, applyMonths: [6,7,8,9,10,11], examMonths: [6,7,8,9,10,11,12,1],
         method: `第1次：SPI3・エントリーシート → 第2次：Web面接・資格加点 → 第3次：対面面接`,
-        features: `総合事務はB～Dタームが対象。申込はBが6・7月、Cが8・9月、Dが10・11月の各1～15日。第2次はBが8月19日・20日、Cが10月22日・23日、Dが12月14日・15日の指定日。第3次はBが9月2日・3日、Cが11月9日・10日、Dが2027年1月5日・6日の指定日。Dの総合事務（事務）は95名申込・84名受験・第1次合格8名。大学卒は24歳以下、大学院・6年制大学は26歳以下（2027年4月1日時点）。年度内に受験できる通年枠は1ターム。適性検査方式・基礎的能力／専門試験方式と重複受験不可。`,
+        features: `総合事務はB～Dタームが対象。申込はBが6・7月、Cが8・9月、Dが10・11月の各1～15日。第2次はBが8月19日・20日、Cが10月22日・23日、Dが12月14日・15日の指定日。第3次はBが9月2日・3日、Cが11月9日・10日、Dが2027年1月5日・6日の指定日。Dの総合事務（事務）は95名申込・84名受験・第1次合格8名。大学卒は24歳以下、大学院・6年制大学は26歳以下（2027年4月1日時点）。年度内に受験できる通年枠は1ターム。適性検査方式・基礎的能力／専門試験方式と重複受験不可。Cの総合事務（事務）は121名申込・101名受験・最終合格4名、総合事務（データ／デジタル）は9名申込・最終合格なし。`,
         slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false, conflictGroup: `KOBE_SAME_YEAR`
       },
       {
@@ -974,15 +978,16 @@
         id: `city-kyoto-early`, name: `京都市（上級・京都方式／一般事務職・行政）`, pref: `京都府`, cat: `政令指定都市`,
         schedule: `2026年4月2日（木）～4月15日（水）（京都方式・第1次SPI3）`, applyMonths: [3], examMonths: [4, 5, 6],
         method: `第1次：SPI3・Web面接 → 第2次：面接・課題作文 → 第3次：面接`,
-        features: `約130名募集。申込は3月1日9時～27日。1996年4月2日～2005年4月1日生まれが対象で学歴・職歴不問。第1次Web面接は5月1日～12日、第2次面接と課題作文は5月25日～6月3日の各指定日を予定。3月27日の申込締切時点の申込者は、同年6月実施の全試験と11月の上級秋季枠・一般事務職（行政）を併願できない。`,
-        conflictGroup: `KYOTO_CITY_2026_APPLICATION`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false
+        features: `約130名募集。申込は3月1日9時～27日。1996年4月2日～2005年4月1日生まれが対象で学歴・職歴不問。第1次Web面接は5月1日～12日、第2次面接と課題作文は5月25日～6月3日の各指定日を予定。3月27日の申込締切時点の申込者は、同年6月実施の全試験と11月の上級秋季枠・一般事務職（行政）を併願できない。実施状況では1,068名申込・997名受験・最終合格103名。`,
+        conflictGroup: [`KYOTO_CITY_2026_APPLICATION`, `KYOTO_CITY_SPRING_JUNE_2026`], slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: false, techOnly3: false
       },
+      { id: `city-kyoto-june`, name: `京都市（上級・6月一般方式／一般事務職）`, pref: `京都府`, cat: `政令指定都市`, schedule: `2026年6月21日（日）9時30分開始（第1次筆記、立命館大学衣笠キャンパス）`, applyMonths: [5], examMonths: [6, 7, 8], method: `第1次：教養・専門の択一、作文、個別面接 → 第2次：個別面接（作文は第2次で採点）`, features: `5月8日9時～28日申込。行政・福祉とも1996年4月2日～2005年4月1日生まれで学歴不問。福祉は社会福祉主事任用資格の取得済み・見込みが要件。第1次面接は7月8日～10日・13日、第2次面接は8月3日～7日の指定日を予定。春の京都方式申込者と、同市の他の6月実施試験との併願不可。実施状況では行政298名受験・最終合格77名、福祉8名受験・最終合格1名。`, slotKey: `A_JUNE_3RD`, conflictGroup: `KYOTO_CITY_SPRING_JUNE_2026`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
 
       {
         id: `city-kyoto-autumn`, name: `京都市（上級・秋季枠／一般事務職・行政）`, pref: `京都府`, cat: `政令指定都市`,
         schedule: `2026年11月6日（金）～15日（日）のうち1日（第1次SPI3）`, applyMonths: [10], examMonths: [11, 12, 1],
         method: `第1次：SPI3（テストセンター）・Web個別面接 → 第2次：個別面接・課題解決提案シート → 第3次：個別面接・シート評価`,
-        features: `約35名募集。10月1日9時～30日申込。1996年4月2日～2005年4月1日生まれ（学歴・職歴不問）、2027年4月1日採用予定。春の京都方式に申込締切時点で申し込んでいた人は受験不可。11月実施の市の他試験との併願も不可。要項では第1次Web面接は12月1日・2日、第2次は12月17日・18日・22日、第3次は2027年1月14日・15日の各指定日。第1次結果は12月9日公表。課題解決・提案シートは第2次で作成し、第3次で評価。`,
+        features: `約35名募集。10月1日9時～30日申込。1996年4月2日～2005年4月1日生まれ（学歴・職歴不問）、2027年4月1日採用予定。春の京都方式に申込締切時点で申し込んでいた人は受験不可。11月実施の市の他試験との併願も不可。要項では第1次Web面接は12月1日・2日、第2次は12月17日・18日・22日、第3次は2027年1月14日・15日の各指定日。第1次結果は12月9日公表。課題解決・提案シートは第2次で作成し、第3次で評価。市の第1次実施状況では440名申込・383名受験・86名合格。`,
         conflictGroup: `KYOTO_CITY_2026_APPLICATION`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false
       },
 
@@ -1070,24 +1075,25 @@
       { id: `hyogo-sumoto`, name: `洲本市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年9月20日（通常募集）／2027年1月24日（追加募集）（第1次）`, applyMonths: [7, 8, 11, 12, 1], examMonths: [9, 10, 11, 1, 2], method: `通常の事務職Ⅰは教養・専門（行政）・職場適応性検査 → 集団討論（作文の場合あり） → 個別面接。追加の事務職Ⅲ・技術職・学芸員は職務能力・職務適応性、保健師は専門・職場適応性。追加の第2次は個別面接（学芸員はプレゼンも実施）。`, features: `通常は7月15日～8月19日申込。事務職Ⅰは1999年4月2日以降生まれの4年制大卒等、Ⅱは2002年4月2日以降生まれの高卒等（いずれも2027年3月卒業見込み可）。Ⅰの該当者はⅡを受験不可。通常の事務第2・3次は10月17日・11月7日。追加は11月20日9時～2027年1月4日17時申込。事務職Ⅲは1992年4月2日以降生まれで高卒以上・卒業見込みなどが要件。1月24日の第1次は事務職Ⅲ・土木・建築・学芸員が9時45分、保健師が13時開始。追加の第2次は2月13日予定。`, fixedExamDates: [{ date: `2026-09-20`, option: `通常募集` }, { date: `2027-01-24`, option: `追加募集` }], slotKey: `UNCONFIRMED_SUMOTO`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `hyogo-ashiya`, name: `芦屋市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年5月30日（土）～6月14日（日）のうち1日（事務A・B、第1次試験）`, applyMonths: [5], examMonths: [5, 6, 7, 8], method: `SCOA方式の教養・事務適性（テストセンター）＋面談・面接`, features: `事務AとBの重複受験は不可。事務A・B、技術職B（土木・建築）は5月13日～28日申込。事務は1996年4月2日以降生まれの4年制大学卒業者・卒業見込み等が対象。第3次は7月17日～19日に実施。技術職Bは1977年4月2日以降生まれで、対象校での専門課程修了等が要件。第1次は筆記5月30日～6月14日と面接6月8日～14日の指定日。事務Bと技術職Bは2027年4月採用予定。保育職の最終試験は7月4日に実施し、7月17日に結果公表。一般事務A・Bの第4次は8月1日・2日に実施し、8月7日に結果公表。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
       { id: `hyogo-itami`, name: `伊丹市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年6月25日～7月11日（C-GAB plus性格検査）、6月26日～7月13日（知的能力検査）／7月12日（日）（教養・専門）（事務、第1次）`, applyMonths: [6, 10], examMonths: [6, 7, 8, 10, 11, 12], method: `夏の大卒事務は第1次C-GAB plusまたは教養・専門を選択 → 第2次面接・論文 → 最終面接。秋の社会人経験者は第1次C-GAB plus → 第2次面接・論文 → 最終面接。`, features: `夏の大卒事務は6月18日24時締切。Aは2001年4月2日～2005年4月1日生まれの4年制大学卒・2027年3月卒業見込み、Bは勤務経験2年以上などが条件。A・B計15名程度。知的能力検査の予約は7月12日まで。第2次は8月8日、最終は8月29日・30日に実施。秋の社会人経験者は10月12日24時締切。1987年4月2日以降生まれ、大卒等かつ週30時間以上の勤務経験5年以上（通算する場合は6か月以上継続した期間に限る）。2026年度の市職員採用試験で不合格だった人は応募不可。第1次は性格10月14日～27日・知的10月15日～29日、第2次は11月15日、最終は12月6日に実施。`, fixedExamDates: [{ date: `2026-07-12`, option: `大卒事務の教養・専門方式を選ぶ場合` }], slotKey: `UNCONFIRMED_ITAMI`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
-      { id: `hyogo-aioi`, name: `相生市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年7月12日（事務職A・B）／9月20日（事務職C・障害者対象）／2027年1月17日（事務職A・B）（集団面接）`, applyMonths: [6, 8, 12], examMonths: [7, 9, 10, 1], method: `集団面接 → SPI3（テストセンター・オンライン会場）`, features: `申込は7月試験が6月1日～24日、9月試験が8月1日～30日、1月試験が12月1日～24日。SPI3は順に7月14日～26日、9月22日～10月4日、2027年1月18日～31日。事務職Aは大学・短大卒業者と2027年3月卒業見込みが対象。`, fixedExamDates: [{ date: `2026-07-12`, option: `事務職A・Bの集団面接` }, { date: `2026-09-20`, option: `事務職C等の集団面接` }, { date: `2027-01-17`, option: `追加募集の集団面接` }], slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `hyogo-aioi`, name: `相生市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年7月12日（事務職A・B）／9月20日（事務職C・障害者対象）／2027年1月17日（事務職A・B）（集団面接）`, applyMonths: [6, 8, 12], examMonths: [7, 9, 10, 1], method: `集団面接 → SPI3（テストセンター・オンライン会場）`, features: `申込は7月試験が6月1日～24日、9月試験が8月1日～30日、1月試験が12月1日～24日。SPI3は順に7月14日～26日、9月22日～10月4日、2027年1月18日～31日。事務職Aは大学・短大卒業者と2027年3月卒業見込みが対象。7月・1月の事務Aは1996年4月2日以降生まれ。両回の事務Bは1986年4月2日以降生まれの大学・短大卒で民間企業等の実務通算3年以上。9月の事務Cは1986年4月2日以降生まれで高卒以上・2027年3月卒業見込み可。障害者手帳の交付または指定機関等による知的障害の判定が必要。`, fixedExamDates: [{ date: `2026-07-12`, option: `事務職A・Bの集団面接` }, { date: `2026-09-20`, option: `事務職C等の集団面接` }, { date: `2027-01-17`, option: `追加募集の集団面接` }], slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `hyogo-toyooka`, name: `豊岡市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年6月25日～7月12日（通常募集の一般事務Ⅰ・Ⅱ、第1次SPI）／7月23日（第2次）／8月24日または25日（第3次）`, applyMonths: [5, 6], examMonths: [6, 7, 8], method: `通常募集の一般事務は第1次SPI3、第2次集団面接・グループワーク、第3次個人面接。`, features: `通常募集の申込は5月25日～6月18日。通年・経験者募集は市が募集停止と公表。通常募集の受付締切は6月18日17時。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
       { id: `hyogo-toyooka-december`, name: `豊岡市（追加募集・一般事務）`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2027年1月8日～20日のうち1日（第1次）／1月26日（第2次）／2月5日（第3次）`, applyMonths: [12, 1], examMonths: [1, 2], method: `第1次：SPI3（テストセンター・オンライン可） → 第2次：集団または個人面接 → 第3次：個人面接`, features: `2026年12月15日～2027年1月7日17時申込。一般事務14名。1986年4月2日以降生まれで、高卒以上または2027年3月末卒業見込み、同等と認められる人も対象。2027年4月1日採用予定。第1次はSPI3性格検査を自宅等で先に受検し、能力検査は指定会場またはオンライン。第2・3次は市役所本庁舎。結果発表は第1次が1月22日頃、第2次が1月27日頃、最終が2月8日頃。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `hyogo-kakogawa`, name: `加古川市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年6月4日～14日（5月募集・第1次SPI）／9月4日～6日の指定日（障がい者対象）／11月14日～29日（10月募集・第1次SPI）`, applyMonths: [5, 8, 10, 11], examMonths: [6, 7, 9, 11], method: `5月・10月の大卒等はSPI3（テストセンター）と面接。障がい者対象は市役所等でSPI（110分）・個人面接。`, features: `10月募集の大卒事務は10月9日～11月5日申込。障がい者対象の事務・技術職は8月3日9時～8月19日正午申込で、9月18日に市が合格を発表。定年までの事務・技術職は1992年4月2日以降生まれで高卒以上（2027年3月卒業見込み可）。技術職は対象の専門課程修了等が必要。任期付短時間事務は1964年4月2日以降生まれ。いずれも試験日時点で障害者手帳等の交付を受けていることが条件。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: true, techOnly3: false },
       { id: `hyogo-ako`, name: `赤穂市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年10月26日（月）（土木・建築・機械・電気職、第1次）／事務職の日程は要確認`, applyMonths: [9, 10], examMonths: [10], method: `10月募集の技術職は第1次に適性試験・集団面接。`, features: `10月募集の技術職の申込は9月18日～10月14日。高校以上の卒業者・2027年3月卒業見込みで、職種に必要な専門知識を有する人が対象。事務職は該当する募集要項の確認が必要。`, slotKey: `UNCONFIRMED_AKO`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `hyogo-nishiwaki`, name: `西脇市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年5月7日（木）～6月1日（月）（第1次書面審査の受付）／6月17日（水）～6月29日（月）（第2次SPI）`, applyMonths: [5,6], examMonths: [5,6,7], method: `1次：書面審査 → 2次：SPI・面接`, features: `申込は5月7日～6月1日必着。一般事務は一般（2027年4月1日時点で19～24歳）と社会人経験者（25～44歳）で計10人程度。第2次は6月17日～29日にSPI、7月4日に面接。`, slotKey: `UNCONFIRMED_hyogo_nishiwaki`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
       { id: `hyogo-takarazuka`, name: `宝塚市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年5月16日（事務職）／8月22日（高校卒事務職）（第1次）`, applyMonths: [4, 5, 7, 8], examMonths: [5, 6, 7, 8, 9], method: `事務遂行能力検査（約70分）＋面接`, features: `5月募集は4月16日15時～5月7日15時申込。事務職は4年制大学卒で2002年4月2日以降生まれ、または短大卒で2004年4月2日以降生まれ（2027年3月までの卒業見込み可）。4月16日開始分は1職種のみ。第2次は6月6日、第3次は6月下旬～7月上旬を予定。高校卒事務は7月21日15時～8月10日15時申込、2007年4月2日以降生まれで高卒または2027年3月までに卒業見込みが対象。7月21日開始分も1職種のみ、受付後の職種変更不可。第2次個別面接は9月15日または16日。5月募集の事務は10名程度。4年制大卒は2002年4月2日以降、短大卒は2004年4月2日以降生まれで、2027年3月までの卒業見込みも対象。4月16日に受付開始の募集は1職種のみ申込可。`, fixedExamDates: [{ date: `2026-05-16`, option: `5月募集の事務職` }, { date: `2026-08-22`, option: `高校卒事務` }], slotKey: `UNCONFIRMED_TAKARAZUKA`, isTC: false, noSpec: true, interviewFirst: false, springEarly: true, autumnOk: true, techOnly3: false },
-      { id: `hyogo-miki`, name: `三木市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年7月12日（日）（大卒・短大卒等事務、第1次）`, applyMonths: [6], examMonths: [7, 8], method: `第1次：教養・事務適性検査 → 第2次：集団面接・性格特性検査 → 第3次：個人面接`, features: `6月1日～22日17時申込。大卒・短大卒等の事務は1999年4月2日～2007年4月1日生まれで、大学・短大・高専・専修学校の卒業または2027年3月卒業見込み。約5名募集。7月12日の第1次は教養・小論文・性格特性。第2次は8月1日に集団面接・性格特性検査、第3次は8月22日に個人面接の予定。同一年度内で同一職種の受験は1回のみ。`, fixedExamDates: [{ date: `2026-07-12`, option: `7月募集の事務職` }], slotKey: `JULY_UNI`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-miki`, name: `三木市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年7月12日（日）（大卒・短大卒等事務、第1次）`, applyMonths: [6], examMonths: [7, 8], method: `第1次：教養・事務適性検査 → 第2次：集団面接・性格特性検査 → 第3次：個人面接`, features: `6月1日～22日17時申込。大卒・短大卒等の事務は1999年4月2日～2007年4月1日生まれで、大学・短大・高専・専修学校の卒業または2027年3月卒業見込み。約5名募集。7月12日の事務職Aの第1次は教養120分・事務適性10分。第2次は8月1日に集団面接・性格特性検査、第3次は8月22日に個人面接の予定。同一年度内で同一職種の受験は1回のみ。`, fixedExamDates: [{ date: `2026-07-12`, option: `7月募集の事務職` }], slotKey: `JULY_UNI`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
       { id: `hyogo-miki-experienced`, name: `三木市（事務職・社会人経験者）`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年9月20日（日）（第1次）`, applyMonths: [8], examMonths: [9, 10, 11], method: `第1次：教養試験・事務適性検査 → 第2次：集団面接・性格特性検査 → 第3次：個人面接`, features: `申込は8月3日～31日17時。採用予定は2名程度。1987年4月2日～2002年4月1日生まれで、4年制大学・短大・高専・専修学校・高校を卒業し、民間企業等（官公庁を含む）で2027年3月31日時点に職務経験3年以上の人が対象。正規・非正規を問わない。第2次は10月中旬～下旬、第3次は11月中旬～下旬の予定。2027年4月1日採用予定。同市の他の9月実施試験との併願不可。`, slotKey: `AUTUMN_UNI`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `hyogo-takasago`, name: `高砂市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年6月8日（月）～6月22日（月）（事務職等・第1次総合適性検査）`, applyMonths: [5, 6], examMonths: [6], method: `第1次：総合適性検査（テストセンター）→ 以降の試験は要項を確認`, features: `申込は5月18日～6月5日（オンライン）。2027年4月採用で、事務は障がい者枠を含め10名程度。土木、保育士・教諭も募集。`, slotKey: `TC_FLEX`, isTC: true, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
       { id: `hyogo-kawanishi`, name: `川西市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年6月15日～7月6日（事務職）／8月21日～31日（幼稚園教諭・保育士・保育教諭）（第1次）`, applyMonths: [6, 7, 8], examMonths: [6, 7, 8, 9], method: `第1次：教養・事務適性等（テストセンター） → 第2次：面接・エントリーシート → 第3次：個人面接`, features: `事務職は10名募集予定で、第1次は全国のテストセンター。教育保育枠は8月3日～14日の開庁日に受付。1986年4月2日以降生まれで保育士資格と幼稚園教諭免許が必要（2027年3月末までの取得見込み可、保育士の登録も必要）。第1次は教養・事務適性、第2次は9月13日に実技（ピアノ・歌・絵本朗読）と個人面接を予定。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `hyogo-ono`, name: `小野市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年6月27日（事務職）／9月20日（社会人経験者の事務・建築・土木等）（第1次）`, applyMonths: [5, 6, 7, 8], examMonths: [6, 9, 10], method: `事務職：第1次筆記等 → 面接`, features: `6月実施分は5月15日～6月15日、9月実施分は7月21日～8月25日申込。9月の社会人経験者事務は1994年4月2日～2002年4月1日生まれで2027年3月末時点に職務経験2年以上。第1次は職務基礎力・適性検査とエントリーシート。公務員経験者は1981年4月2日以降生まれで正規職員として該当職種の経験5年以上、第1次免除。第2次は10月24日に面接・論作文を予定。`, slotKey: `UNCONFIRMED_hyogo_ono`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `hyogo-sanda`, name: `三田市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年6月19日（金）～30日（火）（スタンダード採用）／10月22日（木）～11月1日（日）（ファーストチェンジ採用・事務職）のうち各1日`, applyMonths: [5, 6, 10], examMonths: [6, 7, 8, 10, 11], method: `スタンダード事務：書類・動画の事前選考 → SPI3 → 個人面接・グループワーク → 個人面接。ファーストチェンジ：資格審査 → SPI3性格検査（自宅等） → 個人面接（プレゼン含む）。`, features: `スタンダード事務は5月13日～6月3日申込、1981年4月2日以降生まれで4年制大学卒・2027年3月末卒業見込みが対象。第2次は7月21日～24日、第3次は8月17日～21日の指定日を予定し、第3次は15名が合格。スタンダードの技術職は7月12日に第2次専門試験を予定（免除要件あり）。ファーストチェンジは10月1日～18日受付、4年制大学卒業後に所定の勤務経験を有し、初めて転職する人が対象。面接は11月16日～19日の指定日で、最終合格5名。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
-      { id: `hyogo-kasai`, name: `加西市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年6月28日（日）（事務・第1次）／7月12日（日）（土木）`, applyMonths: [5,6], examMonths: [6, 7, 8], method: `事務：SPIまたは教養試験を選択 → 面接`, features: `事務はSPI・教養とも6月28日に市役所で実施。土木は別日程。通常事務の最終試験は8月29日に実施、9月7日に合格者公表。事務の社会人経験枠（2027年4月採用）は12月4日に市が合格者を公表。`, slotKey: `UNCONFIRMED_hyogo_kasai`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
-      { id: `hyogo-tambasasayama`, name: `丹波篠山市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年6月15日～30日（10月採用）／8月1日～31日（前期）／12月10日～2027年1月6日（後期）（事務職一般枠、第1次SPI）`, applyMonths: [5, 6, 7, 12], examMonths: [6, 7, 8, 10, 12, 1], method: `SPI3（テストセンター・オンライン会場）＋面接`, features: `10月採用は5月22日～6月20日（必着）申込、第2次は7月20日。10月採用・前期・後期の事務一般枠は1982年4月2日以降生まれかつ高卒以上。10月採用は申込時に市内で勤務していないことも要件。前期は7月1日～31日（必着）申込で、2027年3月高校卒業見込みの高校生枠も設定。前期の第2次は10月23日～25日の指定日。後期は12月10日～27日申込、第2次個別面接は2027年1月31日（丹波篠山市民センター）。`, slotKey: `TC_FLEX`, isTC: true, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `hyogo-kasai`, name: `加西市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年6月28日（日）（事務・第1次）／7月12日（日）（土木）`, applyMonths: [5,6], examMonths: [6, 7, 8, 11], method: `事務：SPIまたは教養試験を選択 → 面接`, features: `事務はSPI・教養とも6月28日に市役所で実施。土木は別日程。通常事務の最終試験は8月29日に実施、9月7日に合格者公表。事務の社会人経験枠（2027年4月採用）は12月4日に市が合格者を公表。社会人経験枠の試験は11月28日実施、合格は2名。`, slotKey: `UNCONFIRMED_hyogo_kasai`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `hyogo-tambasasayama`, name: `丹波篠山市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年6月15日～30日（10月採用）／8月1日～31日（前期）／12月10日～2027年1月6日（後期）（事務職一般枠、第1次SPI）`, applyMonths: [5, 6, 7, 12], examMonths: [6, 7, 8, 10, 12, 1], method: `SPI3（テストセンター・オンライン会場）＋面接`, features: `10月採用は5月22日～6月20日（必着）申込、第2次は7月20日。10月採用・前期・後期の事務一般枠は1982年4月2日以降生まれかつ高卒以上。10月採用は申込時に市内で勤務していないことも要件。前期は7月1日～31日（必着）申込で、2027年3月高校卒業見込みの高校生枠も設定。前期の第2次は10月23日～25日の指定日。後期は12月10日～27日申込、第2次個別面接は2027年1月31日（丹波篠山市民センター）。2027年4月採用分は9月24日に第1次合格者を公表。`, slotKey: `TC_FLEX`, isTC: true, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `hyogo-tambasasayama-return`, name: `丹波篠山市（カムバック採用・事務／幼保）`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年9月24日～10月12日の指定1日（個別面接）`, applyMonths: [8], examMonths: [9, 10], method: `個別面接・過去の勤務成績と人事評価・エントリーシートを総合審査`, features: `8月1日～31日必着。1982年4月2日以降に生まれ、丹波篠山市の正規職員として受験する職種の実務経験が3年以上、2027年4月1日の採用時点で離職後5年以内の人が対象。2026年度に丹波篠山市の他の正規職員採用試験を受験した人は申込不可。事務・幼保とも筆記なし。`, slotKey: `TAMBASASAYAMA_RETURN_2026`, isTC: false, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `hyogo-yabu`, name: `養父市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年6月14日（日程A・第1次）／9月7日～20日（テストセンター）または9月20日（会場）（日程B・第1次）`, applyMonths: [5, 6, 7, 8], examMonths: [6, 9], method: `一般教養・事務適性・職場適応性検査＋面接`, features: `日程Aは5月15日～6月2日17時15分申込。一般事務（大学新卒者・社会人）と総合技術（土木・建築）が対象。日程Bは高校新卒者も対象。`, slotKey: `UNCONFIRMED_YABU`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `hyogo-tamba`, name: `丹波市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年9月16日（水）～9月28日（月）（前期・事務職A新卒、第1次）／12月25日（金）～2027年1月8日（金）（後期・同区分、第1次）`, applyMonths: [8,9,12], examMonths: [9, 12, 1], method: `前期・後期：SPI3（Webテスティング）＋面接等`, features: `後期の事務職（新卒）は12月1日～18日申込。第1次Web SPI3は12月28日～1月4日午前8時は受検不可。第2次面接は2027年1月25日～29日の指定日。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
-      { id: `hyogo-minamiawaji`, name: `南あわじ市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2027年1月13日～19日（追加募集・第1次SPI3）`, applyMonths: [12, 1], examMonths: [1, 2], method: `追加募集：第1次SPI3（テストセンター） → 第2次口述面接`, features: `2026年12月1日～2027年1月7日申込、第2次は2月6日。一般行政の一般枠は1996年4月2日以降生まれで高卒・2027年3月卒業見込み可。経験者枠は1986年4月2日以降生まれの高卒で、申込時点で週35時間以上の職務経験が通算3年以上。今回の申込は1職種まで。今年度の募集終了分との併願は可。今年度の試験で既に合格した人は申込不可。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `hyogo-minamiawaji`, name: `南あわじ市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2027年1月13日～19日（追加募集・第1次SPI3）`, applyMonths: [12, 1], examMonths: [1, 2], method: `追加募集：第1次SPI3（テストセンター） → 第2次口述面接`, features: `2026年12月1日～2027年1月7日申込、第2次は2月6日。一般行政の一般枠は1996年4月2日以降生まれで高卒・2027年3月卒業見込み可。経験者枠は1986年4月2日以降生まれの高卒で、申込時点で週35時間以上の職務経験が通算3年以上。今回の申込は1職種まで。今年度の募集終了分との併願は可。今年度の試験で既に合格した人は申込不可。建築・土木事務職は1986年4月2日以降生まれで、大学・短大・高専・専門学校の建築・土木課程修了・2027年3月までの卒業見込み、または申込時点で週35時間以上の建築・土木の設計もしくは施工管理経験が通算3年以上の人。第1次SPI3は能力・性格検査。結果発表は第1次が1月下旬、最終が2月中旬の予定。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `hyogo-asago`, name: `朝来市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年6月28日～7月12日（一般行政・テストセンター等）または7月12日（会場）／2027年1月17日（追加募集・会場）（第1次）`, applyMonths: [6, 12, 1], examMonths: [6, 7, 1, 2], method: `通常の一般行政は会場またはテストセンター・Web。追加募集は朝来市役所本庁舎でSCOA・パーソナリティ検査。第2次は個人面接、文化財専門員は土器の実測も実施予定。`, features: `通常募集の申込期限は6月10日。追加の一般行政・文化財専門員は2026年12月1日～2027年1月5日申込。追加の一般行政は1991年4月2日以降生まれで高卒以上。第2次は公式試験案内のPDFで2027年2月11日を予定。`, fixedExamDates: [{ date: `2027-01-17`, option: `追加募集` }], slotKey: `UNCONFIRMED_ASAGO`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `hyogo-awaji`, name: `淡路市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年6月13日（一般行政・第1次SPI）`, applyMonths: [5, 6], examMonths: [6], method: `第1次：SPI（能力・性格）`, features: `6月1日までオンライン申込。2027年4月採用の高校卒業以上枠は2001年4月2日以降生まれで、高校以上を卒業した人が対象。2026年10月採用の社会人経験者枠も実施。`, slotKey: `UNCONFIRMED_AWAJI`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
       { id: `hyogo-shiso`, name: `宍粟市`, pref: `兵庫県`, cat: `兵庫県（29市）`, schedule: `2026年7月12日（日）（事務職A・一般、第1次）`, applyMonths: [5, 6], examMonths: [7], method: `事務A：職務能力・職務適応性・事務適性・作文 → 面接`, features: `事務Aは6月8日申込締切、2027年4月1日時点で19～30歳かつ高校以上の卒業者が対象。12名程度。保健師・看護師・社会福祉士も同時募集。`, fixedExamDates: [{ date: `2026-07-12`, option: `事務職A` }], slotKey: `UNCONFIRMED_SHISO`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
@@ -1109,11 +1115,12 @@
       { id: `kyoto-kyotanabe`, name: `京田辺市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `2026年7月11日～20日（第2回事務職員、第1次）／8月15日（土）（第3回事務職員・社会人経験者等、第1次）`, applyMonths: [6, 7], examMonths: [7, 8, 9, 10], method: `第2回：基礎能力（テストセンター）→ 適性・記述・集団討論等 → 個別面接。第3回：社会人事務・司書は集団討論、経験者の障がい者対象は個別面接から開始。`, features: `第2回は6月1日～14日申込。一般事務は1999年4月2日以降生まれで3名、第2次8月22日・23日、第3次9月13日予定。第3回は7月13日～26日申込。社会人事務は1986年4月2日以降生まれで、正社員・正職員として同一企業等で継続3年以上かつ通算5年以上。第2次は9月27日、第3次個別面接は10月24日予定。市の採用試験を通じて併願不可で、第1・2回に応募した人は第3回に応募不可。採用は2027年4月1日予定。`, slotKey: `TC_FLEX`, isTC: true, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
       { id: `kyoto-kyotango`, name: `京丹後市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `2026年6月13日（土）（前期・第1次面接）／9月26日（土）（後期・第1次面接）／2027年1月16日（土）（1月試験・第1次）`, applyMonths: [5,8,9,12,1], examMonths: [6, 9, 1, 2], method: `前期・後期：第1次面接 → 第2次SPI3 → 第3次面接。1月試験：第1次は個人面接・会場でのSPI3（ペーパー方式）、第2次は面接`, features: `1月試験は2026年12月9日～2027年1月4日申込。第1次は1月16日に市役所峰山庁舎でペーパーのSPI3（能力・性格、計110分）と対面面接、第2次は2月6日に市役所で個人面接。一般事務5人程度、身体障害者対象の一般事務3人程度。1991年4月2日以降生まれで高卒以上相当（見込み含む）が対象。前期・後期の第2次筆記合格者は1月試験の筆記免除。土木・建築・電気技師は2028年3月末卒業見込みで合格した場合、2028年4月1日採用を希望できる。`, fixedExamDates: [{ date: `2027-01-16`, option: `1月試験の第1次` }], slotKey: `UNCONFIRMED_KYOTANGO`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `kyoto-nantan`, name: `南丹市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `前期（6月）／後期（9月）／追加（冬）`, applyMonths: [5, 8, 11], examMonths: [6, 9, 12], method: `1次：口述試験（面接）＋適性検査`, features: `追加募集の一般事務職には一般試験とふるさとチャレンジ試験があり、市が両区分の第1次結果を公表。`, slotKey: `UNCONFIRMED_NANTAN`, isTC: false, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: true, techOnly3: false },
-      { id: `kyoto-kizugawa`, name: `木津川市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `2026年4月1日（水）～4月14日（火）（事務A多彩枠）／6月21日（日）（事務C教養型前期）`, applyMonths: [3, 5, 6], examMonths: [4, 5, 6, 7, 8], method: `事務Aは第1次SCOA・適性、事務Cは第1次教養・適性 → 第2次は面接・小論文 → 第3次は面接`, features: `院卒・大卒対象の事務Aは3月1日～23日、事務Cは5月14日～6月3日に受付。採用予定は各4名程度で、2027年3月末の卒業等見込みも対象。第2次はAが5月上旬～中旬、Cが7月中旬～8月上旬。第3次はAが5月下旬～6月上旬、Cが8月下旬の予定。事務D（短大卒・高卒）や中途・移籍枠は別日程。`, slotKey: `UNCONFIRMED_kyoto_kizugawa`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `kyoto-kizugawa`, name: `木津川市`, pref: `京都府`, cat: `京都府（15市）`, schedule: `2026年4月1日（水）～4月14日（火）（事務A多彩枠）／6月21日（日）（事務C教養型前期）`, applyMonths: [3, 5, 6], examMonths: [4, 5, 6, 7, 8], method: `事務Aは第1次SCOA・適性、事務Cは第1次教養・適性 → 第2次は面接・小論文 → 第3次は面接`, features: `院卒・大卒対象の事務Aは3月1日～23日、事務Cは5月14日～6月3日に受付。採用予定は各4名程度で、2027年3月末の卒業等見込みも対象。第2次はAが5月上旬～中旬、Cが7月中旬～8月上旬。第3次はAが5月下旬～6月上旬、Cが8月下旬の予定。事務D（短大卒・高卒）や中途・移籍枠は別日程。11月13日時点の最終合格は多彩枠Aが12名・Bが2名、教養型前期Cが4名・後期Dが1名、中途事務Nが4名、移籍枠の事務が9名。`, slotKey: `UNCONFIRMED_kyoto_kizugawa`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
 
       // --- 滋賀県（全13市のうち高島市早期除く13市分） ---
       { id: `shiga-otsu`, name: `大津市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `2026年6月13日～7月5日（上級事務等）／8月22日～9月13日（職務経験者事務等）／指定日～2027年1月11日（追加・土木／電気技術職）（第1次SPI3）`, applyMonths: [5, 6, 7, 8, 10, 11, 12], examMonths: [6, 7, 8, 9, 10, 11, 12, 1, 2], method: `SPI3（テストセンター）等＋面接`, features: `上級事務等は5月21日～6月10日申込。8月実施分（職務経験者事務、障害のある方の事務、消防、土木等）は7月29日9時～8月19日17時申込。職務経験者事務のみ9月5日に市役所で第1次小論文。11月24日公表の最終合格は職務経験者事務19名、障害のある方の事務1名。追加の土木・電気技術職（上級・職務経験者）は10月5日9時～12月13日17時申込。SPI3の開始日は本登録後にメールで案内、第2次の個人面接・専門面接は2027年2月上旬予定。通常募集は9月14日に最終結果を公表。上級事務35名、上級事務（福祉）8名が合格。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
-      { id: `shiga-kusatsu`, name: `草津市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `2026年4月3日（金）～4月19日（日）（春・上級一般行政）／11月15日（日）（秋・上級一般行政）（第1次）`, applyMonths: [3,10], examMonths: [4,11], method: `春：教養試験またはSPI（テストセンター）／秋：SPI・面接（市役所）`, features: `上級一般行政の春の申込は2026年3月9日～31日。春は期間内に受験日を選択し、秋は11月15日にSPIと面接を実施。大学3年生から受験できる制度は上級土木職が対象。`, slotKey: `UNCONFIRMED_KUSATSU`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `shiga-kusatsu`, name: `草津市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `2026年4月3日（金）～4月19日（日）（春・上級一般行政）／11月15日（日）（秋・上級一般行政）（第1次）`, applyMonths: [3,10], examMonths: [4,11], method: `春：教養試験またはSPI（テストセンター）／秋：SPI・面接（市役所）`, features: `上級一般行政の春の申込は2026年3月9日～31日。春は期間内に受験日を選択し、秋は11月15日にSPIと面接を実施。大学3年生から受験できる制度は上級土木職が対象。市の年度計画では上級一般行政の生年月日要件は春が2001年4月2日～2005年4月1日、秋が1996年4月2日～2005年4月1日。秋の申込は10月上旬～10月末の計画。`, fixedExamDates: [{ date: `2026-11-15`, option: `秋の上級一般行政・第1次` }], slotKey: `UNCONFIRMED_KUSATSU`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `shiga-kusatsu-technical-yearround`, name: `草津市（通年募集・上級土木／上級建築）`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `通年受付・試験は申込後に日程調整（草津市役所）`, applyMonths: [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, "2027-03"], examMonths: [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, "2027-03"], method: `第1次：会場でSPI・専門試験・個人面接 → 第2次：個人面接`, features: `上級土木は2000年4月2日～2004年4月1日生まれ。土木の職務経験者枠は1981年4月2日～2000年4月1日生まれで、採用時に民間企業等の実務通算3年以上。上級建築は1986年4月2日～2004年4月1日生まれで、採用日までに一級建築士免許を取得済み・取得見込み。市の通年募集枠を同一年度中に受験済みの人は申込不可。採用日は合格者と調整。`, slotKey: `KUSATSU_TECH_BY_APPOINTMENT`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `shiga-moriyama`, name: `守山市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `2026年5月12日（火）～5月24日（日）・6月8日（月）～10日（水）の指定日（春・上級行政、第1次）／11月9日（月）～23日（月）・12月6日（日）（秋・上級行政、第1次）`, applyMonths: [4, 5, 10, 11], examMonths: [5, 6, 7, 8, 11, 12], method: `第1次：SCOA（テストセンター）・面接 → 面接`, features: `春はSCOAを5月12日～24日に受験し、面接は6月8日～10日の指定日。4月3日～5月7日正午申込。春の上級行政職は全枠で10人程度。第2次は7月12日、第3次は8月25日・26日に実施。秋は10月1日～11月16日正午申込。第1次面接は12月6日に実施し、12月9日に11名合格を発表。第2次は12月18日・21日の指定日。秋は1993年4月2日～2004年4月1日生まれで大学院・4年制大学卒、2027年3月卒業見込みは対象外。市内在住枠は申込日に守山市に住民登録が必要。秋の上級行政・司書は第1次SCOAと面接。土木・建築は第1次に専門試験と面接を12月5日に実施予定。春の最終試験は保健師が7月27日で合格1名、図書館司書が7月29日で合格者なし。`, slotKey: `UNCONFIRMED_MORIYAMA`, isTC: true, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `shiga-hikone`, name: `彦根市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `2026年4月15日～6月7日（適性検査）・6月20日（集団面接）（上級一般事務）／10月28日～12月13日（上級一般事務・社会人経験者、第1次）`, applyMonths: [4, 5, 10, 11, 12], examMonths: [4, 5, 6, 10, 11, 12, 1], method: `第1次：テストセンター適性検査・集団面接 → 面接`, features: `春の上級一般事務は4月10日～5月22日申込。追加の社会人経験者枠は10月23日10時～12月4日16時45分申込、3人募集。1986年4月2日～2001年4月1日生まれで、週30時間以上・同一企業等で1年以上継続した勤務期間が2026年12月31日時点で通算3年以上。春の一般事務または社会人経験者事務を受験済みの人は応募不可。第2次は2027年1月16日・17日の指定日に個人面接2回を予定。`, slotKey: `UNCONFIRMED_HIKONE`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `shiga-nagahama-additional-civil`, name: `長浜市（追加募集・上級土木技術職）`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `2026年11月4日～13日（Web SPI）／11月15日（専門試験）（第1次）`, applyMonths: [10], examMonths: [11,12], method: `第1次：Web SPI・専門試験・書類審査 → 第2次・第3次：個人面接`, features: `10月1日～30日申込。1992年4月2日～2005年4月1日生まれ、または2005年4月2日以降生まれで高専卒・2027年3月末卒業見込みが対象。同時期は1職種のみ、同年度同職種への再応募不可。11月19日に第1次合格者なしと発表。`, fixedExamDates: [{ date: `2026-11-15`, option: `上級土木の専門試験` }], slotKey: `UNCONFIRMED_NAGAHAMA_ADDITIONAL_CIVIL`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
@@ -1122,7 +1129,7 @@
       { id: `shiga-omihachiman`, name: `近江八幡市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `2026年7月12日（日）（一般行政職・第1次試験）`, applyMonths: [6], examMonths: [7], method: `第1次の試験科目は要確認。`, features: `2027年4月採用の一般行政職は10人程度。2000年4月2日～2005年4月1日生まれが対象。申込は6月19日17時までで、1職種のみ申込可。第1次は7月12日9時30分、ポリテクカレッジ滋賀。`, fixedExamDates: [{ date: `2026-07-12`, option: `一般行政職` }], slotKey: `OMIHACHIMAN_20260712`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
       { id: `shiga-ritto`, name: `栗東市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `2026年5月30日または31日（上級）／9月12日（初級行政、第1次）`, applyMonths: [5, 8], examMonths: [5, 9], method: `初級行政の第1次は口述試験（栗東市役所）。`, features: `上級は5月1日～22日申込。初級行政は8月3日～31日に電子申請、1人程度募集。`, slotKey: `UNCONFIRMED_RITTO`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `shiga-koka`, name: `甲賀市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `2026年6月6日（通常募集）／9月5日（2次募集）（上級事務・第1次）／2027年1月9日（3次募集・第1次SPI3）`, applyMonths: [1, 4, 5, 6, 7, 8, 12], examMonths: [1, 6, 9], method: `第3次募集の上級事務（社会人経験者）は会場ペーパーのSPI3（基礎能力・性格） → 第2・3次は個別面接。`, features: `2次募集は7月27日～8月31日申込。3次募集は2026年12月4日17時15分～2027年1月4日17時15分申込。上級事務・技術の社会人経験者などが対象。上級事務は1986年4月2日～2001年4月1日生まれで、2026年12月4日時点で所定の職務経験が3年以上。第2次は1月17日、第3次は1月23日予定。上級技術職の社会人枠は同じ年齢範囲で、該当職種の実務3年以上。上級技術は1月9日SPI3、1月17日個別面接。看護師・社会福祉士・保育士等は1月9日SPI3・1月17日個別面接が第1次、第2次は1月23日予定（保育士・幼稚園教諭は集団実技も実施）。第3次試験は上級事務職のみ。`, fixedExamDates: [{ date: `2027-01-09`, option: `第3次募集の上級事務・上級技術（社会人経験者）` }], slotKey: `UNCONFIRMED_KOKA`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
-      { id: `shiga-yasu`, name: `野洲市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `2026年5月30日（土）（上級一般行政職・第1次試験）`, applyMonths: [], examMonths: [5, 7], method: `試験内容は募集要項で確認`, features: `上級一般行政職は3人程度募集。第1次は5月30日、第3次は7月11日に実施。第2次は市の実施状況で年の表記が欠けており、日付は要確認。申込期間・受験資格は要確認。`, slotKey: `YASU_20260530`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `shiga-yasu`, name: `野洲市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `2026年5月30日（土）（上級一般行政）／9月27日（日）（初級一般行政・障がい者対象）（第1次）`, applyMonths: [], examMonths: [5, 7, 9, 10], method: `試験内容は募集要項で確認`, features: `上級一般行政は3人程度募集。81人申込、第1次は5月30日に53人受験、第3次は7月11日、最終合格8人。第2次は市の実施状況で年の表記が欠けており要確認。障がい者対象の初級一般行政は4人申込、第1次は9月27日、第2次は10月10日、最終合格1人。受付と受験資格は要確認。`, fixedExamDates: [{ date: `2026-05-30`, option: `上級一般行政の第1次` }, { date: `2026-09-27`, option: `初級一般行政・障がい者対象の第1次` }], slotKey: `YASU_20260530`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
       { id: `shiga-konan`, name: `湖南市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `2026年7月12日（日）（一般行政職・上級新卒枠）／第4次募集の日程は公式要項で確認中`, applyMonths: [5, 6], examMonths: [7, 9], method: `一般行政職上級の第1次科目は公式要項で確認中。`, features: `一般行政職（上級）は7月23日に第1次結果、9月3日に第3次結果を公表。第4次募集は公式要項を再取得できていないため、日程・科目は確認中。`, slotKey: `UNCONFIRMED_KONAN`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `shiga-takashima`, name: `高島市（一般枠）`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `2026年7月2日（木）～7月29日（水）（第1期）／12月2日（水）～12月23日（水）（第3期）（一般行政上級・第1次）`, applyMonths: [7, 12], examMonths: [7, 8, 9, 12, 1, 2], method: `第1次：事務能力検査（テストセンター） → 第2次：プレゼン・個人面接`, features: `第3期申込は12月1日～16日。会場は近畿2府4県に限定。募集職種間の併願不可、同年度の同職種受験は1回限り。一般枠の採用予定は2027年4月1日。年間日程では最終合否通知は第1期が9月中旬、第3期が2027年2月中旬の予定。 第1期の一般行政職は第1次63人受験・25人合格、第2次25人受験・9人合格。第1期は7月1日～22日申込。第1・3期の上級一般行政は1981年4月2日～2005年4月1日生まれで学歴不問。募集は第1期8名程度、第3期3名程度。第3期の一般行政はSCOA-C、第2次は2027年1月29日に市役所でプレゼン型面接・個人面接。第2期の一般行政（初級）は第2次の受験者なし。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `shiga-higashiomi`, name: `東近江市`, pref: `滋賀県`, cat: `滋賀県（13市）`, schedule: `2026年6月27日（前期・上級事務）／7月12日（中期・上級事務）／9月20日（後期・上級事務の社会人対象、初級事務等）（第1次）`, applyMonths: [5, 6, 7, 8], examMonths: [6, 7, 8, 9, 10], method: `前期上級事務：職務基礎力・適性・集団面接 → 個人面接。後期は社会人上級事務がBEST-A・BEST-P、事務適性、集団面接、初級事務はSPIと集団面接。`, features: `中期は同一職種で2026年度試験に不合格となった人は受験不可。後期は7月31日8時30分～8月28日17時申込。上級社会人事務は1991年4月2日～1999年4月1日生まれ、初級事務（一般）は2005年4月2日～2009年4月1日生まれ。後期は9月20日9時に第1次、最終個人面接は10月21日に実施。9月追加は保育職で7月31日8時30分～8月26日17時申込。第1次は9月6日に専門・適性・実技、最終は10月7日に実施。中期上級事務は5月25日8時30分～6月19日17時受付。7月12日9時から市役所で職務基礎力・適性・集団面接、最終個人面接は8月18日に実施。`, fixedExamDates: [{ date: `2026-09-20`, option: `後期の上級・初級事務` }], slotKey: `UNCONFIRMED_HIGASHIOMI`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
@@ -1156,7 +1163,7 @@
       { id: `wakayama-arida-early-2028`, name: `有田市（第3回・大学3年生対象）`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `2026年12月6日（第1次）／12月20日（第2次）／2027年1月16日・17日の指定日予定（第3次）`, applyMonths: [11], examMonths: [12,1], method: `第1次：SPI3（会場） → 第2次：面接・小論文 → 第3次：個別面接`, features: `11月2日～20日申込。2003年4月2日～2006年4月1日生まれ、2026年10月時点で大学3年生に在学し2028年3月末までに卒業見込みの人が対象。一般事務5名程度、技術は若干名で建築または土木の課程修了見込みが要件。申込は1区分。2028年4月1日採用予定。`, fixedExamDates: [{ date: `2026-12-06`, option: `第1次` }, { date: `2026-12-20`, option: `第2次` }], slotKey: `UNCONFIRMED_ARIDA_EARLY_2028`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `wakayama-shingu`, name: `新宮市（定期・一般事務職）`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `2026年8月21日～9月6日（テストセンター予約制）または9月6日（市役所会場）（第1次）`, applyMonths: [7, 8], examMonths: [8, 9, 10], method: `第1次：職務基礎力試験（60分） → 1次面接 → 第2次：論述・面接`, features: `7月31日～8月17日電子申請。1996年4月2日以降生まれで、高卒相当以上または2027年3月卒業見込みが対象。1次面接は9月下旬、第2次は10月10日。`, fixedExamDates: [{ date: `2026-09-06`, option: `市役所会場を選ぶ場合` }], slotKey: `UNCONFIRMED_SHINGU`, isTC: true, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `wakayama-shingu-zenki`, name: `新宮市（前期・一般事務職Ⅰ・Ⅱ）`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `2026年5月22日～6月7日（テストセンター予約制）または6月7日（市役所会場）（第1次）`, applyMonths: [5], examMonths: [5, 6, 7], method: `職務基礎力試験（60分） → 1次面接 → 第2次：論述・面接`, features: `5月1日～18日電子申請。Ⅰは社会人経験者（2026年10月採用）で、公務員経験者は第1次試験免除。Ⅱは2027年4月採用で、高校卒業見込みは対象外。1次面接は6月下旬、第2次は7月12日。`, fixedExamDates: [{ date: `2026-06-07`, option: `市役所会場を選ぶ場合` }], slotKey: `TC_FLEX`, isTC: true, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
-      { id: `wakayama-kinokawa`, name: `紀の川市`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `2026年6月9日～24日（第1回・事務職A）／9月19日・20日（第2回・事務職D）／2027年1月6日～20日（第3回・事務職E、文化財専門員）（第1次）`, applyMonths: [5, 8, 12], examMonths: [6, 7, 8, 9, 10, 1, 2], method: `第1回の事務職Aと第3回はテストセンターのSCOA。第1次合格者はWeb適性検査を受検。第3回の第2次は事務職Eが作文・面接、文化財専門員が作文・専門筆記・実技・個人面接。`, features: `第1回事務職Aは5月15日10時～28日15時申込、1997年4月2日～2008年4月1日生まれ（2027年3月高校卒業見込みは対象外）。第2次集団面接は7月11日・12日、第3次個人面接は8月1日（作文は第2次の日に実施）。事務職D（障害者対象）は8月14日～27日申込、第2次は10月18日。第3回は12月9日10時～23日15時申込。事務職Eは1991年4月2日～2009年4月1日生まれで第2次は2027年2月6日。文化財専門員は1987年4月2日以降生まれで大学・大学院の関連専門課程と学芸員資格が必要（2027年3月末までの卒業・取得見込み可）、第2次は2月6日・7日の一方または両日。第1回の土木・保育士・保健師も6月9日～24日にテストセンターでSCOAを受検。第3次の8月1日実施を市の結果資料で確認し、事務職Aは21名が合格。`, slotKey: `UNCONFIRMED_KINOKAWA`, isTC: true, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
+      { id: `wakayama-kinokawa`, name: `紀の川市`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `2026年6月9日～24日（第1回・事務職A）／9月19日・20日（第2回・事務職D）／2027年1月6日～20日（第3回・事務職E、文化財専門員）（第1次）`, applyMonths: [5, 8, 12], examMonths: [6, 7, 8, 9, 10, 1, 2], method: `第1回の事務職Aと第3回はテストセンターのSCOA。第1次合格者はWeb適性検査を受検。第3回の第2次は事務職Eが作文・面接、文化財専門員が作文・専門筆記・実技・個人面接。`, features: `第1回事務職Aは5月15日10時～28日15時申込、1997年4月2日～2008年4月1日生まれ（2027年3月高校卒業見込みは対象外）。第2次集団面接は7月11日・12日、第3次個人面接は8月1日（作文は第2次の日に実施）。事務職D（障害者対象）は8月14日～27日申込、第2次は10月18日。第3回は12月9日10時～23日15時申込。事務職Eは1991年4月2日～2009年4月1日生まれで第2次は2027年2月6日。文化財専門員は1987年4月2日以降生まれで大学・大学院の関連専門課程と学芸員資格が必要（2027年3月末までの卒業・取得見込み可）、第2次は2月6日・7日の一方または両日。第1回の土木・保育士・保健師も6月9日～24日にテストセンターでSCOAを受検。第3次の8月1日実施を市の結果資料で確認し、事務職Aは21名が合格。第1回の土木職は1987年4月2日～2008年4月1日生まれで土木等の専門課程修了・2027年3月末までの修了見込み、または1・2級土木施工管理技士の資格が必要（2027年3月高校卒業見込みは対象外）。保育士・保健師は1987年4月2日以降生まれで、保育士の登録・登録見込み、または保健師免許・取得見込みが職種ごとに必要。3職種とも第2次に専門択一と集団面接を実施。`, slotKey: `UNCONFIRMED_KINOKAWA`, isTC: true, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `wakayama-hashimoto`, name: `橋本市`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `2026年度事務職：第1次SPIは申込後随時／第2次8月22日・23日、第3次9月5日・6日（要項上の予定）`, applyMonths: [7, 8], examMonths: [7, 8, 9], method: `第1次：SPI3（オンライン） → 第2次・第3次：個別面接`, features: `一般事務は7月22日～8月16日申込。10名予定、1987年4月2日～2008年4月1日生まれが対象。市の実施結果では125名応募、最終合格10名。高校卒業見込みの事務職は別募集で8月5日～31日受付、2008年4月2日～2009年4月1日生まれで2027年3月高校卒業見込みが対象。高卒事務は応募0名。11月公表の追加は保育教諭・保健師・化学・土木。`, slotKey: `TC_FLEX`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `wakayama-gobo`, name: `御坊市`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `2026年6月21日（第1回・一般事務A・B）／9月20日（第2回・一般事務A）／2027年1月24日（第3回・一般事務）（第1次）`, applyMonths: [1, 5, 8, 12], examMonths: [1, 2, 6, 9], method: `教養・性格特性・適性検査＋作文・面接`, features: `第3回一般事務は2026年12月18日9時～2027年1月8日17時15分に電子申込。2名程度、1991年4月2日以降に生まれ2027年4月1日から勤務できる人が対象。第1次は1月24日9時から高卒程度の教養・性格特性・適性、第2次は2月13日8時30分から作文・面接。会場はいずれも御坊市役所。第1次の科目は教養120分・性格特性20分・適性10分。合格発表は第1次が2027年2月上旬、第2次が2月下旬予定。`, fixedExamDates: [{ date: `2027-01-24`, option: `第3回の一般事務` }], slotKey: `UNCONFIRMED_GOBO`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `wakayama-tanabe`, name: `田辺市`, pref: `和歌山県`, cat: `和歌山県（9市）`, schedule: `2026年7月1日～14日（夏・事務）／9月20日（秋・高卒程度事務）／2027年1月6日～19日（冬・大卒程度／社会人事務）（第1次）`, applyMonths: [6, 8, 12], examMonths: [7, 9, 10, 1, 2], method: `夏・冬はテストセンター。冬はSCOAとパーソナリティ検査。秋の高卒程度事務は会場で教養・事務適性・職場適応性検査。秋・冬とも第2・3次は個別面接。`, features: `秋は一般事務（高卒程度）・土木・保育士・社会福祉士・消防職を8月1日8時30分～24日23時59分に受付。秋事務は2002年4月2日～2009年4月1日生まれで、2027年3月末時点で短大を除く大学在籍が通算3年を超える人などは受験不可。市の結果では秋の第2次は10月10日・11日、第3次は10月24日・25日に実施。冬事務は12月1日8時30分～17日23時59分申込、原則1991年4月2日～2005年4月1日生まれ（飛び級入学等の例外あり）。冬の第2次は2027年1月30日・31日、第3次は2月13日・14日の指定日予定。`, fixedExamDates: [{ date: `2026-09-20`, option: `秋の高卒程度事務` }], slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
@@ -1169,7 +1176,7 @@
       { id: `town-kumatori`, name: `熊取町`, pref: `大阪府`, cat: `主要町村役場`, schedule: `2026年9月12日～23日（通常募集・第1次総合適性検査）`, applyMonths: [8, 12, 1], examMonths: [9, 10, 11], method: `通常事務：テストセンターの総合適性検査 → 集団面接・集団討論 → 個別面接。ICT・デジタルの職務経験者枠は第1次が性格検査のみ。`, features: `通常は8月7日～30日申込。事務は上級が1996年4月2日～2005年4月1日生まれで大卒程度、初級が2005年4月2日～2009年4月1日生まれで高卒程度の学力（いずれも学歴不問）。上・初級あわせて5名。事務の第2次は10月中旬～下旬予定、第3次は11月10日・11日に実施。土木職の追加は2027年1月31日23時59分まで受付。職務経験者枠は所定の学歴または資格に加え土木関係の設計・施工管理等の実務経験3年以上。`, slotKey: `TC_FLEX`, isTC: true, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `town-shimamoto`, name: `島本町`, pref: `大阪府`, cat: `主要町村役場`, schedule: `2026年9月28日（月）～10月23日（金）（下半期・事務職、第1次）`, applyMonths: [9, 10], examMonths: [9, 10, 12, 1], method: `第1次：書類選考（エントリーシート・提案資料） → 第2次：面接・事務処理能力検査 → 第3次：個別面接`, features: `申込は9月28日正午～10月23日正午。事務職は6名程度で、1996年4月2日以降に生まれた人が対象。第2次は12月5日・6日のいずれか、第3次は2027年1月9日～11日のいずれか。採用予定は2027年4月。`, slotKey: `UNCONFIRMED_SHIMAMOTO`, isTC: false, noSpec: true, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `town-tadaoka`, name: `忠岡町`, pref: `大阪府`, cat: `主要町村役場`, schedule: `2026年10月23日（金）～12月14日（月）17時（大卒程度・第1次書類・録画動画提出）`, applyMonths: [10, 11, 12], examMonths: [10, 11, 12, 1, 2], method: `1次：書類・録画動画 → 2次：適性検査・オンライン面接 → 3次：個人面接`, features: `行政事務職は1997年4月2日～2005年4月1日生まれで、大学卒業程度の学力が要件。10月23日～12月14日17時申込。第1次結果は12月23日17時予定。第2次の検査は12月25日～27日または2027年1月6日～13日、Web面接は1月14日～16日の指定日。第2次結果は1月22日17時、第3次個別面接は2月上旬の予定。`, slotKey: `TC_FLEX`, isTC: false, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: true, techOnly3: false },
-      { id: `town-minamikawachi`, name: `太子町・河南町・千早赤阪村（共同採用）`, pref: `大阪府`, cat: `主要町村役場`, schedule: `2026年7月29日または30日（行政・技術職等、第1次集団面接）`, applyMonths: [7], examMonths: [7, 8, 9, 10], method: `行政・技術職等：第1次集団面接 → 各町村の選考。保育教諭は別日程。`, features: `2027年4月採用。申込は7月1日～14日。第1次集団面接は7月29日が千早赤阪村立くすのきホール、30日がマッセOSAKA。保育教諭は7月27日～8月9日に能力等検査、8月2日に専門試験。`, slotKey: `UNCONFIRMED_MINAMIKAWACHI`, isTC: false, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: false, techOnly3: false },
+      { id: `town-minamikawachi`, name: `太子町・河南町・千早赤阪村（共同採用）`, pref: `大阪府`, cat: `主要町村役場`, schedule: `2026年7月29日または30日（行政・技術職等、第1次集団面接）`, applyMonths: [7], examMonths: [7, 8, 9, 10], method: `行政・技術職等：第1次集団面接 → 各町村の選考。保育教諭は別日程。`, features: `2027年4月採用。申込は7月1日～14日。第1次集団面接は7月29日が千早赤阪村立くすのきホール、30日がマッセOSAKA。保育教諭の要項の実施団体は河南町。3名予定で、1992年4月2日～2007年4月1日生まれ、保育士登録と幼稚園教諭免許の両方を取得済み・2027年3月末までに取得見込みの人が対象。能力等検査は7月27日～8月9日、専門試験は8月2日10時30分～12時に河南町役場。第2次の面接・実技は9月中旬～下旬予定。`, slotKey: `UNCONFIRMED_MINAMIKAWACHI`, isTC: false, noSpec: true, interviewFirst: true, springEarly: false, autumnOk: false, techOnly3: false },
       { id: `town-oyamazaki-hoiku`, name: `大山崎町（保育士）`, pref: `京都府`, cat: `主要町村役場`, schedule: `2027年1月24日予定（保育士・第1次）`, applyMonths: [12, 1], examMonths: [1, 2], method: `第1次は職務能力・専門の筆記試験、第2次は個別面接。`, features: `2026年12月7日～2027年1月8日17時15分に郵送必着。2027年4月採用。保育士資格取得見込みも対象。若干名。1967年4月2日以降生まれで、保育士資格を持つ人または2027年3月末までに取得見込みの人。第2次は1月下旬～2月中旬頃に町役場で実施予定。`, slotKey: `UNCONFIRMED_town-oyamazaki-hoiku`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: true, techOnly3: false },
       { id: `pref-kyoto-hyogaki`, name: `京都府（就職氷河期世代・事務／学校事務）`, pref: `京都府`, cat: `2府4県庁`, schedule: `2026年9月27日（就職氷河期世代・第1次筆記）`, applyMonths: [7], examMonths: [9, 10, 11], method: `第1次筆記、第2次は10月下旬～11月中旬の指定日。`, features: `事務・学校事務。7月1日～29日正午申込。2027年4月1日時点で41～56歳などの要件あり。11月27日に最終結果を公開し、事務2名・学校事務2名が合格。`, slotKey: `UNCONFIRMED_pref-kyoto-hyogaki`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
       { id: `town-oyamazaki-seika`, name: `王寺町（一般行政職・土木技術職）`, pref: `奈良県`, cat: `主要町村役場`, schedule: `2026年12月21日（月）（一般行政職・第3次）`, applyMonths: [], examMonths: [12], method: `第3次：個人面接。第1次の方式は公式要項で確認中。`, features: `2027年4月採用。町は12月3日に第2次結果を公表。一般行政職13名合格、土木技術職は合格者なし。一般行政職の第3次は12月21日にやわらぎ会館で実施予定。集合時刻は受験番号ごとに公式通知に記載。`, fixedExamDates: [{ date: `2026-12-21`, option: `一般行政職の第3次面接` }], slotKey: `UNCONFIRMED_OJI`, isTC: false, noSpec: false, interviewFirst: false, springEarly: false, autumnOk: false, techOnly3: false },
@@ -1211,6 +1218,11 @@
         [`秋季行政・社会人等の試験案内`, `https://www.pref.osaka.lg.jp/documents/134987/08sasb_aki_annai.pdf`],
         [`秋季行政の第2次試験案内`, `https://www.pref.osaka.lg.jp/o210010/jinji-i/saiyo/08sasbaki_1stpassed.html`],
         [`秋季行政の最終合格発表`, `https://www.pref.osaka.lg.jp/o210010/jinji-i/saiyo/08sasbaki_finalpassed.html`],
+        [`秋季試験 社会人等の共通要項`, `https://www.pref.osaka.lg.jp/documents/134354/08st_aki_annai.pdf`],
+      ],
+      "pref-osaka-autumn-technical": [
+        [`秋季試験の募集ページ`, `https://www.pref.osaka.lg.jp/o210010/jinji-i/saiyo/08staki_annai.html`],
+        [`秋季試験 社会人等の共通要項`, `https://www.pref.osaka.lg.jp/documents/134354/08st_aki_annai.pdf`],
       ],
       "pref-hyogo-early": [
         [`県の2026年度試験日程表`, `https://web.pref.hyogo.lg.jp/ji01/documents/r8shikennittei.pdf`],
@@ -1233,6 +1245,7 @@
       ],
       "pref-shiga-early": [
         [`春SPI試験型の受験案内`, `https://www.pref.shiga.lg.jp/lb00/23168.html`],
+        [`令和8年度 春SPI行政の実施状況`, `https://www.pref.shiga.lg.jp/lb00/9304.html`],
       ],
       "pref-shiga-gen": [
         [`夏専門試験型の受験案内`, `https://www.pref.shiga.lg.jp/lb00/9288.html`],
@@ -1241,6 +1254,7 @@
       ],
       "pref-shiga-summer-spi": [
         [`夏SPI試験型の受験案内`, `https://www.pref.shiga.lg.jp/lb00/24012.html`],
+        [`令和8年度 夏SPI行政の実施状況`, `https://www.pref.shiga.lg.jp/lb00/32250.html`],
       ],
       "pref-shiga-summer-hospital": [
         [`県公式 夏専門・病院運営SPIの受験案内`, `https://www.pref.shiga.lg.jp/documents/9288/5607456.pdf`],
@@ -1249,6 +1263,7 @@
       "pref-shiga-winter": [
         [`冬SPI試験型の受験案内`, `https://www.pref.shiga.lg.jp/lb00/34479.html`],
         [`県公式 冬試験 SPI試験型の受験案内`, `https://www.pref.shiga.lg.jp/documents/34479/20261027204029.pdf`],
+        [`令和8年度 冬SPIの実施状況`, `https://www.pref.shiga.lg.jp/lb00/34556.html`],
       ],
       "pref-nara": [
         [`Ⅰ種行政分野の春試験案内`, `https://www.pref.nara.lg.jp/site/documents/3845/r8gyousei_pharmacist_spring.pdf`],
@@ -1259,6 +1274,7 @@
       "pref-nara-school-office": [
         [`小・中学校事務職員の試験案内`, `https://www.pref.nara.lg.jp/site/narakensaiyou/shiken/r8/shochugakkojimu.html`],
         [`県公式 Ⅱ種・市町村立小中学校事務の試験案内`, `https://www.pref.nara.lg.jp/site/documents/3854/r8sikenannnai.pdf`],
+        [`令和8年度 市町村立小・中学校事務職員の最終合格発表`, `https://www.pref.nara.lg.jp/site/documents/3854/r8_syouchuu_saisyuu.pdf`],
       ],
       "pref-wakayama-spring": [
         [`春試験の受験案内`, `https://pref-wakayama-recruit.jp/cms/wp_pref-wkym-recruit/wp-content/uploads/R8%E6%98%A5%E8%A9%A6%E9%A8%93%E6%A1%88%E5%86%85.pdf`],
@@ -1269,6 +1285,9 @@
       "city-osaka-spring": [
         [`事務行政22～25歳枠の実施状況`, `https://www.city.osaka.lg.jp/gyouseiiinkai/page/0000343968.html`],
         [`市公式 事務行政22～25歳の受験要綱`, `https://www.city.osaka.lg.jp/gyouseiiinkai/cmsfiles/contents/0000346/346510/R8_jimu22-25.pdf`],
+      ],
+      "city-osaka-technical-spring": [
+        [`令和8年度 大学卒程度技術【春】・短大／高専卒程度技術の採用試験要綱`, `https://www.city.osaka.lg.jp/gyouseiiinkai/cmsfiles/contents/0000343/343968/R8_gijyutsu.pdf`],
       ],
       "city-osaka-autumn": [
         [`大学卒程度技術・秋の採用試験要綱`, `https://www.city.osaka.lg.jp/gyouseiiinkai/cmsfiles/contents/0000346/346510/R8.10_gijutsu.pdf`],
@@ -1284,6 +1303,12 @@
         [`市公式 秋季の実施状況`, `https://www.city.sakai.lg.jp/shisei/jinji/shokuinsaiyo/saiyoannai/r8saiyoshikenyotei.files/syuukisiken1201.pdf`],
         [`市公式 社会人事務の最終合格発表`, `https://www.city.sakai.lg.jp/shisei/jinji/shokuinsaiyo/saiyoannai/saiyoshikenjoho/goukaku/r8-shu-ki-shakaijinjimu-saishu.html`],
       ],
+      "city-sakai-autumn-school-office": [
+        [`令和8年度堺市職員採用試験 秋季受験案内 詳細版`, `https://www.city.sakai.lg.jp/shisei/jinji/shokuinsaiyo/saiyoannai/saiyoshikenjoho/jukenannai.files/12_R8annai_shakaijin.pdf`],
+      ],
+      "city-sakai-autumn-technical": [
+        [`令和8年度堺市職員採用試験 秋季受験案内 詳細版`, `https://www.city.sakai.lg.jp/shisei/jinji/shokuinsaiyo/saiyoannai/saiyoshikenjoho/jukenannai.files/12_R8annai_shakaijin.pdf`],
+      ],
       "city-kobe-spi": [
         [`大学卒・適性検査方式の試験案内`, `https://www.city.kobe.lg.jp/documents/9696/2shikenannai_tekisei.pdf`],
       ],
@@ -1293,6 +1318,8 @@
       "city-kobe-yearround-office": [
         [`大学卒通年枠の試験案内`, `https://www.city.kobe.lg.jp/documents/61701/shikenannai2.pdf`],
         [`市公式 大学卒通年枠Dの第1次実施状況`, `https://www.city.kobe.lg.jp/documents/38566/jisshijyoukyou_dtd1zi.pdf`],
+        [`大学卒通年枠 Cタームの最終実施状況`, `https://www.city.kobe.lg.jp/documents/38566/dtc_jisshijyoukyou.pdf`],
+        [`神戸市 2026年度の採用試験実施状況`, `https://www.city.kobe.lg.jp/a14057/shise/shokuinsaiyou/kobe/jokyo.html`],
       ],
       "city-kobe-yearround-e": [
         [`大学卒通年枠の試験案内`, `https://www.city.kobe.lg.jp/documents/61701/shikenannai2.pdf`],
@@ -1300,11 +1327,17 @@
       ],
       "city-kyoto-early": [
         [`上級・京都方式の一般事務職受験案内`, `https://www.city.kyoto.lg.jp/jinji/cmsfiles/contents/0000349/349826/08_kyoutohoushiki2.pdf`],
+        [`上級〈京都方式〉一般事務職（行政）採用試験実施状況`, `https://www.city.kyoto.lg.jp/jinji/cmsfiles/contents/0000351/351729/080702_jishijyoukyou(kyotohosiki).pdf`],
+      ],
+      "city-kyoto-june": [
+        [`令和8年度6月実施 上級・中級・免許資格職等の受験案内`, `https://www.city.kyoto.lg.jp/jinji/cmsfiles/contents/0000349/349826/080508_jokyuu.pdf`],
+        [`令和8年度京都市職員採用試験 6月試験実施状況`, `https://www.city.kyoto.lg.jp/jinji/cmsfiles/contents/0000351/351729/080819_jisshijokyo.pdf`],
       ],
       "city-kyoto-autumn": [
         [`上級秋季枠の募集発表`, `https://www.city.kyoto.lg.jp/jinji/page/0000358677.html`],
         [`秋季枠・一般事務の試験案内`, `https://www.city.kyoto.lg.jp/jinji/cmsfiles/contents/0000349/349826/0930_shukiwaku.pdf`],
         [`市公式 上級秋季枠の第1次合格発表`, `https://www.city.kyoto.lg.jp/jinji/page/0000360573.html`],
+        [`令和8年度京都市職員採用試験 11月試験実施状況`, `https://www.city.kyoto.lg.jp/jinji/cmsfiles/contents/0000351/351729/081209_jisshijokyo_11.pdf`],
       ],
       "tech3-kobe": [
         [`大学卒チャレンジ枠の試験案内`, `https://www.city.kobe.lg.jp/documents/80881/shikenannai_dc3_2.pdf`],
@@ -1617,12 +1650,18 @@
       "hyogo-kasai": [
         [`社会人経験枠の結果公表`, `https://www.city.kasai.hyogo.jp/soshiki/8/65617.html`],
         [`通常事務職の合格告示`, `https://www.city.kasai.hyogo.jp/uploaded/attachment/35047.pdf`],
+        [`加西市の職員採用情報`, `https://www.city.kasai.hyogo.jp/life/5/39/157/`],
+        [`事務（社会人経験）採用試験合格告示`, `https://www.city.kasai.hyogo.jp/uploaded/attachment/35800.pdf`],
       ],
       "hyogo-tambasasayama": [
         [`事務職・10月採用の募集案内`, `https://www.city.tambasasayama.lg.jp/soshikikarasagasu/somuka/syokuin/saiyou1/27781.html`],
         [`後期・事務職一般枠の募集案内`, `https://www.city.tambasasayama.lg.jp/soshikikarasagasu/somuka/syokuin/saiyou1/32326.html`],
         [`後期の試験要項`, `https://www.city.tambasasayama.lg.jp/material/files/group/140/R0904koukibosyu.pdf`],
         [`前期・事務職等の募集要項`, `https://www.city.tambasasayama.lg.jp/material/files/group/140/R9bosyuyoukousyusei.pdf`],
+        [`2027年4月採用 第1次試験合格発表`, `https://www.city.tambasasayama.lg.jp/soshikikarasagasu/somuka/syokuin/saiyou1/31850.html`],
+      ],
+      "hyogo-tambasasayama-return": [
+        [`令和9年4月採用 カムバック採用試験案内`, `https://www.city.tambasasayama.lg.jp/soshikikarasagasu/somuka/syokuin/saiyou1/31459.html`],
       ],
       "hyogo-yabu": [
         [`日程Aの実施発表`, `https://www.city.yabu.hyogo.jp/material/files/group/2/20260518press1.pdf`],
@@ -1632,6 +1671,7 @@
       ],
       "hyogo-minamiawaji": [
         [`追加募集の案内`, `https://www.city.minamiawaji.hyogo.jp/site/saiyo/saiyou-r8tsuika.html`],
+        [`2027年4月採用 追加募集の試験案内`, `https://www.city.minamiawaji.hyogo.jp/uploaded/attachment/326930.pdf`],
       ],
       "hyogo-asago": [
         [`追加募集の案内`, `https://www.city.asago.hyogo.jp/soshiki/4/27804.html`],
@@ -1722,6 +1762,8 @@
       "kyoto-kizugawa": [
         [`事務A・Cの職員採用案内`, `https://www.city.kizugawa.lg.jp/0000002837.html`],
         [`市公式 2026年度採用試験の受験案内`, `https://www.city.kizugawa.lg.jp/cmsfiles/contents/0000002/2837/01_R8_annai.pdf`],
+        [`木津川市 職員採用試験の実施状況`, `https://www.city.kizugawa.lg.jp/0000001728.html`],
+        [`令和8年度 実施状況（11月13日時点）`, `https://www.city.kizugawa.lg.jp/cmsfiles/contents/0000001/1728/R8_14.pdf`],
       ],
       "shiga-otsu": [
         [`8月募集の試験案内`, `https://www.city.otsu.lg.jp/material/files/group/123/akisaiyou2.pdf`],
@@ -1731,6 +1773,11 @@
       ],
       "shiga-kusatsu": [
         [`草津市の2026年度採用試験案内`, `https://www.city.kusatsu.shiga.jp/shisei/saiyo/shokuin/shokuin2026.html`],
+        [`令和8年度草津市職員採用試験実施計画`, `https://www.city.kusatsu.shiga.jp/shisei/saiyo/shokuin/shokuin220260.files/R8keikaku.pdf`],
+      ],
+      "shiga-kusatsu-technical-yearround": [
+        [`上級土木・上級建築の通年募集`, `https://www.city.kusatsu.shiga.jp/shisei/saiyo/shokuin/shokuin202211.html`],
+        [`通年募集枠の受験案内`, `https://www.city.kusatsu.shiga.jp/shisei/saiyo/shokuin/shokuin202211.files/tuunenboshuu.pdf`],
       ],
       "shiga-moriyama": [
         [`春の上級行政職募集案内`, `https://www.city.moriyama.lg.jp/shiseijouhou/saiyou_shokuinboshu/1003859/1014191/1014334/1014346.html`],
@@ -1967,6 +2014,7 @@
       "town-minamikawachi": [
         [`3町村の共同採用案内`, `https://www.town.kanan.osaka.jp/gyoseijoho/jinji_shokuinsaiyo/1/8567.html`],
         [`行政職等の共同採用試験案内`, `https://www.town.kanan.osaka.jp/material/files/group/6/2cho1sonsyokuinsaiyousikenanai_gyosei.pdf`],
+        [`南河内郡町村職員採用試験 河南町の保育教諭要項`, `https://www.town.kanan.osaka.jp/material/files/group/6/R0904_2cho1sonsyokuinsaiyousikenanai_hoiku.pdf`],
       ],
       "town-oyamazaki-hoiku": [
         [`保育士の採用試験案内`, `https://www.town.oyamazaki.kyoto.jp/annai/somuka/somukakari/shokuinsaiyo/11755.html`],
@@ -2057,6 +2105,9 @@
     };
 
     const CONFLICT_RULES = {
+      KYOTO_CITY_SPRING_JUNE_2026: `春の京都方式に申し込んだ人は、京都市の6月実施試験を受験できません。`,
+      OSAKA_PREF_SOCIAL_AUTUMN_2026: `大阪府の秋季試験（社会人等）は、行政・警察行政・技術から1職種のみ申し込めます。`,
+      SAKAI_AUTUMN_2026: `堺市の秋季職員採用試験は重複して申し込めません。`,
       KYOTO_CITY_2026_APPLICATION: `4月の京都方式に3月27日の申込締切時点で申し込んでいた場合、11月の上級秋季枠・一般事務職（行政）には申し込めません。`,
       SHIGA_JUNE_2026: `滋賀県の夏専門試験型と病院運営SPIは共通要項に掲載されており、申込は1区分のみです。`,
       KASHIHARA_2026_SOCIAL_SUMMER: `橿原市の社会人6月募集の要項では、同年度に市の他の職員採用試験との重複申込はできません。`,
@@ -2249,9 +2300,8 @@
       // 2. 同一自治体内の重複受験不可（神戸市等）
       const conflictGroups = {};
       selectedItems.forEach(item => {
-        if (item.conflictGroup) {
-          if (!conflictGroups[item.conflictGroup]) conflictGroups[item.conflictGroup] = [];
-          conflictGroups[item.conflictGroup].push(item);
+        for (const group of [].concat(item.conflictGroup ?? [])) {
+          (conflictGroups[group] ??= []).push(item);
         }
       });
       Object.keys(conflictGroups).forEach(g => {
