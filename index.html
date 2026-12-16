@@ -112,6 +112,34 @@
       padding: var(--space-lg) var(--space-md);
     }
 
+    .hamunavi-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 3rem;
+      padding: 0.125rem 0.75rem 0.125rem 0.25rem;
+      border: var(--hairline);
+      border-radius: 9999px;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hamunavi-link:hover {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      text-decoration: underline;
+    }
+
+    .hamunavi-link img {
+      flex: none;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background-color: var(--secondary-container);
+    }
+
     .page-grid {
       display: grid;
       gap: var(--space-lg);
@@ -431,7 +459,10 @@
         <div class="flex flex-wrap items-center gap-2 mb-2">
           <span class="badge badge-emerald">2026年度版</span>
           <span class="text-xs tracking-wider uppercase opacity-90" style="font-family: var(--font-label);">KANSAI PUBLIC SERVICE NAVIGATOR</span>
-          <span class="text-xs font-bold opacity-90">株式会社ワークアカデミー</span>
+          <a class="hamunavi-link text-xs" href="https://komuin.umedai.jp/">
+            <img src="assets/hamunavi.webp" alt="" width="38" height="38">
+            <span>ハムなび</span>
+          </a>
         </div>
         <h1 class="font-bold tracking-tight" style="font-size: var(--display-size); line-height: 1.15;">
           関西公務員・市役所 併願ナビゲーター
@@ -784,7 +815,10 @@
 
     <!-- 7. 出典・調査範囲クレジット -->
     <footer class="pt-4 pb-8 border-t text-xs space-y-1" style="border-color: var(--outline-variant); color: var(--on-surface-variant);">
-      <p class="font-bold">株式会社ワークアカデミー</p>
+      <a class="hamunavi-link" href="https://komuin.umedai.jp/">
+        <img src="assets/hamunavi.webp" alt="" width="38" height="38" loading="lazy">
+        <span>ハムなび</span>
+      </a>
       <p>※ 本ツールは講座受講生の併願計画作成支援を目的としたものであり、公式募集機関が提供するものではありません。最新の募集要項・正確な受付締切時刻・年齢要件等は各実施機関の公式発表を必ずご確認ください。</p>
     </footer>
 

@@ -29,6 +29,7 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html robots.txt dist/
+          cp -R assets dist/
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
